@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der 4. Dezember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE everyday explainer, Vox-Erklärvideo als Seite: neugierig, klar, ein Gedanke pro Szene
+   IDEA eine Vox-Collage: Papierschnipsel, Textmarker-Gelb, Zeitungsausrisse auf einer Zeitachse
+   PICTURE Zeitachse 1791 bis 1991 in echtem Maßstab, jede Geschichte als Papierschnipsel an einer Treppe
+   COLOUR Papierweiß, Tinte schwarz, Vox-Gelb als Marker, Blau für Wasser und Karten
+   TYPE Archivo 900 für Titel und Jahre, Source Serif 4 für den Erzähltext
+   LAYOUT Titel quer oben, Zeitachse volle Breite darunter; dann Szenen in zwei Spalten, am Handy eine */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#151515);--paper:light-dark(#ffffff,#222120);--ink:light-dark(#111111,#f2f0ea);--mute:light-dark(#55524c,#b5b1a8);--y:#ffe500;--yink:#111;--blue:light-dark(#1f4fff,#7f9bff);--rule:light-dark(#d9d5cc,#3a3936)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.yr,.lab{font-family:Archivo,"Arial Black",system-ui,sans-serif}
+h1{font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch;margin:0}
+mark{background:linear-gradient(100deg,transparent 0 2%,var(--y) 2% 97%,transparent 97%) no-repeat 0 60%/0% 78%;color:inherit;animation:hl .9s .4s ease-out forwards}
+.dark mark,:root[data-theme=dark] mark{color:var(--yink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) mark{color:var(--yink)}}
+@keyframes hl{to{background-size:100% 78%}}
+@media(prefers-reduced-motion:reduce){mark{animation:none;background-size:100% 78%}html{scroll-behavior:auto}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stamp{background:var(--y);color:var(--yink);font-family:Archivo,sans-serif;font-weight:900;text-align:center;padding:12px 18px 10px;transform:rotate(3deg);box-shadow:4px 4px 0 var(--ink);line-height:1}
+.stamp b{display:block;font-size:56px;letter-spacing:-.03em}
+.stamp span{font-size:15px;font-weight:800}
+.tl{background:var(--paper);border:2px solid var(--ink);margin-top:28px;padding:18px 12px 10px;position:relative}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig a{cursor:pointer}
+.fig a:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.tlnote{font-size:14px;color:var(--mute);margin:8px 4px 0}
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:var(--paper);border:2px solid var(--ink);padding:22px 22px 20px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-content:start;position:relative}
+.card:nth-child(odd){transform:rotate(-.4deg)}
+.card:nth-child(even){transform:rotate(.4deg)}
+.card:target{box-shadow:8px 8px 0 var(--y),8px 8px 0 2px var(--ink)}
+.ico{width:96px;height:96px}
+.yr{font-weight:900;font-size:44px;line-height:1;letter-spacing:-.03em;margin:0}
+.where{font-family:Archivo,sans-serif;font-weight:500;font-size:14px;color:var(--mute);margin:4px 0 8px}
+h3{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.card p{margin:0 0 10px}
+.why{border-top:2px dashed var(--rule);padding-top:10px;font-size:15px;color:var(--mute)}
+.why b{color:var(--ink);font-family:Archivo,sans-serif;font-weight:800}
+h2{font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.outro{background:var(--y);color:var(--yink)}
+.outro .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.outro h3{font-size:20px}
+.outro p{margin:0}
+.big{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em;display:block;margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.scenes{grid-template-columns:minmax(0,1fr)}.outro .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.stamp{justify-self:start;transform:rotate(-2deg)}.stamp b{font-size:40px}.card{grid-template-columns:minmax(0,1fr);gap:8px}.ico{width:72px;height:72px}.card:nth-child(n){transform:none}.fig{min-height:340px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Der 4. Dezember: ein Datum, acht Wendepunkte</h1>
+    <p class="lede">Ein ganz normaler Wintertag im Kalender. Und doch hat er die erste <mark>Sonntagszeitung</mark> gebracht, ein <mark>Geisterschiff</mark>, einen Rock-’n’-Roll-Zufall und das Ende einer Airline.</p>
+   </div>
+   <div class="stamp" aria-hidden="true"><b>4.12.</b><span>Heute vor …</span></div>
+  </div>
+  <div class="tl">
+   <div class="fig" id="fig"><svg id="s" role="img" aria-label="Zeitachse von 1791 bis 1991 mit acht Ereignissen am 4. Dezember"></svg></div>
+   <p class="tlnote">Zeitachse in echtem Maßstab, 1780 bis 2000. Tippe auf ein Ereignis, um zur Szene zu springen.</p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <h2>Acht Szenen, ein Kalenderblatt</h2>
+  <div class="scenes" id="scenes"></div>
+ </div>
+</main>
+
+<section class="band outro">
+ <div class="wrap">
+  <h2>Was diese Tage verbindet</h2>
+  <div class="cols">
+   <div><span class="big">200 Jahre</span><h3>zwischen erster und letzter Szene</h3><p>Von der Druckerpresse 1791 bis zum letzten Pan-Am-Flug 1991.</p></div>
+   <div><span class="big">3×</span><h3>Medien und Musik</h3><p>Zeitung, Plattenstudio, Rocksong: der 4. Dezember ist auch ein Kulturdatum.</p></div>
+   <div><span class="big">2×</span><h3>Neue Weltordnung</h3><p>Wilsons Reise 1918 und die UN-Abstimmung 1945 sind zwei Versuche, Kriege künftig zu verhindern.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Zusammengestellt aus allgemein bekannten historischen Daten. Erstellt im Stil eines Vox-Erklärvideos.</div></footer>
+
+<script>
+{
+const ICON={
+ news:'<rect x="14" y="18" width="68" height="62" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="22" y="26" width="52" height="12" fill="var(--y)"/><path d="M22 46h24M22 54h24M22 62h24M22 70h24" stroke="var(--ink)" stroke-width="3"/><rect x="52" y="46" width="22" height="26" fill="var(--blue)"/>',
+ law:'<path d="M24 14h44l10 10v58H24z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M68 14v10h10" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M32 34h36M32 44h36M32 54h24" stroke="var(--ink)" stroke-width="3"/><circle cx="62" cy="68" r="10" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>',
+ ship:'<path d="M8 74c10 6 18 6 28 0s18-6 28 0 18 6 26 0" fill="none" stroke="var(--blue)" stroke-width="4"/><path d="M18 60h62l-8 12H26z" fill="var(--ink)"/><path d="M48 16v44" stroke="var(--ink)" stroke-width="3"/><path d="M50 20l24 34H50z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M46 24 26 54h20z" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>',
+ liner:'<path d="M8 78c10 6 18 6 28 0s18-6 28 0 18 6 26 0" fill="none" stroke="var(--blue)" stroke-width="4"/><path d="M10 56h76l-10 16H20z" fill="var(--ink)"/><rect x="24" y="44" width="48" height="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="34" y="26" width="10" height="18" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><rect x="52" y="26" width="10" height="18" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>',
+ vote:'<rect x="18" y="44" width="60" height="38" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="34" y="42" width="28" height="5" fill="var(--ink)"/><path d="M36 14h26v32H36z" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><path d="M42 30l5 6 9-12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="48" y="70" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="15" fill="var(--ink)">65:7</text>',
+ mic:'<rect x="36" y="10" width="24" height="40" rx="12" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><path d="M28 38c0 14 9 22 20 22s20-8 20-22" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M48 60v16M34 80h28" stroke="var(--ink)" stroke-width="3"/><path d="M40 22h16M40 30h16" stroke="var(--ink)" stroke-width="2"/>',
+ smoke:'<path d="M6 80h84" stroke="var(--blue)" stroke-width="5"/><rect x="30" y="56" width="36" height="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M40 56c-6-10 4-14 0-24 10 2 14 10 10 18 6-6 14-2 12 6" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><circle cx="34" cy="22" r="9" fill="var(--rule)"/><circle cx="50" cy="14" r="11" fill="var(--rule)"/><circle cx="66" cy="22" r="8" fill="var(--rule)"/>',
+ plane:'<path d="M10 52 82 38c6-1 8 6 2 8L18 62z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M40 46 30 22h10l18 20M44 56 36 76h10l16-22" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M12 52 6 38h8l8 12" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><path d="M8 86 88 14" stroke="var(--ink)" stroke-width="4"/>'
+};
+const EV=[
+ {y:1791,id:'observer',ico:'news',short:'Erste Sonntagszeitung',where:'London, England',t:'Die erste Sonntagszeitung der Welt',p:'Der <mark>Observer</mark> erscheint zum ersten Mal. Bis dahin gab es sonntags keine Zeitung. Das Blatt existiert bis heute und ist damit die <mark>älteste Sonntagszeitung</mark> der Welt.',w:'Das Wochenende wurde zum Lesetag, ein Ritual, das bis heute hält.'},
+ {y:1829,id:'sati',ico:'law',short:'Sati-Verbot in Indien',where:'Bengalen, Britisch-Indien',t:'Ein Gesetz gegen die Witwenverbrennung',p:'Generalgouverneur Lord William Bentinck verbietet <mark>Sati</mark>, die Verbrennung von Witwen auf dem Scheiterhaufen ihres Mannes. Indische Reformer wie <mark>Ram Mohan Roy</mark> hatten jahrelang dafür gekämpft.',w:'Eines der frühen Gesetze in Asien, das ausdrücklich Frauenleben schützt.'},
+ {y:1872,id:'celeste',ico:'ship',short:'Geisterschiff Mary Celeste',where:'Atlantik, zwischen Azoren und Portugal',t:'Ein Schiff ohne Menschen',p:'Die Crew der <mark>Dei Gratia</mark> entdeckt die <mark>Mary Celeste</mark> treibend auf dem Atlantik. Ladung und Vorräte sind fast unberührt, aber das Rettungsboot fehlt und niemand ist an Bord.',w:'Bis heute eines der berühmtesten Rätsel der Seefahrt. Die Besatzung wurde nie gefunden.'},
+ {y:1918,id:'wilson',ico:'liner',short:'Wilson reist nach Europa',where:'New York nach Frankreich',t:'Ein Präsident verlässt Amerika',p:'Woodrow Wilson sticht in See zur Friedenskonferenz in Paris. Er ist der <mark>erste US-Präsident</mark>, der während seiner Amtszeit nach Europa reist. Im Gepäck: die Idee eines <mark>Völkerbunds</mark>.',w:'Die USA treten zum ersten Mal als Gestalter der Weltpolitik auf.'},
+ {y:1945,id:'un',ico:'vote',short:'USA stimmen für die UN',where:'Washington, D.C.',t:'Diesmal sind die USA dabei',p:'Der US-Senat stimmt mit <mark>65 zu 7</mark> für die Mitgliedschaft in den Vereinten Nationen. Beim Völkerbund 1919 hatte er noch Nein gesagt.',w:'Ohne die USA wären die UN so schwach geblieben wie ihr Vorgänger.'},
+ {y:1956,id:'quartet',ico:'mic',short:'Million Dollar Quartet',where:'Sun Studio, Memphis',t:'Vier Legenden, ein Zufall',p:'<mark>Elvis Presley</mark>, <mark>Johnny Cash</mark>, Carl Perkins und Jerry Lee Lewis treffen sich spontan im Studio und jammen. Das Band lief mit.',w:'Die Aufnahme zeigt den Rock ’n’ Roll in dem Moment, in dem er groß wurde.'},
+ {y:1971,id:'montreux',ico:'smoke',short:'Brand in Montreux',where:'Montreux, Schweiz',t:'Rauch über dem Genfersee',p:'Während eines Konzerts von <mark>Frank Zappa</mark> feuert ein Fan eine Leuchtpistole ab, das Casino brennt nieder. Deep Purple sieht den Rauch über dem See und schreibt <mark>„Smoke on the Water“</mark>.',w:'Aus einem Unglück wird eines der bekanntesten Gitarrenriffs der Welt.'},
+ {y:1991,id:'panam',ico:'plane',short:'Pan Am stellt den Betrieb ein',where:'Miami und weltweit',t:'Das Ende einer Ikone',p:'Nach 64 Jahren stellt <mark>Pan American World Airways</mark> den Flugbetrieb ein. Die Airline hatte den Jumbo-Jet 747 groß gemacht und stand für das <mark>goldene Zeitalter</mark> des Fliegens.',w:'Ein Symbol des amerikanischen Jahrhunderts verschwindet vom Himmel.'}
+];
+const sc=document.getElementById('scenes');
+sc.innerHTML=EV.map(e=>`<article class="card" id="${e.id}"><svg class="ico" viewBox="0 0 96 96" aria-hidden="true">${ICON[e.ico]}</svg><div><p class="yr">${e.y}</p><p class="where">${e.where}</p><h3>${e.t}</h3><p>${e.p}</p><p class="why"><b>Warum es zählt:</b> ${e.w}</p></div></article>`).join('');
+
+const s=document.getElementById('s');
+const Y0=1780,Y1=2000,ns='http://www.w3.org/2000/svg';
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const nar=W<520,L=10,R=W-10,axY=H-34,top=6,rowH=(axY-top-24)/EV.length;
+ const x=y=>L+(y-Y0)/(Y1-Y0)*(R-L);
+ const cw=nar?7.2:8.2,fs=nar?13:15;
+ let o=`<rect x="${L}" y="${axY-3}" width="${R-L}" height="6" fill="var(--ink)"/>`;
+ for(let y=1800;y<=2000;y+=nar?50:25){const X=x(y),maj=y%50===0;o+=`<path d="M${X} ${axY+3}v${maj?10:5}" stroke="var(--ink)" stroke-width="2"/>`;if(maj)o+=`<text x="${X}" y="${axY+28}" text-anchor="${y===2000?'end':'middle'}" font-family="Archivo" font-weight="500" font-size="13" fill="var(--mute)">${y}</text>`}
+ EV.forEach((e,i)=>{
+  const X=x(e.y),ry=top+i*rowH+rowH/2;
+  const label=nar?`${e.y}`:`${e.y}  ${e.short}`;
+  const tw=label.length*cw+16,th=fs+12;
+  let bx=X+8;if(bx+tw>R)bx=X-8-tw;if(bx<L)bx=L;
+  o+=`<path d="M${X} ${ry}V${axY}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  o+=`<a href="#${e.id}" tabindex="0" aria-label="${e.y}: ${e.short}"><rect x="${bx}" y="${ry-th/2}" width="${tw}" height="${th}" fill="${i%2?'var(--paper)':'var(--y)'}" stroke="var(--ink)" stroke-width="2"/><text x="${bx+8}" y="${ry+fs*.36}" font-family="Archivo" font-weight="800" font-size="${fs}" fill="${i%2?'var(--ink)':'#111'}">${label}</text></a>`;
+  o+=`<circle cx="${X}" cy="${axY}" r="7" fill="var(--y)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ });
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
