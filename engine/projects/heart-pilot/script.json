@@ -1,0 +1,73 @@
+{
+ "id": "heart-pilot",
+ "title": "Your heart in 10 seconds",
+ "language": "en",
+ "voice": {
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "paidApproved": false
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "The heart beats about 100,000 times a day (~70 bpm x 1440 min).",
+   "sources": [
+    "https://www.snexplores.org/article/explainer-how-heart-beats"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "f2",
+   "claim": "Ventricular contraction ejects blood into the aorta (left) and pulmonary trunk to the lungs (right).",
+   "sources": [
+    "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "f3",
+   "claim": "During relaxation (diastole) the heart refills; blood returns through the venae cavae and pulmonary veins.",
+   "sources": [
+    "https://www.jove.com/v/15274"
+   ],
+   "status": "verified"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "hook",
+   "text": "Your heart beats about a hundred thousand times a day.",
+   "keywords": [
+    "hundred",
+    "thousand"
+   ],
+   "facts": [
+    "f1"
+   ]
+  },
+  {
+   "id": "pump",
+   "text": "Every squeeze fires blood into your aorta and lungs.",
+   "keywords": [
+    "aorta",
+    "lungs"
+   ],
+   "facts": [
+    "f2"
+   ]
+  },
+  {
+   "id": "fill",
+   "text": "Then it relaxes, and refills from your veins.",
+   "keywords": [
+    "relaxes",
+    "refills"
+   ],
+   "facts": [
+    "f3"
+   ]
+  }
+ ],
+ "targetSeconds": 10
+}

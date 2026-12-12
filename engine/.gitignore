@@ -1,0 +1,7 @@
+node_modules/
+studio/node_modules/
+studio/out/
+studio/build/
+assets/tts/*.onnx
+assets/tts/*.bin
+projects/*/cache/

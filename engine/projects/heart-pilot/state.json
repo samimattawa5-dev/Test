@@ -1,0 +1,30 @@
+{
+ "stages": {
+  "script": {
+   "status": "ok",
+   "hash": "41c03c383fc946bd",
+   "at": "2026-12-12T20:22:18.752Z",
+   "seconds": 0,
+   "words": 27,
+   "wordsPerSecond": 2.7,
+   "readingGrade": 5.4,
+   "warnings": []
+  },
+  "voice": {
+   "status": "ok",
+   "hash": "41c03c383fc946bd",
+   "at": "2026-12-12T20:22:21.913Z",
+   "seconds": 0,
+   "cachedPhrases": 3,
+   "synthesized": 0,
+   "durationMs": 9781
+  },
+  "sfx": {
+   "status": "ok",
+   "hash": "6bfb65d231959364",
+   "at": "2026-12-12T20:22:22.346Z",
+   "seconds": 0
+  }
+ },
+ "scenes": {}
+}

@@ -1,0 +1,250 @@
+{
+ "durationMs": 9781,
+ "phrases": [
+  {
+   "id": "hook",
+   "text": "Your heart beats about a hundred thousand times a day.",
+   "startMs": 250,
+   "endMs": 3199
+  },
+  {
+   "id": "pump",
+   "text": "Every squeeze fires blood into your aorta and lungs.",
+   "startMs": 3379,
+   "endMs": 6413
+  },
+  {
+   "id": "fill",
+   "text": "Then it relaxes, and refills from your veins.",
+   "startMs": 6593,
+   "endMs": 9251
+  }
+ ],
+ "captions": [
+  {
+   "text": "Your",
+   "startMs": 260,
+   "endMs": 483,
+   "timestampMs": 371,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " heart",
+   "startMs": 483,
+   "endMs": 706,
+   "timestampMs": 594,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " beats",
+   "startMs": 706,
+   "endMs": 929,
+   "timestampMs": 817,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " about",
+   "startMs": 929,
+   "endMs": 1317,
+   "timestampMs": 1123,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " a",
+   "startMs": 1317,
+   "endMs": 1540,
+   "timestampMs": 1428,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " hundred",
+   "startMs": 1540,
+   "endMs": 1927,
+   "timestampMs": 1733,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " thousand",
+   "startMs": 1927,
+   "endMs": 2315,
+   "timestampMs": 2121,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " times",
+   "startMs": 2315,
+   "endMs": 2703,
+   "timestampMs": 2509,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " a",
+   "startMs": 2703,
+   "endMs": 2926,
+   "timestampMs": 2815,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " day.",
+   "startMs": 2926,
+   "endMs": 3149,
+   "timestampMs": 3038,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Every",
+   "startMs": 3389,
+   "endMs": 3938,
+   "timestampMs": 3664,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " squeeze",
+   "startMs": 3938,
+   "endMs": 4323,
+   "timestampMs": 4131,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " fires",
+   "startMs": 4323,
+   "endMs": 4708,
+   "timestampMs": 4516,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " blood",
+   "startMs": 4708,
+   "endMs": 4929,
+   "timestampMs": 4819,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " into",
+   "startMs": 4929,
+   "endMs": 5314,
+   "timestampMs": 5122,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " your",
+   "startMs": 5314,
+   "endMs": 5536,
+   "timestampMs": 5425,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " aorta",
+   "startMs": 5536,
+   "endMs": 5921,
+   "timestampMs": 5728,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " and",
+   "startMs": 5921,
+   "endMs": 6142,
+   "timestampMs": 6031,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " lungs.",
+   "startMs": 6142,
+   "endMs": 6363,
+   "timestampMs": 6253,
+   "confidence": null,
+   "highlight": true,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Then",
+   "startMs": 6603,
+   "endMs": 6857,
+   "timestampMs": 6730,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " it",
+   "startMs": 6857,
+   "endMs": 7111,
+   "timestampMs": 6984,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " relaxes,",
+   "startMs": 7111,
+   "endMs": 7742,
+   "timestampMs": 7427,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " and",
+   "startMs": 7742,
+   "endMs": 7996,
+   "timestampMs": 7869,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " refills",
+   "startMs": 7996,
+   "endMs": 8438,
+   "timestampMs": 8217,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " from",
+   "startMs": 8438,
+   "endMs": 8692,
+   "timestampMs": 8565,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " your",
+   "startMs": 8692,
+   "endMs": 8947,
+   "timestampMs": 8820,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " veins.",
+   "startMs": 8947,
+   "endMs": 9201,
+   "timestampMs": 9074,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  }
+ ],
+ "voice": {
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "paidApproved": false
+ }
+}
