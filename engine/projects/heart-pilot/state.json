@@ -27,25 +27,25 @@
   },
   "layout": {
    "status": "ok",
-   "hash": "ba3d7abb6d060e3312fbac5f7abd997e",
-   "at": "2026-12-12T20:23:50.480Z",
-   "seconds": 71,
+   "hash": "9379fb5e42d6f0cc12fbac5f7abd997e",
+   "at": "2026-12-12T20:36:39.752Z",
+   "seconds": 70,
    "framesChecked": 60
   },
   "preview": {
    "status": "ok",
-   "hash": "ba3d7abb6d060e33e3e09aa5a779e716",
-   "at": "2026-12-12T20:28:56.008Z",
-   "seconds": 306,
+   "hash": "9379fb5e42d6f0cce3e09aa5a779e716",
+   "at": "2026-12-12T20:41:39.236Z",
+   "seconds": 299,
    "file": "projects/heart-pilot/out/preview-540.mp4"
   },
   "final": {
    "status": "ok",
-   "hash": "ba3d7abb6d060e33e3e09aa5a779e716",
-   "at": "2026-12-12T20:35:00.944Z",
-   "seconds": 365,
+   "hash": "9379fb5e42d6f0cce3e09aa5a779e716pump",
+   "at": "2026-12-12T20:49:31.056Z",
+   "seconds": 132,
    "file": "projects/heart-pilot/out/heart-pilot.mp4",
-   "scenesRendered": 3,
+   "scenesRendered": 1,
    "codec": "h264",
    "profile": "High",
    "pix_fmt": "yuv420p",
@@ -59,25 +59,25 @@
   },
   "report": {
    "status": "ok",
-   "hash": "cf7c6ba977ac19071797107700945",
-   "at": "2026-12-12T20:35:00.985Z",
+   "hash": "366943775a7ffbd61797108577953",
+   "at": "2026-12-12T20:49:38.005Z",
    "seconds": 0,
    "file": "projects/heart-pilot/out/report.html"
   }
  },
  "scenes": {
   "hook": {
-   "file": "projects/heart-pilot/cache/scenes/hook-25842a0c9148.mp4",
+   "file": "projects/heart-pilot/cache/scenes/hook-6f12b2b69324.mp4",
    "from": 0,
    "to": 96
   },
   "pump": {
-   "file": "projects/heart-pilot/cache/scenes/pump-eaa90f798671.mp4",
+   "file": "projects/heart-pilot/cache/scenes/pump-63fd9d3649ed.mp4",
    "from": 97,
    "to": 192
   },
   "fill": {
-   "file": "projects/heart-pilot/cache/scenes/fill-a4aedb942b01.mp4",
+   "file": "projects/heart-pilot/cache/scenes/fill-c3737200d6cc.mp4",
    "from": 193,
    "to": 299
   }
