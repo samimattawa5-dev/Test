@@ -182,7 +182,7 @@ stage('final', codeHash() + hashFiles(path.join(PUB)) + (sceneArg ?? ''), () => 
 	const out = path.join(OUT, `${proj}.mp4`);
 	// H.264 High, yuv420p (TV range), AAC 48 kHz, faststart for social platforms
 	run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', path.join(PUB, 'vo.wav'), '-i', path.join(PUB, 'heart.wav'),
-		'-filter_complex', '[1:a]volume=1.0[v];[2:a]volume=0.55[h];[v][h]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]',
+		'-filter_complex', '[1:a]volume=1.0[v];[2:a]volume=0.55[h];[v][h]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
 		'-map', '0:v', '-map', '[a]', '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '17', '-preset', 'slow',
 		'-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(TOTAL / FPS), '-movflags', '+faststart', out]);
 	const q = JSON.parse(run('python3', ['tools/qc.py', 'video', out]));

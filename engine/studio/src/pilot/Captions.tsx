@@ -17,11 +17,20 @@ export const Captions: React.FC<{plan: Plan}> = ({plan}) => {
 	const ms = (frame / fps) * 1000;
 	// TikTok-style pages (a few words each), never crossing a phrase boundary.
 	const hl = new Set(plan.captions.filter((c) => c.highlight).map((c) => c.startMs));
-	const pages = createTikTokStyleCaptions({captions: plan.captions, combineTokensWithinMilliseconds: 1000}).pages.map((p) => ({
+	const pages: {startMs: number; endMs: number; words: {text: string; startMs: number; endMs: number; highlight: boolean}[]}[] = createTikTokStyleCaptions({captions: plan.captions, combineTokensWithinMilliseconds: 1000}).pages.map((p) => ({
 		startMs: p.startMs,
 		endMs: p.startMs + p.durationMs,
 		words: p.tokens.map((tk) => ({text: tk.text, startMs: tk.fromMs, endMs: tk.toMs, highlight: hl.has(tk.fromMs)})),
 	}));
+	// Never leave a single word alone on a page: join it to the previous page of the same phrase.
+	const phraseOf = (t: number) => plan.phrases.findIndex((p) => t >= p.startMs - 50 && t <= p.endMs + 50);
+	for (let i = pages.length - 1; i > 0; i--) {
+		if (pages[i].words.length === 1 && phraseOf(pages[i].startMs) === phraseOf(pages[i - 1].startMs)) {
+			pages[i - 1].words.push(...pages[i].words);
+			pages[i - 1].endMs = pages[i].endMs;
+			pages.splice(i, 1);
+		}
+	}
 	const idx = pages.findIndex((p, i) => ms >= p.startMs - 120 && ms < (pages[i + 1]?.startMs ?? plan.durationMs + 1e6) - 120);
 	if (idx < 0) return null;
 	const page = pages[idx];

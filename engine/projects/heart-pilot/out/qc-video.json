@@ -1,0 +1,20 @@
+{
+ "format": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "size": "1080x1920",
+  "fps": 30,
+  "frames": 300,
+  "duration": 10,
+  "audio": true,
+  "audio_codec": "aac",
+  "ok": true
+ },
+ "picture": {
+  "frames": 300,
+  "mean_luma": 36.5,
+  "issues": [],
+  "ok": true
+ }
+}
