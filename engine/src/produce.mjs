@@ -23,7 +23,7 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const force = args.includes('--force');
 const onlyScene = opt('--scene', null);
 const conc = opt('--concurrency', '4');
-const ALL = ['voice', 'bed', 'stills', 'preview', 'final', 'mux', 'subs', 'qc'];
+const ALL = ['voice', 'bed', 'stills', 'preview', 'final', 'repair', 'mux', 'subs', 'qc'];
 const wanted = args.slice(1).filter((a) => ALL.includes(a));
 const stages = wanted.length ? wanted : ALL;
 
@@ -120,6 +120,41 @@ const renderChunk = (r, f) =>
 		p.stderr.on('data', (d) => (err += d));
 		p.on('close', (code) => (code === 0 ? res() : rej(new Error(`chunk ${r.id}: ${err.split('\n').filter(Boolean).slice(-3).join(' | ')}`))));
 	});
+// sporadic blank WebGL frames (software GL under load) are detected and only those frames re-rendered
+const blankFrames = (f, from) => {
+	const allow = (S.qcAllow ?? []).map(([a, b]) => [Math.round(a * FPS) - from, Math.round(b * FPS) - from]);
+	const r = JSON.parse(run('python3', ['tools/qc.py', 'video', f, String(FPS), '[]', 'noaudio']));
+	return r.picture.issues.filter((i) => i.type === 'empty_or_black' && !allow.some(([a, b]) => i.frame >= a && i.frame <= b)).map((i) => i.frame);
+};
+const patchChunk = async (r, f, bad) => {
+	const groups = [];
+	for (const b of bad.sort((x, y) => x - y)) {
+		const g = groups[groups.length - 1];
+		if (g && b <= g[1] + 2) g[1] = b;
+		else groups.push([b, b]);
+	}
+	const parts = [];
+	for (const [a, b] of groups) {
+		const pf = f.replace('.mp4', `.patch${a}.mp4`);
+		await renderChunk({id: `${r.id}-patch`, from: r.from + a, to: r.from + b}, pf);
+		parts.push({a, b, pf});
+	}
+	const inputs = ['-i', f, ...parts.flatMap((p) => ['-i', p.pf])];
+	const segs = [];
+	let cur = 0;
+	parts.forEach((p, k) => {
+		if (p.a > cur) segs.push(`[0:v]trim=start_frame=${cur}:end_frame=${p.a},setpts=PTS-STARTPTS[s${segs.length}]`);
+		segs.push(`[${k + 1}:v]setpts=PTS-STARTPTS[s${segs.length}]`);
+		cur = p.b + 1;
+	});
+	const total = r.to - r.from + 1;
+	if (cur < total) segs.push(`[0:v]trim=start_frame=${cur},setpts=PTS-STARTPTS[s${segs.length}]`);
+	const fc = segs.join(';') + ';' + segs.map((_, i) => `[s${i}]`).join('') + `concat=n=${segs.length}:v=1:a=0[v]`;
+	const tmp = f.replace('.mp4', '.patched.mp4');
+	run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fc, '-map', '[v]', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', String(FPS), tmp]);
+	fs.renameSync(tmp, f);
+	for (const p of parts) fs.rmSync(p.pf);
+};
 const stageAsync = async (name, h, fn) => {
 	if (!stages.includes(name)) return;
 	const prev = state.stages[name];
@@ -163,6 +198,12 @@ await stageAsync('final', hashOf(codeHash(), plan()), async () => {
 			const n = Number(run('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', f]).replace(/[^0-9]/g, ''));
 			const want = r.to - r.from + 1;
 			if (n !== want) throw new Error(`chunk ${r.id}: ${n}/${want} frames (missing frames)`);
+			for (let attempt = 0; attempt < 2; attempt++) {
+				const bad = blankFrames(f, r.from);
+				if (!bad.length) break;
+				log(`   ⚠ ${r.id}: ${bad.length} blank frame(s) ${bad.slice(0, 8).join(',')} → re-render only these`);
+				await patchChunk(r, f, bad);
+			}
 			state.chunks[r.id] = {key, frames: n, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString()};
 			save();
 			log(`   ✔ ${r.id}: ${n} frames, ${state.chunks[r.id].seconds}s (${(state.chunks[r.id].seconds / n).toFixed(2)} s/frame/worker)`);
@@ -171,8 +212,29 @@ await stageAsync('final', hashOf(codeHash(), plan()), async () => {
 	await Promise.all(Array.from({length: workers}, worker));
 	return {rendered: todo.length, workers};
 });
+
+// 5b) repair: verify every chunk for blank frames and patch only those frames (cheap, idempotent)
+await stageAsync('repair', hashOf(Object.values(state.chunks).map((c) => c.key + c.at)), async () => {
+	let fixed = 0;
+	for (const r of ranges()) {
+		const f = path.join(CH, `${r.id}.mp4`);
+		if (!fs.existsSync(f)) throw new Error(`chunk ${r.id} missing`);
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const bad = blankFrames(f, r.from);
+			if (!bad.length) break;
+			log(`   ⚠ ${r.id}: blank frames ${bad.join(',')} → re-render only these`);
+			await patchChunk(r, f, bad);
+			fixed += bad.length;
+			state.chunks[r.id].patched = (state.chunks[r.id].patched ?? 0) + bad.length;
+		}
+		state.chunks[r.id].verified = true;
+		save();
+	}
+	return {fixed};
+});
+
 // 6) mux: concat chunks, mix voice + bed, loudness -14 LUFS; also a version without voice-over
-stage('mux', hashOf(Object.values(state.chunks).map((c) => c.key), path.join(PUB, 'vo.wav'), path.join(PUB, 'bed.wav'), S.mix ?? {}), () => {
+stage('mux', hashOf(state.chunks, path.join(PUB, 'vo.wav'), path.join(PUB, 'bed.wav'), S.mix ?? {}), () => {
 	const list = path.join(CH, 'list.txt');
 	fs.writeFileSync(list, ranges().map((r) => `file '${path.join(CH, r.id + '.mp4')}'`).join('\n'));
 	const dur = (plan().durationMs / 1000).toFixed(3);
