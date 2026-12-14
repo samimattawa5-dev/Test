@@ -25,3 +25,28 @@ node src/pipeline.mjs heart-pilot final --scene pump   # إعادة مشهد و�
 - المتصفح: يُستخدم Chromium المثبت محليًا (`remotion.config.ts`) مع `swangle` لأن الشبكة تمنع تنزيل متصفح Remotion.
 - توقيت الكلمات تقديري داخل الجملة (حدود الجمل دقيقة)، لأن Whisper يحتاج GPU.
 - Remotion مجاني للأفراد والفرق حتى 3 أشخاص.
+
+---
+
+## الإصدار 2: محرك عام لأي موضوع (القهوة، القلب، الرئتان، النوم…)
+
+| الطبقة | الملف | قابلة لإعادة الاستخدام |
+|---|---|---|
+| النماذج | `tools/build_glb.py` + `assets/specs/<name>.json` | أي مجموعة أعضاء من BodyParts3D حسب أرقام FMA، مع قص وتبسيط وتنعيم |
+| الجزيئات | `tools/molecules.py` | هندسة ثلاثية الأبعاد حقيقية من SMILES (RDKit)، تُعرض بـ `engine/molecules.tsx` (instanced) |
+| الحركة | `studio/src/engine/anim.ts` | keyframes مع bezier ease in/out، وspline من نوع Catmull-Rom (C1)، وضجيج حتمي |
+| الكاميرا | `engine/camera.ts` | لقطة = مسار موضع + مسار هدف + fov + roll + اهتزاز خفيف |
+| المواد | `engine/materials.ts` | نسيج رطب مع تقريب SSS، وأشعة سينية fresnel، وتوهج، وذرات (مع ذاكرة مؤقتة) |
+| ما بعد المعالجة | `engine/post.tsx` | DOF بوكيه، bloom، ACES، vignette، grain، SMAA |
+| المشهد | `engine/SceneCanvas.tsx` | Canvas موحّد: ضباب، tone mapping، قص (clipping) للمقاطع التشريحية |
+| النصوص | `engine/Captions.tsx`, `engine/Callout.tsx` | ترجمة كلمة بكلمة + ملصقات مثبّتة في 3D داخل مناطق الأمان |
+| الصوت | `tools/voice.py` (Kokoro / Piper ألماني) + `tools/bed.py` (موسيقى وSFX مُركّبة) | |
+| الإنتاج | `src/produce.mjs` | `voice → bed → stills → preview → final → mux → subs → qc` |
+
+```bash
+node src/produce.mjs coffee-brain                 # كل المراحل (مع تخطي ما لم يتغير)
+node src/produce.mjs coffee-brain final --scene s6   # إعادة تصيير مشهد واحد فقط
+```
+- التصيير النهائي يتم مشهداً مشهداً (chunk لكل مشهد) ويُحفظ. إذا انقطع، يكمل من آخر مشهد ناقص.
+- يتحقق من عدد الإطارات لكل chunk، ويسجّل كل شيء في `out/render.log`.
+- الحركة كلها دالة في الزمن (ثوانٍ)، لذلك المعاينة بـ 30 fps والنهائي بـ 60 fps يتطابقان.

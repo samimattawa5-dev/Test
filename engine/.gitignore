@@ -5,3 +5,4 @@ studio/build/
 assets/tts/*.onnx
 assets/tts/*.bin
 projects/*/cache/
+assets/tts/de/

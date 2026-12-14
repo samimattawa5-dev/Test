@@ -1,0 +1,236 @@
+{
+ "id": "coffee-brain",
+ "title": "Was passiert in deinem Körper, wenn du Kaffee trinkst?",
+ "language": "de",
+ "composition": "CoffeeBrain",
+ "fps": 60,
+ "targetSeconds": 49.6,
+ "voice": {
+  "provider": "piper",
+  "model": "assets/tts/de/vits-piper-de_DE-thorsten-high/de_DE-thorsten-high.onnx",
+  "name": "Thorsten (Piper, de_DE, high)",
+  "lengthScale": 1.1,
+  "noiseScale": 0.6,
+  "noiseW": 0.8,
+  "paidApproved": false,
+  "paidAlternative": "vidIQ/ElevenLabs Otto FTNCalFNG5bRnkkaP5Ug (0 credits available)"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "from": 0.0,
+   "to": 7.4,
+   "title": "Hook: Kaffee -> Auge -> Gehirn"
+  },
+  {
+   "id": "s2",
+   "from": 7.4,
+   "to": 10.6,
+   "title": "Speiseroehre -> Magen"
+  },
+  {
+   "id": "s3",
+   "from": 10.6,
+   "to": 13.8,
+   "title": "Duenndarm -> Zotten -> Kapillare"
+  },
+  {
+   "id": "s4",
+   "from": 13.8,
+   "to": 17.6,
+   "title": "Im Blutgefaess"
+  },
+  {
+   "id": "s5",
+   "from": 17.6,
+   "to": 24.4,
+   "title": "Gehirn -> Neuron -> Adenosin"
+  },
+  {
+   "id": "s6",
+   "from": 24.4,
+   "to": 32.2,
+   "title": "Rezeptor: Adenosin vs. Koffein"
+  },
+  {
+   "id": "s7",
+   "from": 32.2,
+   "to": 37.4,
+   "title": "Zurueck zum Gesicht: wacher"
+  },
+  {
+   "id": "s8",
+   "from": 37.4,
+   "to": 43.2,
+   "title": "Zeitraffer: Wirkung laesst nach"
+  },
+  {
+   "id": "s9",
+   "from": 43.2,
+   "to": 49.6,
+   "title": "Botschaft + Loop"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "p1",
+   "scene": "s1",
+   "at": 0.25,
+   "text": "Dein Kaffee macht dich nicht wirklich weniger müde.",
+   "keywords": [
+    "kaffee",
+    "müde"
+   ]
+  },
+  {
+   "id": "p2",
+   "scene": "s1",
+   "at": 2.85,
+   "text": "Er blockiert vorübergehend das Signal, das deinem Gehirn Müdigkeit meldet.",
+   "keywords": [
+    "blockiert",
+    "signal"
+   ]
+  },
+  {
+   "id": "p3",
+   "scene": "s2",
+   "at": 7.7,
+   "text": "Nach dem ersten Schluck gelangt das Koffein über deinen Verdauungstrakt in die Blutbahn.",
+   "keywords": [
+    "koffein",
+    "blutbahn"
+   ]
+  },
+  {
+   "id": "p4",
+   "scene": "s4",
+   "at": 14.3,
+   "text": "Von dort erreicht es dein Gehirn.",
+   "keywords": [
+    "gehirn"
+   ]
+  },
+  {
+   "id": "p5",
+   "scene": "s5",
+   "at": 17.9,
+   "text": "Hier sammelt sich im Laufe des Tages ein Stoff namens Adenosin an, der zum Schlafdruck beiträgt.",
+   "keywords": [
+    "adenosin",
+    "schlafdruck"
+   ]
+  },
+  {
+   "id": "p6",
+   "scene": "s6",
+   "at": 24.6,
+   "text": "Doch Koffein besetzt bestimmte Adenosinrezeptoren und schwächt dadurch dieses Signal.",
+   "keywords": [
+    "koffein",
+    "besetzt",
+    "rezeptoren"
+   ]
+  },
+  {
+   "id": "p7",
+   "scene": "s7",
+   "at": 32.5,
+   "text": "Du fühlst dich wacher und konzentrierter.",
+   "keywords": [
+    "wacher"
+   ]
+  },
+  {
+   "id": "p8",
+   "scene": "s7",
+   "at": 35.1,
+   "text": "Aber dein Schlafbedarf ist nicht verschwunden.",
+   "keywords": [
+    "schlafbedarf"
+   ]
+  },
+  {
+   "id": "p9",
+   "scene": "s8",
+   "at": 38.4,
+   "text": "Wenn die Wirkung nachlässt, kann die Müdigkeit zurückkehren.",
+   "keywords": [
+    "müdigkeit"
+   ]
+  },
+  {
+   "id": "p10",
+   "scene": "s9",
+   "at": 43.5,
+   "text": "Kaffee ersetzt also keinen Schlaf.",
+   "keywords": [
+    "schlaf"
+   ]
+  },
+  {
+   "id": "p11",
+   "scene": "s9",
+   "at": 45.6,
+   "text": "Er lässt dich die Müdigkeit nur vorübergehend weniger spüren.",
+   "keywords": [
+    "vorübergehend"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "Koffein wird nach dem Trinken nahezu vollständig über den Magen-Darm-Trakt aufgenommen, überwiegend im Dünndarm; Spitzenspiegel im Blut meist nach 15-120 min.",
+   "sources": [
+    "Institute of Medicine (US) 2001, Caffeine for the Sustainment of Mental Task Performance, Kap. 2 Pharmacology of Caffeine, NCBI Bookshelf NBK223808"
+   ],
+   "status": "verified-from-literature"
+  },
+  {
+   "id": "f2",
+   "claim": "Koffein passiert die Blut-Hirn-Schranke.",
+   "sources": [
+    "NBK223808",
+    "Fredholm BB et al. 1999, Pharmacol Rev 51:83-133"
+   ],
+   "status": "verified-from-literature"
+  },
+  {
+   "id": "f3",
+   "claim": "Adenosin reichert sich während des Wachseins im basalen Vorderhirn an und trägt zum homöostatischen Schlafdruck bei.",
+   "sources": [
+    "Porkka-Heiskanen T et al. 1997, Science 276:1265-1268",
+    "Basheer R et al. 2004, Prog Neurobiol 73:379-396"
+   ],
+   "status": "verified-from-literature"
+  },
+  {
+   "id": "f4",
+   "claim": "Koffein wirkt bei üblichen Dosen vor allem als kompetitiver Antagonist an Adenosin-A1- und A2A-Rezeptoren; es baut Adenosin nicht ab.",
+   "sources": [
+    "Fredholm BB et al. 1999, Pharmacol Rev 51:83-133"
+   ],
+   "status": "verified-from-literature"
+  },
+  {
+   "id": "f5",
+   "claim": "Die Halbwertszeit von Koffein schwankt individuell stark (etwa 2,5-10 h); wenn der Spiegel sinkt, kann Adenosin wieder binden.",
+   "sources": [
+    "NBK223808"
+   ],
+   "status": "verified-from-literature"
+  }
+ ],
+ "disclaimer": "Vereinfachtes Lehrmodell",
+ "publicDir": "coffee",
+ "qcAllow": [
+  [
+   3.6,
+   4.45
+  ]
+ ],
+ "mix": {
+  "bed": 0.34
+ }
+}

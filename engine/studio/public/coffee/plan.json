@@ -1,0 +1,938 @@
+{
+ "durationMs": 49600,
+ "fps": 60,
+ "phrases": [
+  {
+   "id": "p1",
+   "text": "Dein Kaffee macht dich nicht wirklich weniger m\u00fcde.",
+   "startMs": 250,
+   "endMs": 2309,
+   "scene": "s1"
+  },
+  {
+   "id": "p2",
+   "text": "Er blockiert vor\u00fcbergehend das Signal, das deinem Gehirn M\u00fcdigkeit meldet.",
+   "startMs": 2850,
+   "endMs": 6892,
+   "scene": "s1"
+  },
+  {
+   "id": "p3",
+   "text": "Nach dem ersten Schluck gelangt das Koffein \u00fcber deinen Verdauungstrakt in die Blutbahn.",
+   "startMs": 7700,
+   "endMs": 11887,
+   "scene": "s2"
+  },
+  {
+   "id": "p4",
+   "text": "Von dort erreicht es dein Gehirn.",
+   "startMs": 14300,
+   "endMs": 15963,
+   "scene": "s4"
+  },
+  {
+   "id": "p5",
+   "text": "Hier sammelt sich im Laufe des Tages ein Stoff namens Adenosin an, der zum Schlafdruck beitr\u00e4gt.",
+   "startMs": 17900,
+   "endMs": 23058,
+   "scene": "s5"
+  },
+  {
+   "id": "p6",
+   "text": "Doch Koffein besetzt bestimmte Adenosinrezeptoren und schw\u00e4cht dadurch dieses Signal.",
+   "startMs": 24600,
+   "endMs": 29285,
+   "scene": "s6"
+  },
+  {
+   "id": "p7",
+   "text": "Du f\u00fchlst dich wacher und konzentrierter.",
+   "startMs": 32500,
+   "endMs": 34272,
+   "scene": "s7"
+  },
+  {
+   "id": "p8",
+   "text": "Aber dein Schlafbedarf ist nicht verschwunden.",
+   "startMs": 35100,
+   "endMs": 37174,
+   "scene": "s7"
+  },
+  {
+   "id": "p9",
+   "text": "Wenn die Wirkung nachl\u00e4sst, kann die M\u00fcdigkeit zur\u00fcckkehren.",
+   "startMs": 38400,
+   "endMs": 41412,
+   "scene": "s8"
+  },
+  {
+   "id": "p10",
+   "text": "Kaffee ersetzt also keinen Schlaf.",
+   "startMs": 43500,
+   "endMs": 45368,
+   "scene": "s9"
+  },
+  {
+   "id": "p11",
+   "text": "Er l\u00e4sst dich die M\u00fcdigkeit nur vor\u00fcbergehend weniger sp\u00fcren.",
+   "startMs": 45600,
+   "endMs": 48590,
+   "scene": "s9"
+  }
+ ],
+ "captions": [
+  {
+   "text": "Dein",
+   "startMs": 260,
+   "endMs": 431,
+   "timestampMs": 345,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Kaffee",
+   "startMs": 431,
+   "endMs": 728,
+   "timestampMs": 579,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " macht",
+   "startMs": 728,
+   "endMs": 899,
+   "timestampMs": 814,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dich",
+   "startMs": 899,
+   "endMs": 1070,
+   "timestampMs": 984,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " nicht",
+   "startMs": 1070,
+   "endMs": 1240,
+   "timestampMs": 1155,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " wirklich",
+   "startMs": 1240,
+   "endMs": 1538,
+   "timestampMs": 1389,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " weniger",
+   "startMs": 1538,
+   "endMs": 1962,
+   "timestampMs": 1750,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " m\u00fcde.",
+   "startMs": 1962,
+   "endMs": 2259,
+   "timestampMs": 2110,
+   "confidence": null,
+   "highlight": true,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Er",
+   "startMs": 2860,
+   "endMs": 3079,
+   "timestampMs": 2970,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " blockiert",
+   "startMs": 3079,
+   "endMs": 3461,
+   "timestampMs": 3270,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " vor\u00fcbergehend",
+   "startMs": 3461,
+   "endMs": 4331,
+   "timestampMs": 3896,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " das",
+   "startMs": 4331,
+   "endMs": 4550,
+   "timestampMs": 4440,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Signal,",
+   "startMs": 4550,
+   "endMs": 4932,
+   "timestampMs": 4741,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " das",
+   "startMs": 4932,
+   "endMs": 5151,
+   "timestampMs": 5042,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " deinem",
+   "startMs": 5151,
+   "endMs": 5533,
+   "timestampMs": 5342,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Gehirn",
+   "startMs": 5533,
+   "endMs": 5915,
+   "timestampMs": 5724,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " M\u00fcdigkeit",
+   "startMs": 5915,
+   "endMs": 6460,
+   "timestampMs": 6187,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " meldet.",
+   "startMs": 6460,
+   "endMs": 6841,
+   "timestampMs": 6651,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Nach",
+   "startMs": 7710,
+   "endMs": 7928,
+   "timestampMs": 7819,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dem",
+   "startMs": 7928,
+   "endMs": 8146,
+   "timestampMs": 8037,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " ersten",
+   "startMs": 8146,
+   "endMs": 8526,
+   "timestampMs": 8336,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Schluck",
+   "startMs": 8526,
+   "endMs": 8744,
+   "timestampMs": 8635,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " gelangt",
+   "startMs": 8744,
+   "endMs": 9123,
+   "timestampMs": 8934,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " das",
+   "startMs": 9123,
+   "endMs": 9341,
+   "timestampMs": 9232,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Koffein",
+   "startMs": 9341,
+   "endMs": 9721,
+   "timestampMs": 9531,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " \u00fcber",
+   "startMs": 9721,
+   "endMs": 10101,
+   "timestampMs": 9911,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " deinen",
+   "startMs": 10101,
+   "endMs": 10480,
+   "timestampMs": 10291,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Verdauungstrakt",
+   "startMs": 10480,
+   "endMs": 11021,
+   "timestampMs": 10751,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " in",
+   "startMs": 11021,
+   "endMs": 11240,
+   "timestampMs": 11130,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " die",
+   "startMs": 11240,
+   "endMs": 11458,
+   "timestampMs": 11349,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Blutbahn.",
+   "startMs": 11458,
+   "endMs": 11837,
+   "timestampMs": 11647,
+   "confidence": null,
+   "highlight": true,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Von",
+   "startMs": 14310,
+   "endMs": 14524,
+   "timestampMs": 14417,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dort",
+   "startMs": 14524,
+   "endMs": 14739,
+   "timestampMs": 14631,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " erreicht",
+   "startMs": 14739,
+   "endMs": 15112,
+   "timestampMs": 14925,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " es",
+   "startMs": 15112,
+   "endMs": 15326,
+   "timestampMs": 15219,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dein",
+   "startMs": 15326,
+   "endMs": 15540,
+   "timestampMs": 15433,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Gehirn.",
+   "startMs": 15540,
+   "endMs": 15913,
+   "timestampMs": 15727,
+   "confidence": null,
+   "highlight": true,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Hier",
+   "startMs": 17910,
+   "endMs": 18135,
+   "timestampMs": 18022,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " sammelt",
+   "startMs": 18135,
+   "endMs": 18526,
+   "timestampMs": 18331,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " sich",
+   "startMs": 18526,
+   "endMs": 18751,
+   "timestampMs": 18639,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " im",
+   "startMs": 18751,
+   "endMs": 18976,
+   "timestampMs": 18864,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Laufe",
+   "startMs": 18976,
+   "endMs": 19368,
+   "timestampMs": 19172,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " des",
+   "startMs": 19368,
+   "endMs": 19593,
+   "timestampMs": 19480,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Tages",
+   "startMs": 19593,
+   "endMs": 19984,
+   "timestampMs": 19788,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " ein",
+   "startMs": 19984,
+   "endMs": 20209,
+   "timestampMs": 20096,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Stoff",
+   "startMs": 20209,
+   "endMs": 20434,
+   "timestampMs": 20321,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " namens",
+   "startMs": 20434,
+   "endMs": 20825,
+   "timestampMs": 20630,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Adenosin",
+   "startMs": 20825,
+   "endMs": 21550,
+   "timestampMs": 21188,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " an,",
+   "startMs": 21550,
+   "endMs": 21775,
+   "timestampMs": 21662,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " der",
+   "startMs": 21775,
+   "endMs": 22000,
+   "timestampMs": 21887,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " zum",
+   "startMs": 22000,
+   "endMs": 22225,
+   "timestampMs": 22112,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Schlafdruck",
+   "startMs": 22225,
+   "endMs": 22616,
+   "timestampMs": 22420,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " beitr\u00e4gt.",
+   "startMs": 22616,
+   "endMs": 23008,
+   "timestampMs": 22812,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Doch",
+   "startMs": 24610,
+   "endMs": 24837,
+   "timestampMs": 24724,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Koffein",
+   "startMs": 24837,
+   "endMs": 25232,
+   "timestampMs": 25035,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " besetzt",
+   "startMs": 25232,
+   "endMs": 25628,
+   "timestampMs": 25430,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " bestimmte",
+   "startMs": 25628,
+   "endMs": 26191,
+   "timestampMs": 25909,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Adenosinrezeptoren",
+   "startMs": 26191,
+   "endMs": 27595,
+   "timestampMs": 26893,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " und",
+   "startMs": 27595,
+   "endMs": 27823,
+   "timestampMs": 27709,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " schw\u00e4cht",
+   "startMs": 27823,
+   "endMs": 28050,
+   "timestampMs": 27936,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dadurch",
+   "startMs": 28050,
+   "endMs": 28445,
+   "timestampMs": 28247,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dieses",
+   "startMs": 28445,
+   "endMs": 28840,
+   "timestampMs": 28642,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Signal.",
+   "startMs": 28840,
+   "endMs": 29235,
+   "timestampMs": 29038,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Du",
+   "startMs": 32510,
+   "endMs": 32701,
+   "timestampMs": 32605,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " f\u00fchlst",
+   "startMs": 32701,
+   "endMs": 32892,
+   "timestampMs": 32796,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dich",
+   "startMs": 32892,
+   "endMs": 33083,
+   "timestampMs": 32987,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " wacher",
+   "startMs": 33083,
+   "endMs": 33415,
+   "timestampMs": 33249,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " und",
+   "startMs": 33415,
+   "endMs": 33606,
+   "timestampMs": 33511,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " konzentrierter.",
+   "startMs": 33606,
+   "endMs": 34222,
+   "timestampMs": 33914,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Aber",
+   "startMs": 35110,
+   "endMs": 35471,
+   "timestampMs": 35291,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dein",
+   "startMs": 35471,
+   "endMs": 35679,
+   "timestampMs": 35575,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Schlafbedarf",
+   "startMs": 35679,
+   "endMs": 36194,
+   "timestampMs": 35936,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " ist",
+   "startMs": 36194,
+   "endMs": 36401,
+   "timestampMs": 36298,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " nicht",
+   "startMs": 36401,
+   "endMs": 36609,
+   "timestampMs": 36505,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " verschwunden.",
+   "startMs": 36609,
+   "endMs": 37124,
+   "timestampMs": 36867,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Wenn",
+   "startMs": 38410,
+   "endMs": 38634,
+   "timestampMs": 38522,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " die",
+   "startMs": 38634,
+   "endMs": 38858,
+   "timestampMs": 38746,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Wirkung",
+   "startMs": 38858,
+   "endMs": 39248,
+   "timestampMs": 39053,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " nachl\u00e4sst,",
+   "startMs": 39248,
+   "endMs": 39637,
+   "timestampMs": 39442,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " kann",
+   "startMs": 39637,
+   "endMs": 39861,
+   "timestampMs": 39749,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " die",
+   "startMs": 39861,
+   "endMs": 40085,
+   "timestampMs": 39973,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " M\u00fcdigkeit",
+   "startMs": 40085,
+   "endMs": 40641,
+   "timestampMs": 40363,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " zur\u00fcckkehren.",
+   "startMs": 40641,
+   "endMs": 41362,
+   "timestampMs": 41001,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Kaffee",
+   "startMs": 43510,
+   "endMs": 43905,
+   "timestampMs": 43708,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " ersetzt",
+   "startMs": 43905,
+   "endMs": 44300,
+   "timestampMs": 44103,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " also",
+   "startMs": 44300,
+   "endMs": 44696,
+   "timestampMs": 44498,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " keinen",
+   "startMs": 44696,
+   "endMs": 45091,
+   "timestampMs": 44893,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " Schlaf.",
+   "startMs": 45091,
+   "endMs": 45318,
+   "timestampMs": 45205,
+   "confidence": null,
+   "highlight": true,
+   "pageBreakAfter": true
+  },
+  {
+   "text": "Er",
+   "startMs": 45610,
+   "endMs": 45797,
+   "timestampMs": 45704,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " l\u00e4sst",
+   "startMs": 45797,
+   "endMs": 45984,
+   "timestampMs": 45891,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " dich",
+   "startMs": 45984,
+   "endMs": 46171,
+   "timestampMs": 46078,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " die",
+   "startMs": 46171,
+   "endMs": 46358,
+   "timestampMs": 46265,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " M\u00fcdigkeit",
+   "startMs": 46358,
+   "endMs": 46822,
+   "timestampMs": 46590,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " nur",
+   "startMs": 46822,
+   "endMs": 47009,
+   "timestampMs": 46916,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " vor\u00fcbergehend",
+   "startMs": 47009,
+   "endMs": 47750,
+   "timestampMs": 47380,
+   "confidence": null,
+   "highlight": true
+  },
+  {
+   "text": " weniger",
+   "startMs": 47750,
+   "endMs": 48214,
+   "timestampMs": 47982,
+   "confidence": null,
+   "highlight": false
+  },
+  {
+   "text": " sp\u00fcren.",
+   "startMs": 48214,
+   "endMs": 48540,
+   "timestampMs": 48377,
+   "confidence": null,
+   "highlight": false,
+   "pageBreakAfter": true
+  }
+ ],
+ "voice": {
+  "provider": "piper",
+  "model": "assets/tts/de/vits-piper-de_DE-thorsten-high/de_DE-thorsten-high.onnx",
+  "name": "Thorsten (Piper, de_DE, high)",
+  "lengthScale": 1.1,
+  "noiseScale": 0.6,
+  "noiseW": 0.8,
+  "paidApproved": false,
+  "paidAlternative": "vidIQ/ElevenLabs Otto FTNCalFNG5bRnkkaP5Ug (0 credits available)"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "from": 0.0,
+   "to": 7.4,
+   "title": "Hook: Kaffee -> Auge -> Gehirn"
+  },
+  {
+   "id": "s2",
+   "from": 7.4,
+   "to": 10.6,
+   "title": "Speiseroehre -> Magen"
+  },
+  {
+   "id": "s3",
+   "from": 10.6,
+   "to": 13.8,
+   "title": "Duenndarm -> Zotten -> Kapillare"
+  },
+  {
+   "id": "s4",
+   "from": 13.8,
+   "to": 17.6,
+   "title": "Im Blutgefaess"
+  },
+  {
+   "id": "s5",
+   "from": 17.6,
+   "to": 24.4,
+   "title": "Gehirn -> Neuron -> Adenosin"
+  },
+  {
+   "id": "s6",
+   "from": 24.4,
+   "to": 32.2,
+   "title": "Rezeptor: Adenosin vs. Koffein"
+  },
+  {
+   "id": "s7",
+   "from": 32.2,
+   "to": 37.4,
+   "title": "Zurueck zum Gesicht: wacher"
+  },
+  {
+   "id": "s8",
+   "from": 37.4,
+   "to": 43.2,
+   "title": "Zeitraffer: Wirkung laesst nach"
+  },
+  {
+   "id": "s9",
+   "from": 43.2,
+   "to": 49.6,
+   "title": "Botschaft + Loop"
+  }
+ ]
+}

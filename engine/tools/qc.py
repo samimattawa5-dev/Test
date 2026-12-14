@@ -22,17 +22,18 @@ def layout(frames_glob):
         rep[f.split('/')[-1]] = {'checks': m, 'ok': not bad}
     return rep
 
-def probe(mp4):
+def probe(mp4, want_fps=30):
     j = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4]))
     v = next(s for s in j['streams'] if s['codec_type'] == 'video'); a = [s for s in j['streams'] if s['codec_type'] == 'audio']
     num, den = map(int, v['r_frame_rate'].split('/'))
     res = {'codec': v['codec_name'], 'profile': v.get('profile'), 'pix_fmt': v['pix_fmt'], 'size': f"{v['width']}x{v['height']}",
            'fps': num/den, 'frames': int(v.get('nb_frames', 0)), 'duration': float(j['format']['duration']), 'audio': bool(a),
            'audio_codec': a[0]['codec_name'] if a else None}
-    res['ok'] = res['codec'] == 'h264' and res['size'] == '1080x1920' and abs(res['fps']-30) < 0.01 and res['audio'] and res['pix_fmt'] == 'yuv420p'
+    res['ok'] = res['codec'] == 'h264' and res['size'] == '1080x1920' and abs(res['fps']-want_fps) < 0.01 and (res['audio'] or not REQUIRE_AUDIO) and res['pix_fmt'] == 'yuv420p'
     return res
 
-def picture(mp4, fps=30):
+REQUIRE_AUDIO = True
+def picture(mp4, fps=30, allow=()):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', 'scale=90:160,format=gray', '-f', 'rawvideo', '-'])
     fr = np.frombuffer(raw, np.uint8).reshape(-1, 160, 90).astype(float)
     mean = fr.mean((1, 2)); std = fr.std((1, 2)); diff = np.abs(np.diff(fr, axis=0)).mean((1, 2))
@@ -44,10 +45,16 @@ def picture(mp4, fps=30):
         if run == fps: issues.append({'frame': int(i), 'type': 'frozen_1s'})
     med = np.median(diff) + 1e-6
     for i in np.where(diff > max(25, med*12))[0]: issues.append({'frame': int(i+1), 'type': 'jump_glitch'})
+    ok_t = lambda f: any(a <= f / fps <= b for a, b in allow)
+    issues = [x for x in issues if not ok_t(x['frame'])]
     return {'frames': len(fr), 'mean_luma': round(float(mean.mean()), 1), 'issues': issues, 'ok': not issues}
 
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'layout': r = layout(sys.argv[2])
-    elif mode == 'video': r = {'format': probe(sys.argv[2]), 'picture': picture(sys.argv[2])}
+    elif mode == 'video':
+        fps = float(sys.argv[3]) if len(sys.argv) > 3 else 30
+        allow = json.loads(sys.argv[4]) if len(sys.argv) > 4 else []   # intentional dark/cut windows [[t0,t1],...]
+        REQUIRE_AUDIO = not (len(sys.argv) > 5 and sys.argv[5] == 'noaudio')
+        r = {'format': probe(sys.argv[2], fps), 'picture': picture(sys.argv[2], int(round(fps)), allow)}
     print(json.dumps(r, indent=1))

@@ -1,0 +1,19 @@
+{
+ "stages": {
+  "voice": {
+   "status": "ok",
+   "hash": "22a44b5940b6ed79",
+   "seconds": 0,
+   "at": "2026-12-14T00:21:45.777Z",
+   "cached": 11,
+   "durationMs": 49600
+  },
+  "bed": {
+   "status": "ok",
+   "hash": "c13728f80b3b75d8",
+   "seconds": 2,
+   "at": "2026-12-14T00:21:47.553Z"
+  }
+ },
+ "chunks": {}
+}
