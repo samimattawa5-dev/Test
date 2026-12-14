@@ -160,7 +160,7 @@ await stageAsync('final', hashOf(codeHash(), plan()), async () => {
 			const t0 = Date.now();
 			log(`   ▶ ${r.id}: frames ${r.from}-${r.to}`);
 			await renderChunk(r, f);
-			const n = Number(run('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', f]).trim());
+			const n = Number(run('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', f]).replace(/[^0-9]/g, ''));
 			const want = r.to - r.from + 1;
 			if (n !== want) throw new Error(`chunk ${r.id}: ${n}/${want} frames (missing frames)`);
 			state.chunks[r.id] = {key, frames: n, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString()};

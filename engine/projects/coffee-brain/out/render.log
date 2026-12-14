@@ -17,3 +17,9 @@
 [00:48:58]    ▶ s2: frames 444-635
 [00:48:58]    ▶ s3: frames 636-827
 [00:48:58]    ▶ s4: frames 828-1055
+[00:53:59] ✖  final: chunk s2: NaN/192 frames (missing frames)
+[00:54:15] ▶  final
+[00:54:15]    ▶ s1: frames 0-443
+[00:54:15]    ▶ s2: frames 444-635
+[00:54:15]    ▶ s3: frames 636-827
+[00:54:15]    ▶ s4: frames 828-1055

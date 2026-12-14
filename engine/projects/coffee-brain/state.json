@@ -13,6 +13,10 @@
    "hash": "c13728f80b3b75d8",
    "seconds": 2,
    "at": "2026-12-14T00:21:47.553Z"
+  },
+  "final": {
+   "status": "failed",
+   "error": "chunk s2: NaN/192 frames (missing frames)"
   }
  },
  "chunks": {}
