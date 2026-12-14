@@ -2,10 +2,23 @@
 // depth of field (bokeh), bloom (mipmap), vignette, film grain, SMAA.
 // Parameters are updated in place every frame; effects are created once (no shader recompiles).
 import {useFrame, useThree} from '@react-three/fiber';
-import {BlendFunction, BloomEffect, DepthOfFieldEffect, EffectComposer, EffectPass, NoiseEffect, RenderPass, SMAAEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
+import {BlendFunction, BloomEffect, ShaderPass, DepthOfFieldEffect, EffectComposer, EffectPass, NoiseEffect, RenderPass, SMAAEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
 import React, {useEffect, useMemo} from 'react';
 import {getInputProps, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
+
+const sanitizeMat = () => new THREE.ShaderMaterial({
+	uniforms: {inputBuffer: {value: null}},
+	vertexShader: 'varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 1.0, 1.0); }',
+	fragmentShader: `uniform sampler2D inputBuffer; varying vec2 vUv;
+	void main(){
+		vec4 c = texture2D(inputBuffer, vUv);
+		if (any(isnan(c)) || any(isinf(c)) || any(greaterThan(abs(c), vec4(6e4)))) c = vec4(0.0, 0.0, 0.0, 1.0);
+		gl_FragColor = vec4(clamp(c.rgb, 0.0, 64.0), clamp(c.a, 0.0, 1.0));
+	}`,
+	depthWrite: false,
+	depthTest: false,
+});
 
 export type PostParams = {focus: number; range: number; bokeh: number; bloom?: number; bloomThreshold?: number; vignette?: number; grain?: number; dof?: boolean};
 
@@ -16,6 +29,9 @@ export const CinePost: React.FC<PostParams> = (p) => {
 	const c = useMemo(() => {
 		const composer = new EffectComposer(gl, {frameBufferType: THREE.HalfFloatType, multisampling: 0});
 		composer.addPass(new RenderPass(scene, camera));
+		// sanitize HDR: a single NaN/Inf pixel (e.g. a degenerate normal) is spread over the whole frame by the
+		// mipmap bloom and DOF blur → black frames. Replace non-finite values and clamp extreme highlights.
+		if (!fx.includes('nosan')) composer.addPass(new ShaderPass(sanitizeMat(), 'inputBuffer'));
 		const dof = new DepthOfFieldEffect(camera, {worldFocusDistance: p.focus, worldFocusRange: p.range, bokehScale: p.bokeh, resolutionScale: 0.5});
 		const bloom = new BloomEffect({intensity: p.bloom ?? 0.9, luminanceThreshold: p.bloomThreshold ?? 0.62, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.72});
 		const vig = new VignetteEffect({offset: 0.22, darkness: p.vignette ?? 0.62});

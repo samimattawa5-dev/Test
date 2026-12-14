@@ -324,9 +324,10 @@ export const s1s2State = (t: number): BodyState => ({
 });
 
 export const s7State = (t: number): BodyState => ({
-	skin: ramp(t, 33.6, 35.2),
-	skullXr: 0.5,
-	skull: ramp(t, 33.4, 34.8),
+	// no opaque skull on the way out (it read as a bare skull with bulging eyes); x-ray skull fades, skin fades in
+	skin: ramp(t, 33.4, 35.0, EASE.soft),
+	skullXr: 0.5 * (1 - ramp(t, 33.2, 34.8)),
+	skull: 0,
 	brainGlow: 1 - ramp(t, 34.4, 36),
 	brainTint: 1,
 	pulse: 0,

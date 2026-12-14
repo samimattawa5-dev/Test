@@ -187,7 +187,14 @@ export const VesselWorld: React.FC<{t: number; mols: Record<string, MolData>}> =
 		const tan = VESSEL.getTangentAt(u);
 		const nrm = new THREE.Vector3(0, 1, 0).cross(tan).normalize();
 		const bin = tan.clone().cross(nrm);
-		pos.add(nrm.multiplyScalar(Math.cos(c.ang + t * 0.2) * c.rad)).add(bin.multiplyScalar(Math.sin(c.ang + t * 0.2) * c.rad));
+		// keep-out tube around the camera path: cells near the camera drift to the wall instead of crossing the lens
+		let du = u - cam.u;
+		if (du > 0.5) du -= 1;
+		if (du < -0.5) du += 1;
+		const along = du * VLEN;
+		const prox = Math.max(0, 1 - Math.max(0, Math.abs(along) - 1.2) / 3.5);
+		const rad = c.rad + (Math.max(c.rad, 2.25) - c.rad) * prox * prox * (3 - 2 * prox);
+		pos.add(nrm.multiplyScalar(Math.cos(c.ang + t * 0.2) * rad)).add(bin.multiplyScalar(Math.sin(c.ang + t * 0.2) * rad));
 		const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(c.spin + t * (0.6 + c.tumble), c.spin * 0.7 + t * 0.4, 0));
 		m.compose(pos, q, new THREE.Vector3(0.62, 0.62, 0.62));
 		g.inst.setMatrixAt(i, m);

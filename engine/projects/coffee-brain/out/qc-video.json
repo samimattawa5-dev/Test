@@ -1,0 +1,43 @@
+{
+ "final": {
+  "format": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "size": "1080x1920",
+   "fps": 60,
+   "frames": 2976,
+   "duration": 49.6,
+   "audio": true,
+   "audio_codec": "aac",
+   "ok": true
+  },
+  "picture": {
+   "frames": 2976,
+   "mean_luma": 94.6,
+   "issues": [],
+   "ok": true
+  }
+ },
+ "noVoice": {
+  "format": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "size": "1080x1920",
+   "fps": 60,
+   "frames": 2976,
+   "duration": 49.6,
+   "audio": true,
+   "audio_codec": "aac",
+   "ok": true
+  },
+  "picture": {
+   "frames": 2976,
+   "mean_luma": 94.6,
+   "issues": [],
+   "ok": true
+  }
+ },
+ "loudness": "I:         -14.4 LUFS"
+}

@@ -181,7 +181,7 @@ await stageAsync('final', hashOf(codeHash(), plan()), async () => {
 		const key = hashOf(code, pl, r);
 		const f = path.join(CH, `${r.id}.mp4`);
 		const cached = state.chunks[r.id]?.key === key && fs.existsSync(f);
-		if (onlyScene ? onlyScene !== r.id && fs.existsSync(f) : cached && !force) {
+		if (onlyScene ? !onlyScene.split(',').includes(r.id) && fs.existsSync(f) : cached && !force) {
 			log(`   ⏭  ${r.id} (${r.from}-${r.to}) محفوظ مسبقاً`);
 			continue;
 		}
@@ -234,14 +234,31 @@ await stageAsync('repair', hashOf(Object.values(state.chunks).map((c) => c.key +
 });
 
 // 6) mux: concat chunks, mix voice + bed, loudness -14 LUFS; also a version without voice-over
+// two-pass EBU R128 loudness: measure the mixed audio first, then normalise linearly (single-pass loudnorm undershoots)
+const loud2 = (inputs, pre, I) => {
+	// measure → static gain + look-ahead limiter (−1.7 dBTP) → re-measure and correct (limiter eats loudness on transients)
+	const measure = (chain) => {
+		const m = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...inputs, '-filter_complex', `${pre}${chain}ebur128[a]`, '-map', '[a]', '-f', 'null', '-'], {encoding: 'utf8'});
+		return Number([...m.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()[1]);
+	};
+	const lim = 'alimiter=limit=0.82:level=0:attack=4:release=60:asc=1';
+	let gain = I - measure('');
+	for (let k = 0; k < 3; k++) {
+		const got = measure(`volume=${gain.toFixed(2)}dB,${lim},`);
+		if (Math.abs(got - I) < 0.3) break;
+		gain += I - got;
+	}
+	return `volume=${gain.toFixed(2)}dB,${lim}`;
+};
 stage('mux', hashOf(state.chunks, path.join(PUB, 'vo.wav'), path.join(PUB, 'bed.wav'), S.mix ?? {}), () => {
 	const list = path.join(CH, 'list.txt');
 	fs.writeFileSync(list, ranges().map((r) => `file '${path.join(CH, r.id + '.mp4')}'`).join('\n'));
 	const dur = (plan().durationMs / 1000).toFixed(3);
 	const bedGain = S.mix?.bed ?? 0.34;
-	const v = ['-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '17', '-preset', 'slow', '-r', String(FPS), '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-t', dur];
-	run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(PUB, 'vo.wav'), '-i', path.join(PUB, 'bed.wav'), '-filter_complex', `[1:a]volume=1.0[v];[2:a]volume=${bedGain}[b];[v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]`, '-map', '0:v', '-map', '[a]', ...v, path.join(OUT, `${proj}.mp4`)]);
-	run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(PUB, 'bed.wav'), '-filter_complex', `[1:a]volume=1.0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`, '-map', '0:v', '-map', '[a]', ...v, path.join(OUT, `${proj}-ohne-sprecher.mp4`)]);
+	const v = ['-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '19', '-preset', 'slow', '-maxrate', '14M', '-bufsize', '28M', '-r', String(FPS), '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-t', dur];
+	const mixPre = `[1:a]volume=1.0[v];[2:a]volume=${bedGain}[b];[v][b]amix=inputs=2:normalize=0,`;
+	run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(PUB, 'vo.wav'), '-i', path.join(PUB, 'bed.wav'), '-filter_complex', `${mixPre}${loud2(['-i', path.join(PUB, 'vo.wav'), '-i', path.join(PUB, 'bed.wav')], mixPre.replaceAll('[1:a]', '[0:a]').replaceAll('[2:a]', '[1:a]'), -14)},aresample=48000[a]`, '-map', '0:v', '-map', '[a]', ...v, path.join(OUT, `${proj}.mp4`)]);
+	run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(PUB, 'bed.wav'), '-filter_complex', `[1:a]${loud2(['-i', path.join(PUB, 'bed.wav')], '[0:a]', -16)},aresample=48000[a]`, '-map', '0:v', '-map', '[a]', ...v, path.join(OUT, `${proj}-ohne-sprecher.mp4`)]);
 });
 // 7) subtitles: SRT + WebVTT per phrase (max 2 lines x 42 chars) and word-timed JSON
 stage('subs', hashOf(plan()), () => {
