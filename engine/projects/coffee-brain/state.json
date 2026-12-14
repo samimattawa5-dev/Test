@@ -19,5 +19,12 @@
    "error": "chunk s2: NaN/192 frames (missing frames)"
   }
  },
- "chunks": {}
+ "chunks": {
+  "s2": {
+   "key": "c3de414f2204c71d",
+   "frames": 192,
+   "seconds": 299,
+   "at": "2026-12-14T00:59:13.944Z"
+  }
+ }
 }
