@@ -6,3 +6,5 @@ assets/tts/*.onnx
 assets/tts/*.bin
 projects/*/cache/
 assets/tts/de/
+projects/*/state.json
+projects/*/out/render.log
