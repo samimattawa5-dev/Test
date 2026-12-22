@@ -1,9 +1,10 @@
 import { THREE } from './util.js';
-import * as SHOTS from './shots.js';
+import * as STORY from './shots.js';
+import * as SONG from './song.js';
 import { createPostStack } from '../lib/post-stack.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawText } from './text.js';
-const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 1440), H = W * 3 / 4;
+const Q = new URLSearchParams(location.search), SHOTS = Q.get('cut') === 'story' ? STORY : SONG, W = +(Q.get('w') || 1440), H = W * 3 / 4;
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;

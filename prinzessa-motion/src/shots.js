@@ -5,25 +5,25 @@ import { sky, blocks, road, lamps, lights, hobbyHorse, rose, heart, car, box } f
 import { create as stairs } from '../lib/kits/primitives/stairs.js';
 import { create as railing } from '../lib/kits/primitives/railing.js';
 export const BPM = 100, BEAT = 60 / BPM;
-const strike = (x, k) => x < 0 ? 0 : x < .17 ? smooth(x / .17) * Math.exp(-.17 * k * .5) : Math.exp(-(x - .085) * k);   // three-frame attack, then decay
-const hit = (b, at, k = 4) => strike(b - at, k);
-const pulse = (b, k = 5) => { const x = b - Math.floor(b); return Math.max(strike(x, k), Math.exp(-(x + .915) * k) * (1 - clamp(x / .17))); };
-const blink = (b, ...at) => Math.max(0, ...at.map(a => 1 - Math.abs(b - a) / .11));
+export const strike = (x, k) => x < 0 ? 0 : x < .17 ? smooth(x / .17) * Math.exp(-.17 * k * .5) : Math.exp(-(x - .085) * k);   // three-frame attack, then decay
+export const hit = (b, at, k = 4) => strike(b - at, k);
+export const pulse = (b, k = 5) => { const x = b - Math.floor(b); return Math.max(strike(x, k), Math.exp(-(x + .915) * k) * (1 - clamp(x / .17))); };
+export const blink = (b, ...at) => Math.max(0, ...at.map(a => 1 - Math.abs(b - a) / .11));
 /** mouth opening for syllables that start at the given beats */
-const sing = (b, at, d = .40) => Math.max(0, ...at.map(a => b < a || b > a + d ? 0 : Math.sin(Math.PI * Math.pow((b - a) / d, .7))));
-const voice = (v, rest) => v > .22 ? { mouth: 'open', mo: .45 + .75 * v } : { mouth: rest };
-const cam = fov => new THREE.PerspectiveCamera(fov, 4 / 3, .05, 200);
+export const sing = (b, at, d = .40) => Math.max(0, ...at.map(a => b < a || b > a + d ? 0 : Math.sin(Math.PI * Math.pow((b - a) / d, .7))));
+export const voice = (v, rest) => v > .22 ? { mouth: 'open', mo: .45 + .75 * v } : { mouth: rest };
+export const cam = fov => new THREE.PerspectiveCamera(fov, 4 / 3, .05, 200);
 const T = new THREE.Vector3();
 /** place the camera and add the whip-pan that hides each cut */
-function aim(c, pos, look, { roll = 0, fov } = {}, b, s) {
+export function aim(c, pos, look, { roll = 0, fov } = {}, b, s) {
   c.position.set(...pos); c.up.set(0, 1, 0); T.set(...look); c.lookAt(T); if (fov) c.fov = fov;
   if (s) { const i = s.first ? 0 : 1 - prog(b, s.a, s.a + .30), o = s.last ? 0 : prog(b, s.b - .24, s.b); const d = s.whip || [1, 0], e = s.whipOut || [1, 0];
     c.rotateY(d[0] * inCubic(i) * .85 - e[0] * inCubic(o) * .85); c.rotateX(d[1] * inCubic(i) * .7 - e[1] * inCubic(o) * .7); }
   c.rotateZ(roll);
 }
-const shot = (o) => { o.build0 = o.build; o.build = ctx => o.build0(ctx, o); return o; };
-const sweatM = () => new THREE.MeshStandardMaterial({ color: '#9fdcff', roughness: .05, transparent: true, opacity: .85, emissive: '#3a90d0', emissiveIntensity: .35 });
-function street(scene, o = {}) {
+export const shot = (o) => { o.build0 = o.build; o.build = ctx => o.build0(ctx, o); return o; };
+export const sweatM = () => new THREE.MeshStandardMaterial({ color: '#9fdcff', roughness: .05, transparent: true, opacity: .85, emissive: '#3a90d0', emissiveIntensity: .35 });
+export function street(scene, o = {}) {
   sky(scene, o.sky); blocks(scene, o.blocks || [[-9.5, -9, 6, 8.5, 6], [-13, -20, 7, 13, 6, '#1f2850'], [10, -11, 6.5, 7, 6, '#2b2f5c'], [14, -22, 8, 11, 6, '#1f2850'], [-4.5, -30, 7, 7.5, 5, '#1a2247'], [6.5, -34, 8, 9, 5, '#1a2247']]);
   scene.add(box(9, .16, 90, .05, std('#2c3458', .8), [-9, .08, -20]), box(9, .16, 90, .05, std('#2c3458', .8), [9, .08, -20])); scene.fog = new THREE.Fog('#141c40', 14, 70);
 }

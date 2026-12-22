@@ -58,6 +58,9 @@ export function makeFigure(o) {
   if (o.chain) { const gm = std('#ffc23a', .22, 1, { envMapIntensity: 1.5 });
     for (let i = 0; i <= 30; i++) { const u = i / 30 * 2 - 1, x = u * .085, y = .475 - .135 * Math.pow(1 - u * u, .62); torso.add(mesh(new THREE.SphereGeometry(.0098, 10, 8), gm, [x, y, chest(x, y) + .010])); }
     torso.add(mesh(new THREE.CylinderGeometry(.027, .027, .012, 26), gm, [0, .315, chest(0, .315) + .012], [Math.PI / 2 - .12, 0, 0])); }
+  if (o.belly) torso.add(mesh(new THREE.SphereGeometry(.185, 36, 26).scale(1.05, 1, .95), topM, [0, .15, .045]));
+  if (o.bow) { const rm = std(o.bow, .4); torso.add(mesh(new THREE.SphereGeometry(.075, 24, 18).scale(.72, 1.75, .3), std('#fbf7ee', .5), [0, .335, .098], [-.10, 0, 0])); for (const q of [-1, 1]) torso.add(mesh(new THREE.ConeGeometry(.036, .068, 18).scale(1, 1, .5), rm, [q * .034, .462, .118], [0, 0, q * Math.PI / 2])); torso.add(mesh(new THREE.SphereGeometry(.017, 14, 12), rm, [0, .462, .125])); }
+  if (o.gown) { const gm = std(o.gown, .5, 0, { side: THREE.DoubleSide }); hips.add(mesh(lathe([[.395, -.800], [.390, -.815], [.375, -.80], [.300, -.52], [.225, -.20], [.176, -.02], [.140, .07], [.12, .09]], 64), gm)); hips.add(mesh(new THREE.TorusGeometry(.388, .014, 10, 60), std(o.trim, .5), [0, -.805, 0], [Math.PI / 2, 0, 0])); }
   if (o.skirt) hips.add(mesh(lathe([[.285, -.285], [.280, -.30], [.268, -.29], [.232, -.12], [.196, 0], [.150, .06], [.13, .085]], 60).scale(1, 1, .86), std(o.skirt, .55, 0, { side: THREE.DoubleSide })));
   // head
   neck.position.set(0, .53, 0); head.position.set(0, .235, .012);
@@ -120,6 +123,14 @@ export function makeFigure(o) {
       hairG.add(mesh(lock([[s * .004, .243, .070], [s * .075, .222, .128], [s * .150, .150, .130], [s * .195, .040, .085], [s * .204, -.06, .060]], tip(.036), .8), hairM)); }
     for (const s of [-1, 1]) head.add(mesh(new THREE.TorusGeometry(.030, .0055, 10, 28), std('#ffc23a', .22, 1, { envMapIntensity: 1.5 }), [s * .203, -.075, .03], [0, .6 * s, 0]));
   }
+  if (o.curls) { const cm = std(o.hair, .38), n = 70; for (let i = 0; i < n; i++) { const u = (i + .5) / n, ph = Math.acos(1 - 1.52 * u), th = i * 2.39996, x = Math.sin(ph) * Math.sin(th), y = Math.cos(ph), z = Math.sin(ph) * Math.cos(th); if (z > .40 && y < .70) continue;
+      const R = .205 + (y < .1 ? .035 : 0), q = mesh(new THREE.SphereGeometry(.062 + .012 * (i % 3), 18, 14), cm, [x * R, .055 + y * .19, z * R - .012]); hairG.add(q); }
+    for (const q of [-1, 1]) for (let i = 0; i < 4; i++) hairG.add(mesh(new THREE.SphereGeometry(.058, 18, 14), cm, [q * (.198 + .012 * (i % 2)), .06 - i * .070, .060 + .01 * i])); head.add(mesh(new THREE.SphereGeometry(.0075, 10, 8), dark, [.088, -.092, headZ(-.092) * .90 + .003])); }
+  if (o.hairShell) hairG.add(mesh(new THREE.SphereGeometry(.212, 48, 24, 0, 7, 0, Math.PI * .5).scale(1, .72, 1), hairM, [0, .105, -.022], [-.30, 0, 0]));
+  if (o.moustache) for (const q of [-1, 1]) head.add(mesh(new THREE.SphereGeometry(.040, 22, 16).scale(1.35, .55, .6), hairM, [q * .042, -.074, headZ(-.074) + .004], [0, q * .3, -q * .28]));
+  if (o.glasses) { const gm = std('#0c0d12', .12, .2, { envMapIntensity: 2 }); for (const q of [-1, 1]) head.add(mesh(new RoundedBoxGeometry(.135, .088, .022, 4, .03), gm, [q * .078, .036, headZ(.036) + .030], [0, q * .22, 0])); head.add(mesh(new THREE.CapsuleGeometry(.007, .05, 4, 8), gm, [0, .052, headZ(.036) + .036], [0, 0, Math.PI / 2])); }
+  if (o.veil) { const vm = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .7, transparent: true, opacity: .50, side: THREE.DoubleSide, depthWrite: false }); const v = new THREE.Group(); v.position.set(0, .10, -.03); head.add(v); v.add(mesh(lathe([[.40, -.95], [.345, -.62], [.285, -.28], [.248, -.02], [.205, .09], [.11, .165], [0, .185]], 60, Math.PI * .36, Math.PI * 1.28), vm, undefined, undefined, false)); root.userData.veil = v;
+    for (let i = 0; i < 11; i++) { const a = -1.75 + i * .35; head.add(mesh(new THREE.SphereGeometry(.026, 14, 12), std(i % 2 ? '#ffffff' : '#f9a9c4', .5), [Math.sin(a) * .222, .158, Math.cos(a) * .205 - .01])); } }
   const crownG = crown(); crownG.position.set(0, .218, -.01); crownG.rotation.x = -.10; crownG.visible = !!o.crown; head.add(crownG);
   // limbs
   const arms = [], legs = [];
@@ -176,5 +187,6 @@ export function makeFigure(o) {
 }
 /** a hand target given in world space */
 export const W = (x, y, z) => Object.assign([x, y, z], { world: true });
+export const PAPA = { skin: '#c99872', hair: '#a7abb8', hairShell: true, moustache: true, glasses: true, belly: true, top: '#1f7a5a', trim: '#fff1dc', pants: '#2a2733', shoe: '#5a3322', shoeStripe: '#5a3322', chain: true, iris: '#4a2b16', lips: '#7a352b' };
 export const HERO = { skin: '#c08a63', hair: '#231a18', beard: true, top: '#e2262e', trim: '#fff1dc', stripe: '#fff1dc', pants: '#1c1e27', shoe: '#efe5d6', shoeStripe: '#e2262e', cap: '#1d2a4d', capTrim: '#fff1dc', capBack: true, chain: true, zip: true, iris: '#4a2b16', lips: '#7a352b' };
 export const PRIN = { female: true, skin: '#eeb48f', hair: '#4a2414', longHair: true, crown: true, top: '#f27aa2', trim: '#fff1dc', pants: '#f27aa2', skirt: '#eadcc8', bareLegs: true, tights: '#2a2333', shoe: '#efe5d6', shoeStripe: '#f27aa2', iris: '#3f6b3a', lips: '#c22a45', blush: 'rgba(240,80,100,.38)' };

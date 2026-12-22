@@ -1,6 +1,14 @@
-# Prinzessa – Motion-Graphics-Clip
+# Prinzessa – Motion-Graphics-Clips
 
-26,4 s, 1440×1080, 30 fps, 100 BPM. Eigene Figuren, eigene Textzeilen und ein eigener Beat;
+Zwei Schnitte, je 26,4 s, 1440×1080, 30 fps, 100 BPM:
+
+- **Song-Schnitt** (`src/song.js`, Standard): jedes Schlüsselwort bekommt im Moment des Gesangs ein eigenes Bild. Er passt auf den Ausschnitt
+  „zweite Refrainhälfte + Anfang der ersten Strophe“. Die Aufnahme liegt nicht im Repository: eigene Audiodatei als `out/song.wav` ablegen.
+- **Story-Schnitt** (`src/shots.js`, `?cut=story`): eigene Geschichte mit eigenem Beat, fertig als `prinzessa.mp4`.
+
+## Story-Schnitt
+
+Eigene Figuren, eigene Textzeilen und ein eigener Beat;
 Originalaufnahme und Songtext sind nicht enthalten. Zum Posten den echten Song über die Sound-Bibliothek der App auswählen.
 
 - `src/shots.js` – Szenen, Textzeilen (`text: [[Beat, 'WORT', 'r'|'y']]`) und Timing
@@ -10,6 +18,13 @@ Originalaufnahme und Songtext sind nicht enthalten. Zum Posten den echten Song �
 ```
 npm install
 python3 music.py out/beat.wav
-node render.mjs out/f 1440 0 791 4
+node render.mjs out/f 1440 0 791 4 '&cut=story'
 ffmpeg -framerate 30 -i out/f/f%04d.jpg -i out/beat.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa.mp4
+```
+
+## Song-Schnitt
+
+```
+node render.mjs out/g 1440 0 791 4
+ffmpeg -framerate 30 -i out/g/f%04d.jpg -i out/song.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa-song.mp4
 ```
