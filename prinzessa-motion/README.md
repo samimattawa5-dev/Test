@@ -1,0 +1,15 @@
+# Prinzessa – Motion-Graphics-Clip
+
+26,4 s, 1440×1080, 30 fps, 100 BPM. Eigene Figuren, eigene Textzeilen und ein eigener Beat;
+Originalaufnahme und Songtext sind nicht enthalten. Zum Posten den echten Song über die Sound-Bibliothek der App auswählen.
+
+- `src/shots.js` – Szenen, Textzeilen (`text: [[Beat, 'WORT', 'r'|'y']]`) und Timing
+- `src/rig.js` – Figuren, `src/sets.js` – Welt und Requisiten, `src/text.js` – Wort-für-Wort-Titel
+- `music.py` – Beat und Effekte, `lib/` – Bausteine aus 3dviz-pro-max (MIT)
+
+```
+npm install
+python3 music.py out/beat.wav
+node render.mjs out/f 1440 0 791 4
+ffmpeg -framerate 30 -i out/f/f%04d.jpg -i out/beat.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa.mp4
+```

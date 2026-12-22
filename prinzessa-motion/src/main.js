@@ -1,0 +1,28 @@
+import { THREE } from './util.js';
+import * as SHOTS from './shots.js';
+import { createPostStack } from '../lib/post-stack.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { drawText } from './text.js';
+const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 1440), H = W * 3 / 4;
+await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
+const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const post = createPostStack({ renderer: R, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), bloom: { threshold: 1.0, strength: .55, radius: .7 }, toneMapping: { mode: 'ACESFilmic', exposure: 1.05 } });
+post.composer.multisampling = +(Q.get('aa') || 4); post.setSize(W, H);
+const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.append(out); const g = out.getContext('2d');
+const vig = g.createRadialGradient(W / 2, H * .52, H * .42, W / 2, H * .52, H * .95); vig.addColorStop(0, 'rgba(4,6,16,0)'); vig.addColorStop(1, 'rgba(4,6,16,.62)');
+const top = g.createLinearGradient(0, 0, 0, H * .3); top.addColorStop(0, 'rgba(4,6,16,.55)'); top.addColorStop(1, 'rgba(4,6,16,0)');
+const cache = new Map(); const BEAT = SHOTS.BEAT;
+function shotAt(t) { let i = SHOTS.list.findIndex(s => t < s.b * BEAT - 1e-6); return i < 0 ? SHOTS.list.length - 1 : i; }
+function view(i) { if (!cache.has(i)) { const s = SHOTS.list[i].build({ env, aspect: W / H, R }); s.scene.environment = env; s.scene.environmentIntensity ??= .3; cache.clear(); cache.set(i, s); } return cache.get(i); }
+function paint(i, t) { const v = view(i); v.update(t / BEAT, t); v.camera.aspect = W / H; v.camera.updateProjectionMatrix(); v.camera.updateMatrixWorld(); post.composer.setMainScene(v.scene); post.composer.setMainCamera(v.camera); post.render(1 / 30); }
+window.TOTAL = SHOTS.list.at(-1).b * BEAT;
+window.frame = (t, q = .93) => {
+  const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT - t : 9);
+  const n = Q.has('fast') ? 1 : d < .14 ? 7 : 1;                         // 180-degree shutter only around the whip cuts
+  for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
+  g.globalAlpha = 1; g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H);
+  drawText(g, W, H, s, t / BEAT, BEAT); return out.toDataURL('image/jpeg', q);
+};
+window.READY = true;
