@@ -1,6 +1,6 @@
 # AchDeshalb! #2: Warum ist die andere Schlange immer schneller?
 
-Länge: ca. 40 s · 1080x1920 · 60 fps · Post: 23.12.2026 (Weihnachtseinkauf)
+Länge: 36,4 s · 1080x1920 · 60 fps · Post: 23.12.2026 (Weihnachtseinkauf)
 
 ## Look (wie Phantomstau V7.1)
 - Hintergrund Nachtblau, Ansicht von oben, Kassenbänder statt Fahrbahn
@@ -8,18 +8,21 @@ Länge: ca. 40 s · 1080x1920 · 60 fps · Post: 23.12.2026 (Weihnachtseinkauf)
 - Gelb = Held/Schlüsselwort, Rot = Problem, Türkis = Lösung
 - Oben kleine Zeile + große Headline, unten Untertitel (letztes Wort farbig)
 
-## Skript
+## Skript (Endfassung, Stimme: Roger von ElevenLabs)
 | Zeit | Oben | Sprecher | Bild |
 |---|---|---|---|
-| 0-3 | DU STEHST AN ... / **FALSCHE KASSE?** | Dieser gelbe Wagen steht gleich in der falschen Schlange. | 4 Kassen von oben, gelber Wagen fährt in Schlange 2 |
-| 3-7 | WIEDER MAL / **ALLE SCHNELLER** | Links geht's weiter. Rechts geht's weiter. Nur hier nicht. | Nachbarn rücken vor, Schlange 2 leuchtet rot |
-| 7-10 | PECH? / **NEIN. MATHE.** | Und das ist kein Pech. Das ist Mathe. | Zoom auf den gelben Wagen |
-| 10-17 | 01 / DIE CHANCE / **1 VON 4** | Vier Kassen, vier gleich lange Schlangen. Nur eine ist die schnellste. | Kassen blinken nacheinander, eine wird türkis |
-| 17-22 | 02 / DAS HEISST / **75 % FALSCH** | Deine Chance: eins zu vier. In drei von vier Fällen ist also eine andere schneller. | Zahl zählt auf 75 % hoch, rot |
-| 22-27 | 03 / DEIN KOPF / **MERKT NUR PECH** | Und wenn du mal überholst? Das vergisst du sofort. | Gelber Wagen überholt, Szene verblasst |
-| 27-34 | DIE LÖSUNG / **EINE SCHLANGE** | Die Lösung: eine Schlange für alle Kassen. Wer vorne steht, geht zur nächsten freien. | 4 Schlangen verschmelzen zu einer türkisen |
-| 34-37 | FALSCHE SCHLANGE? / **GIBT'S NICHT MEHR** | Dann gibt es keine falsche Schlange mehr. | Gelber Wagen kommt dran |
-| 37-41 | **AchDeshalb!** / Schick das deinem Einkaufspartner. / + Folgen | Und wenn du gerade gedacht hast: Ach, deshalb! Dann folg uns. | Gelber Wagen rollt in eine neue Schlange (Loop zum Anfang) |
+| 0-3,4 | IMMER DAS GLEICHE ... / **FALSCHE KASSE?** | Dieser gelbe Wagen steht gleich in der falschen Schlange. | 4 Kassen von oben, gelber Wagen fährt in Schlange 2 |
+| 3,4-6,1 | NEBENAN / **GEHT'S WEITER** | Links geht's weiter. Rechts geht's weiter. | Nachbarn rücken vor, türkis |
+| 6,1-7,4 | UND BEI DIR? / **NICHTS.** | Nur hier nicht. | Schlange 2 leuchtet rot, STOPP |
+| 7,4-10,3 | **PECH?** / **DAS IST MATHE** | Und das ist kein Pech. Das ist Mathe! | Zoom auf den gelben Wagen |
+| 10,3-15,1 | 01 / **4 KASSEN, GLEICH LANG** / **NUR 1 VON 4** | Vier Kassen, vier gleich lange Schlangen. Aber nur eine ist die schnellste. | Linie zeigt gleiche Länge, eine Kasse wird türkis |
+| 15,1-19,1 | 02 / **3 VON 4 MAL FALSCH** | In drei von vier Fällen ist also eine andere schneller als deine. | 4 Fälle: dreimal rot, einmal türkis |
+| 19,1-22,4 | 03 / **DU ÜBERHOLST** / **MERKT SICH NUR PECH** | Und wenn du mal überholst? Das vergisst du sofort. | Gelber Wagen überholt, Karte GLÜCK verschwindet |
+| 22,4-28,1 | DIE LÖSUNG / **EINE SCHLANGE** / **NÄCHSTE FREIE KASSE** | Die Lösung: eine Schlange für alle Kassen. Wer vorne steht, geht zur nächsten freien. | 4 Schlangen verschmelzen zu einer türkisen |
+| 28,1-30,8 | FALSCHE SCHLANGE? / **GIBT'S NICHT MEHR** | Und plötzlich gibt es keine falsche Schlange mehr. | Gelber Wagen kommt dran |
+| 30,8-36,4 | **AchDeshalb!** / Schick das deinem Einkaufspartner. / + Folgen | Und wenn du gerade gedacht hast: Ach, deshalb! Dann folg uns. | Gelber Wagen groß mit Ring |
+
+Video neu bauen: `kassenschlange-quelle/build.sh`
 
 ## Caption
 Warum ist die andere Schlange IMMER schneller? 🛒 Kein Pech, sondern Mathe. Mit wem stehst du morgen an der Kasse?

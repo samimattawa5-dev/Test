@@ -1,0 +1,4 @@
+const {draw,W,H,DUR}=require('./scene.js');const {spawn}=require('child_process');const FPS=60,N=Math.round(DUR*FPS);
+const i=+process.argv[2],n=+process.argv[3];const a=Math.floor(N*i/n),b=Math.floor(N*(i+1)/n);
+const ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',FPS,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','15','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-threads','2',`part${i}.mp4`],{stdio:['pipe','inherit','inherit']});
+(async()=>{for(let f=a;f<b;f++){const d=draw(f/FPS).data();if(!ff.stdin.write(Buffer.from(d)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();ff.on('close',c=>{console.log('part',i,b-a,'code',c)})})();

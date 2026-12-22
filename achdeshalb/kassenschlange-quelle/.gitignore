@@ -1,0 +1,7 @@
+node_modules/
+part*.mp4
+parts.txt
+mix.wav
+AchDeshalb_*.mp4
+*.png
+package-lock.json
