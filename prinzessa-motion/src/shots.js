@@ -16,7 +16,7 @@ export const cam = fov => new THREE.PerspectiveCamera(fov, 4 / 3, .05, 200);
 const T = new THREE.Vector3();
 /** place the camera and add the whip-pan that hides each cut */
 export function aim(c, pos, look, { roll = 0, fov } = {}, b, s) {
-  c.position.set(...pos); c.up.set(0, 1, 0); T.set(...look); c.lookAt(T); if (fov) c.fov = fov;
+  c.position.set(...pos); c.up.set(0, 1, 0); T.set(...look); c.lookAt(T); c.userData.focus = c.position.distanceTo(T); if (fov) c.fov = fov;
   if (s) { const i = s.first ? 0 : 1 - prog(b, s.a, s.a + .30), o = s.last ? 0 : prog(b, s.b - .24, s.b); const d = s.whip || [1, 0], e = s.whipOut || [1, 0];
     c.rotateY(d[0] * inCubic(i) * .85 - e[0] * inCubic(o) * .85); c.rotateX(d[1] * inCubic(i) * .7 - e[1] * inCubic(o) * .7); }
   c.rotateZ(roll);

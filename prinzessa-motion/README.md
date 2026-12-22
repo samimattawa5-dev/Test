@@ -12,7 +12,10 @@ Eigene Figuren, eigene Textzeilen und ein eigener Beat;
 Originalaufnahme und Songtext sind nicht enthalten. Zum Posten den echten Song über die Sound-Bibliothek der App auswählen.
 
 - `src/shots.js` – Szenen, Textzeilen (`text: [[Beat, 'WORT', 'r'|'y']]`) und Timing
-- `src/rig.js` – Figuren, `src/sets.js` – Welt und Requisiten, `src/text.js` – Wort-für-Wort-Titel
+- `src/rig.js` – Figuren (Posen, Hände, Mimik), `src/cloth.js` – Stoffe, Haut, Haare, Falten, Finger
+- `src/places.js` – Orte: Berliner Straße (Häuser, Läden, Kiosk, Bäume, Autos, Lichterketten) und eingerichtete Zimmer
+- `src/sets.js` – Himmel, Straße, Licht, `src/props.js` – Requisiten, `src/text.js` – Wort-für-Wort-Titel
+- `?cut=cast` – Modellblatt der Figuren (Vorder-, Seiten-, Rückansicht), z. B. `node shot.mjs out/c 720 0.3,0.9,1.5 '&cut=cast'`
 - `music.py` – Beat und Effekte, `lib/` – Bausteine aus 3dviz-pro-max (MIT)
 
 ```
