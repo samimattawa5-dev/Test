@@ -11,7 +11,7 @@ export function drawText(g, W, H, s, beat, BEAT) {
     for (const w of ws) { const e = outCubic(w.p), off = (1 - e) * W * .10, n = w.p < 1 ? 12 : 1, spread = (1 - e) * W * .055;
       const gr = g.createLinearGradient(0, y - px * .88, 0, y); gr.addColorStop(.2, COL[w.c][0]); gr.addColorStop(1, COL[w.c][1]);
       g.save(); g.fillStyle = gr;
-      if (n === 1) { g.globalAlpha = fade; g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = H * .016; g.shadowOffsetY = H * .005; g.fillText(w.w, x, y); }
+      if (n === 1) { g.globalAlpha = fade; g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = H * .016; g.shadowOffsetY = H * .005; g.lineJoin = 'round'; g.lineWidth = px * .075; g.strokeStyle = 'rgba(24,8,14,.80)'; g.strokeText(w.w, x, y); g.shadowColor = 'transparent'; g.fillText(w.w, x, y); }
       else for (let k = 0; k < n; k++) { g.globalAlpha = fade * clamp(w.p * 1.6) * 1.7 / n; g.fillText(w.w, x + off + (k / (n - 1) - .5) * 2 * spread, y); }
       g.restore(); x += (w.wd + sp) * (ws.indexOf(w) === ws.length - 1 ? 1 : 1); }
   });

@@ -41,9 +41,9 @@ function faceTex(o) {
     { const q = g.createRadialGradient(W * .5, H * .555, 0, W * .5, H * .555, 60); q.addColorStop(0, 'rgba(225,95,80,.22)'); q.addColorStop(1, 'rgba(225,95,80,0)'); g.fillStyle = q; g.fillRect(W * .5 - 60, H * .555 - 60, 120, 120); }
     if (o.beard) {
       const X = u => W * u, Y = v => H * v;
-      g.save(); g.filter = 'blur(10px)'; g.fillStyle = o.hair; g.globalAlpha = .95;      // short fade: everything around the face window
+      g.save(); g.filter = 'blur(10px)'; g.fillStyle = o.hair; if (o.dense) { const q = g.createLinearGradient(0, Y(.40), 0, Y(.66)); q.addColorStop(0, o.hair); q.addColorStop(.45, o.hair + 'b0'); q.addColorStop(1, o.hair + '00'); g.fillStyle = q; } g.globalAlpha = .95;      // short fade: everything around the face window
       if (o.dense) { g.save(); g.filter = 'blur(15px)'; g.globalAlpha = .80; g.beginPath(); for (const q of [-1, 1]) { const u = d => X(.5 + q * d); g.moveTo(u(.30), Y(.20)); g.lineTo(u(.182), Y(.20)); g.lineTo(u(.186), Y(.36)); g.lineTo(u(.206), Y(.43)); g.lineTo(u(.202), Y(.56)); g.lineTo(u(.30), Y(.56)); g.closePath(); } g.fill(); g.restore(); }
-      g.beginPath(); g.rect(-60, -60, W + 120, Y(.60) + 60);
+      g.beginPath(); g.rect(-60, -60, W + 120, Y(o.dense ? .68 : .60) + 60);
       g.moveTo(X(.30), Y(.27)); g.lineTo(X(.70), Y(.27)); g.lineTo(X(.715), Y(.42)); g.lineTo(X(.725), Y(.60)); g.lineTo(X(.275), Y(.60)); g.lineTo(X(.285), Y(.42)); g.closePath(); g.fill('evenodd');
       const q = g.createLinearGradient(0, Y(.52), 0, Y(.66)); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       q.addColorStop(0, 'rgba(0,0,0,0)'); g.filter = 'blur(12px)'; g.globalAlpha = .82; g.fillStyle = o.hair;   // beard along the jaw
@@ -100,10 +100,10 @@ export function makeFigure(o) {
     const ball = new THREE.Group(); e.add(ball);
     ball.add(mesh(new THREE.SphereGeometry(.0640, 48, 18, 0, Math.PI * 2, 0, .60).rotateX(Math.PI / 2), iris, undefined, undefined, false));
     e.add(mesh(new THREE.SphereGeometry(.0092, 12, 10).scale(1, 1.15, .4), hl, [.018, .022, .0585], undefined, false)); e.add(mesh(new THREE.SphereGeometry(.0042, 10, 8).scale(1, 1, .5), hl, [-.016, -.014, .0610], undefined, false));
-    { const lo = mesh(new THREE.SphereGeometry(.0652, 36, 12, 0, 7, Math.PI * .5, Math.PI / 2), lowM, undefined, [.72, 0, 0], false); e.add(lo); }
+    { const lo = mesh(new THREE.SphereGeometry(.0652, 36, 12, 0, 7, Math.PI * .5, Math.PI / 2), lowM, undefined, [.72, 0, 0], false); e.add(lo); e.userData.lo = lo; e.userData.hl = e.children.filter(q => q.material === hl); }
     const lid = new THREE.Group(); e.add(lid); lids.push(lid);
     lid.add(mesh(new THREE.SphereGeometry(.0675, 36, 18, 0, 7, 0, Math.PI / 2), lidM, undefined, undefined, false));
-    lid.add(mesh(new THREE.TorusGeometry(.0674, fem ? .0052 : .0036, 8, 36, Math.PI), fem ? pup : rimM, [0, 0, 0], [Math.PI / 2, 0, 0], false));
+    lid.add(mesh(new THREE.TorusGeometry(.0674, fem ? .0052 : o.lash ? .0046 : .0036, 8, 36, Math.PI), fem ? pup : o.lash ? std('#2a1712', .6) : rimM, [0, 0, 0], [Math.PI / 2, 0, 0], false));
     if (o.female) { lid.add(mesh(new THREE.TorusGeometry(.0672, .0042, 8, 30, Math.PI), pup, [0, 0, 0], [Math.PI / 2, 0, 0], false));
       for (let k = 0; k < 6; k++) { const a = Math.PI / 2 - s * (.25 + k * .21); const l = mesh(new THREE.ConeGeometry(.0042, .024 + .004 * k, 6), pup, [Math.cos(a) * .078, .008, Math.sin(a) * .078], undefined, false); l.quaternion.setFromUnitVectors(V(0, 1, 0), V(Math.cos(a), .45, Math.sin(a)).normalize()); lid.add(l); } }
     const bg = new THREE.Group(); bg.position.set(s * .080, .108, headZ(.108) + .002); bg.rotation.y = s * .38; head.add(bg); brows.push(bg);
@@ -163,7 +163,7 @@ export function makeFigure(o) {
   for (const s of [1, -1]) {
     const a = { up: new THREE.Group(), lo: new THREE.Group(), hand: new THREE.Group() }; torso.add(a.up, a.lo, a.hand);
     const armM = o.sleeveMap ? cloth(o.top, { map: o.sleeveMap }) : o.shortSleeve ? skinM : o.stripe ? cloth(o.top, { map: stripeTex(o.top, o.stripe, s) }) : topM;
-    if (o.shortSleeve) { a.up.add(mesh(taper(.050, .041, A1), skinM)); a.lo.add(mesh(taper(.041, .032, A2 - .012), o.inkMap ? skin('#ffffff', o.inkMap) : skinM)); }
+    if (o.shortSleeve) { a.up.add(mesh(taper(.050, .041, A1), skinM)); a.lo.add(mesh(o.inkMap ? setV(taper(.041, .032, A2 - .012).clone()) : taper(.041, .032, A2 - .012), o.inkMap ? skin('#ffffff', o.inkMap) : skinM)); }
     else { a.up.add(mesh(sleeve(.078 * (fem ? .86 : 1), .062, A1, { seed: 1 + s, top: .35, amp: .0062 }), armM)); a.lo.add(mesh(sleeve(.062, .052, A2 - .045, { seed: 4 + s, top: .8, bot: 1.1, amp: .0060 }), armM)); a.lo.add(mesh(rib(.044, .044, 22), trimM, [0, -A2 + .006, 0])); }
     if (o.puff) { a.up.add(mesh(pleats([[.052, -.125], [.088, -.105], [.106, -.055], [.092, .005], [.050, .050], [.0, .062]], 13, .045, 110), topM)); a.up.add(mesh(new THREE.TorusGeometry(.050, .009, 8, 30), trimM, [0, -.127, 0], [Math.PI / 2, 0, 0])); a.lo.add(mesh(new THREE.TorusGeometry(.0365, .0045, 8, 28), gold, [0, -A2 + .055, 0], [Math.PI / 2, .12, 0])); }
     if (o.watch && s > 0) { const wg = new THREE.Group(); wg.position.set(0, -A2 + .030, 0); wg.add(mesh(new THREE.TorusGeometry(.047, .009, 8, 30).scale(1, 1, 1.5), gold, undefined, [Math.PI / 2, 0, 0])); wg.add(mesh(new THREE.CylinderGeometry(.027, .029, .014, 28), gold, [.050, 0, .012], [0, 0, -Math.PI / 2]), mesh(new THREE.CylinderGeometry(.021, .021, .004, 28), std('#101630', .1), [.058, 0, .012], [0, 0, -Math.PI / 2])); a.lo.add(wg); }
@@ -203,7 +203,7 @@ export function makeFigure(o) {
     const FT = [p.fl, p.fr];
     legs.forEach((l, i) => { const f = FT[i]; const hp = l.hip.clone().applyMatrix4(hips.matrix); const r = solve(l, hp, V(f[0], ANK + f[1], f[2]), L1, L2, V(p.knee[0] + l.s * .12, p.knee[1], p.knee[2])); l.foot.position.copy(r.end); l.foot.rotation.set(f[3] || 0, f[4] || 0, 0); });
     eyes.forEach(e => e.rotation.set(-p.look[1] * .42, p.look[0] * .5, 0));
-    lids.forEach((l, i) => { const v = i === 1 && p.lid2 !== null ? p.lid2 : p.lid; l.rotation.x = lerp(-.74, 1.0, v); });
+    lids.forEach((l, i) => { const v = i === 1 && p.lid2 !== null ? p.lid2 : p.lid; l.rotation.x = lerp(-.74, o.lash ? .56 : 1.0, v); if (o.lash) { const c = clamp((v - .45) / .55), e = l.parent; e.userData.lo.rotation.x = lerp(.72, .50, c); e.scale.z = 1 - .40 * c; e.userData.hl.forEach(q => { q.visible = v < .5; }); } });
     brows.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = (fem ? .104 : .100) + p.brow * .022; b.rotation.z = -s * (p.browA + (fem ? .20 : .06)); });
     for (const k in mouths) mouths[k].visible = k === p.mouth; mouths.open.scale.set(.8 + .3 * p.mo, p.mo, 1);
     if (root.userData.hairBack) root.userData.hairBack.rotation.set(p.hairLag[0], 0, p.hairLag[1]);

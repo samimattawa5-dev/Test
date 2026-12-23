@@ -9,6 +9,7 @@ import { drawText } from './text.js';
 const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = W * 3 / 4;
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+R.localClippingEnabled = true;
 R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const post = createPostStack({ renderer: R, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), bloom: { threshold: 1.0, strength: .55, radius: .7 }, toneMapping: { mode: 'ACESFilmic', exposure: 1.05 } });
