@@ -2,11 +2,12 @@ import { THREE } from './util.js';
 import * as STORY from './shots.js';
 import * as SONG from './song.js';
 import * as CAST from './cast.js';
+import * as PROFILE from './profile.js';
 import { createPostStack } from '../lib/post-stack.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BlendFunction, Effect, DepthOfFieldEffect, EffectPass, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
 import { drawText } from './text.js';
-const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = W * 3 / 4;
+const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST, profile: PROFILE }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = W * 3 / 4;
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.localClippingEnabled = true;
@@ -31,7 +32,7 @@ window.frame = (t, q = .93) => {
   const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - T0 - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT + T0 - t : 9);
   const n = Q.has('fast') ? 1 : d < .14 ? 7 : 1;                         // 180-degree shutter only around the whip cuts
   for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT + T0 - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
-  g.globalAlpha = 1; g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 1; if (!SHOTS.PLAIN) { g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H); }
   drawText(g, W, H, s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); }; return out.toDataURL('image/jpeg', q);
 };
 // what is where: world position behind a picture point (u, v in 0..1 from the top left)
