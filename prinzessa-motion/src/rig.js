@@ -42,13 +42,14 @@ function faceTex(o) {
     if (o.beard) {
       const X = u => W * u, Y = v => H * v;
       g.save(); g.filter = 'blur(10px)'; g.fillStyle = o.hair; g.globalAlpha = .95;      // short fade: everything around the face window
+      if (o.dense) { g.save(); g.filter = 'blur(15px)'; g.globalAlpha = .80; g.beginPath(); for (const q of [-1, 1]) { const u = d => X(.5 + q * d); g.moveTo(u(.30), Y(.20)); g.lineTo(u(.182), Y(.20)); g.lineTo(u(.186), Y(.36)); g.lineTo(u(.206), Y(.43)); g.lineTo(u(.202), Y(.56)); g.lineTo(u(.30), Y(.56)); g.closePath(); } g.fill(); g.restore(); }
       g.beginPath(); g.rect(-60, -60, W + 120, Y(.60) + 60);
       g.moveTo(X(.30), Y(.27)); g.lineTo(X(.70), Y(.27)); g.lineTo(X(.715), Y(.42)); g.lineTo(X(.725), Y(.60)); g.lineTo(X(.275), Y(.60)); g.lineTo(X(.285), Y(.42)); g.closePath(); g.fill('evenodd');
       const q = g.createLinearGradient(0, Y(.52), 0, Y(.66)); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       q.addColorStop(0, 'rgba(0,0,0,0)'); g.filter = 'blur(12px)'; g.globalAlpha = .82; g.fillStyle = o.hair;   // beard along the jaw
       g.beginPath(); g.moveTo(X(.285), Y(.50)); g.bezierCurveTo(X(.305), Y(.66), X(.36), Y(.715), X(.425), Y(.705)); g.quadraticCurveTo(X(.5), Y(.735), X(.575), Y(.705));
       g.bezierCurveTo(X(.64), Y(.715), X(.695), Y(.66), X(.715), Y(.50)); g.lineTo(X(.74), Y(.50)); g.lineTo(X(.735), Y(.90)); g.lineTo(X(.265), Y(.90)); g.lineTo(X(.26), Y(.50)); g.closePath(); g.fill();
-      g.filter = 'blur(6px)'; g.globalAlpha = .6; g.lineWidth = 15; g.lineCap = 'round'; g.strokeStyle = o.hair;   // moustache
+      if (o.dense) { g.globalAlpha = .9; g.fill(); } g.filter = 'blur(6px)'; g.globalAlpha = o.dense ? .95 : .6; g.lineWidth = o.dense ? 25 : 15; g.lineCap = 'round'; g.strokeStyle = o.hair;   // moustache
       g.beginPath(); g.moveTo(X(.428), Y(.70)); g.quadraticCurveTo(X(.445), Y(.625), X(.5), Y(.618)); g.quadraticCurveTo(X(.555), Y(.625), X(.572), Y(.70)); g.stroke(); g.filter = 'none';
       const r = seeded(21); g.lineCap = 'butt'; for (let i = 0; i < 5200; i++) { const u = .262 + r() * .476, v = .47 + r() * .38, side = Math.abs(u - .5), edge = side > .20 ? .50 : side > .135 ? .50 + (.20 - side) * 2.6 : .685 - .02 * Math.cos((u - .5) * 24); if (v < edge - .012 + r() * .03) continue; const k = 18 + r() * 34 | 0; g.globalAlpha = .28 + r() * .4; g.strokeStyle = r() < .82 ? o.hair : `rgb(${k + 44},${k + 24},${k + 12})`; g.lineWidth = 1.4 + r() * 1.4; const x = X(u), y = Y(v), l = 7 + r() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (u - .5) * -14 + (r() - .5) * 4, y + l); g.stroke(); } g.restore();
     }
@@ -72,7 +73,7 @@ export function makeFigure(o) {
   // pelvis + torso
   const w = fem ? .86 : 1, torR = TORSO[o.belly ? 'belly' : fem ? 'her' : 'jacket'], dz = o.belly ? .88 : fem ? .74 : .80;
   hips.add(mesh(lathe([[0, -.115], [.09, -.110], [.150, -.06], [.166, .01], [.150, .08], [0, .11]], 40).scale(fem ? .66 : 1, 1, fem ? .56 : .80), pantM));
-  torso.add(mesh(setV(lathe([[0, torR[0][1]], ...spl(torR, 60).map(([x, y]) => [x * w, y]), [0, .502]], 72).scale(1, 1, dz)), (fem ? satin : cloth)(o.top, { map: topTex(o) })));
+  torso.add(mesh(setV(lathe([[0, torR[0][1]], ...spl(torR, 60).map(([x, y]) => [x * w, y]), [0, .502]], 72).scale(1, 1, dz)), (fem ? satin : cloth)(o.top, { map: o.paint ? canvasTex(2048, 1024, o.paint) : topTex(o) })));
   torso.add(mesh(taper(.050, .058, .10), skinM, [0, .57, 0]));
   const chest = (x, y) => { let R = .12; for (let i = 1; i < torR.length; i++) if (y <= torR[i][1]) { const [r0, y0] = torR[i - 1], [r1, y1] = torR[i]; R = lerp(r0, r1, clamp((y - y0) / (y1 - y0))); break; } return dz * Math.sqrt(Math.max(0, R * R * w * w - x * x)); };
   if (o.jacket) { torso.add(mesh(rib(.166, .070, 40, .012, .05).scale(1, 1, .82), trimM, [0, -.085, 0])); torso.add(mesh(rib(.082, .060, 30, .02, .05).scale(1, 1, .96), topM, [0, .478, .002], [-.10, 0, 0])); torso.add(mesh(new THREE.TorusGeometry(.079, .007, 8, 40).scale(1, .96, 1), trimM, [0, .536, -.004], [Math.PI / 2 - .10, 0, 0]));
@@ -161,8 +162,8 @@ export function makeFigure(o) {
   const arms = [], legs = [];
   for (const s of [1, -1]) {
     const a = { up: new THREE.Group(), lo: new THREE.Group(), hand: new THREE.Group() }; torso.add(a.up, a.lo, a.hand);
-    const armM = o.shortSleeve ? skinM : o.stripe ? cloth(o.top, { map: stripeTex(o.top, o.stripe, s) }) : topM;
-    if (o.shortSleeve) { a.up.add(mesh(taper(.050, .041, A1), skinM)); a.lo.add(mesh(taper(.041, .032, A2 - .012), skinM)); }
+    const armM = o.sleeveMap ? cloth(o.top, { map: o.sleeveMap }) : o.shortSleeve ? skinM : o.stripe ? cloth(o.top, { map: stripeTex(o.top, o.stripe, s) }) : topM;
+    if (o.shortSleeve) { a.up.add(mesh(taper(.050, .041, A1), skinM)); a.lo.add(mesh(taper(.041, .032, A2 - .012), o.inkMap ? skin('#ffffff', o.inkMap) : skinM)); }
     else { a.up.add(mesh(sleeve(.078 * (fem ? .86 : 1), .062, A1, { seed: 1 + s, top: .35, amp: .0062 }), armM)); a.lo.add(mesh(sleeve(.062, .052, A2 - .045, { seed: 4 + s, top: .8, bot: 1.1, amp: .0060 }), armM)); a.lo.add(mesh(rib(.044, .044, 22), trimM, [0, -A2 + .006, 0])); }
     if (o.puff) { a.up.add(mesh(pleats([[.052, -.125], [.088, -.105], [.106, -.055], [.092, .005], [.050, .050], [.0, .062]], 13, .045, 110), topM)); a.up.add(mesh(new THREE.TorusGeometry(.050, .009, 8, 30), trimM, [0, -.127, 0], [Math.PI / 2, 0, 0])); a.lo.add(mesh(new THREE.TorusGeometry(.0365, .0045, 8, 28), gold, [0, -A2 + .055, 0], [Math.PI / 2, .12, 0])); }
     if (o.watch && s > 0) { const wg = new THREE.Group(); wg.position.set(0, -A2 + .030, 0); wg.add(mesh(new THREE.TorusGeometry(.047, .009, 8, 30).scale(1, 1, 1.5), gold, undefined, [Math.PI / 2, 0, 0])); wg.add(mesh(new THREE.CylinderGeometry(.027, .029, .014, 28), gold, [.050, 0, .012], [0, 0, -Math.PI / 2]), mesh(new THREE.CylinderGeometry(.021, .021, .004, 28), std('#101630', .1), [.058, 0, .012], [0, 0, -Math.PI / 2])); a.lo.add(wg); }

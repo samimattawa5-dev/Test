@@ -148,8 +148,9 @@ function rise2(scene, [x, y, z], n) { const H = Array.from({ length: n }, (_, i)
 function heartSmoke(scene, [x, y, z]) { scene.add(quiet(box(.30, .60, .30, .03, std('#a83a34', .8), [x, y - .30, z])), quiet(box(.38, .08, .38, .02, std('#fff1dc', .6), [x, y, z]))); const f = rise2(scene, [x, y + .05, z], 6); return f; }
 
 /** wraps the build of a shot: first the picture as it was, then the life behind it */
-export const dress = s => { const make = LIFE[s.a]; if (!make) return; const build = s.build; s.build = ctx => {
+export const dressFrom = L => s => { const make = L[s.a]; if (!make) return; const build = s.build; s.build = ctx => {
   const v = build(ctx), c = v.camera, ray = new THREE.Raycaster(), ref = (s.a + s.b) / 2; v.update(ref); c.aspect = 4 / 3; c.updateProjectionMatrix(); c.updateMatrixWorld(true); const dir = (x, y) => { ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), c); return ray.ray; };
   /** world point behind picture point (u, v) on the plane z = const, or on the ground */
   const at = (x, y, z) => { const r = dir(x, y), k = (z - r.origin.z) / r.direction.z; return r.origin.clone().addScaledVector(r.direction, k).toArray(); }, gr = (x, y, h = 0) => { const r = dir(x, y), k = (h - r.origin.y) / r.direction.y; return r.origin.clone().addScaledVector(r.direction, k).toArray(); };
   const live = make({ scene: v.scene, at, gr, s, nodes: v.nodes }), up = v.update; v.update = (b, t) => { up(b, t); live(b); }; return v; }; };
+export const dress = dressFrom(LIFE);

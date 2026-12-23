@@ -46,3 +46,22 @@ Die Bausteine dafür stehen in `src/life.js`. `window.probe(t, punkte)` in `src/
 node render.mjs out/g 1440 0 1895 4
 ffmpeg -framerate 30 -i out/g/f%04d.jpg -i out/song.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa-song.mp4
 ```
+
+## Weihnachts-Schnitt
+
+`?cut=xmas` – 31 Szenen, 134 Schläge pro Minute, 1974 Bilder (65,8 s), gleicher Aufbau wie der Song-Schnitt.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/xmas.js` | Tempo, Reihenfolge der Szenen |
+| `src/xmas-1.js`, `-2.js`, `-3.js` | die Szenen |
+| `src/xmas-kit.js` | Figuren, Posen, Dorf, Backstube, Gebäck |
+| `src/xmas-nimo.js` | der Rapper: Gesicht, Bart, vier Outfits (`mint`, `camo`, `rolli`, `latz`) und die Kostüme |
+| `src/xmas-life.js` | Hintergrund: Züge, Pinguine, Schneeballschlacht, Schlitten, hängende Plätzchen |
+| `src/xmas-cast.js` | Figurenblatt: `?cut=xmas&lineup=1` (`&costume=1`, `&back=1`, `&zoom=0…3`) |
+
+```
+node render.mjs out/xh 1440 0 1973 4 "&cut=xmas"
+```
+
+Ton und fertige Videos liegen nicht im Repository.

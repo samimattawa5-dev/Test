@@ -6,7 +6,7 @@ import { createPostStack } from '../lib/post-stack.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BlendFunction, Effect, DepthOfFieldEffect, EffectPass, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
 import { drawText } from './text.js';
-const Q = new URLSearchParams(location.search), SHOTS = { story: STORY, cast: CAST }[Q.get('cut')] || SONG, W = +(Q.get('w') || 1440), H = W * 3 / 4;
+const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = W * 3 / 4;
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -15,25 +15,25 @@ const post = createPostStack({ renderer: R, scene: new THREE.Scene(), camera: ne
 const dof = new DepthOfFieldEffect(new THREE.PerspectiveCamera(), { focusDistance: 4, focusRange: 11, bokehScale: 2.6, resolutionScale: .5 }), dofPass = new EffectPass(new THREE.PerspectiveCamera(), dof), grade = new EffectPass(new THREE.PerspectiveCamera(), new HueSaturationEffect({ saturation: .03 }), new BrightnessContrastEffect({ contrast: .05, brightness: .008 }));
 // one broken pixel (NaN) would spread through the lens blur and turn the whole frame black
 class Clean extends Effect { constructor() { super('Clean', 'float ok(const in float v) { return v >= 0.0 && v < 400.0 ? v : 0.0; } void mainImage(const in vec4 i, const in vec2 uv, out vec4 o) { o = vec4(ok(i.r), ok(i.g), ok(i.b), 1.0); }', { blendFunction: BlendFunction.SRC }); } }
-if (SHOTS === SONG && !Q.has('nodof')) { post.composer.addPass(dofPass, 1); post.composer.addPass(new EffectPass(new THREE.PerspectiveCamera(), new Clean()), 1); }
- if (SHOTS === SONG) post.composer.addPass(grade);
+if (CINE && !Q.has('nodof')) { post.composer.addPass(dofPass, 1); post.composer.addPass(new EffectPass(new THREE.PerspectiveCamera(), new Clean()), 1); }
+if (CINE) post.composer.addPass(grade);
 post.composer.multisampling = +(Q.get('aa') || 4); post.setSize(W, H);
 const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.append(out); const g = out.getContext('2d');
 const vig = g.createRadialGradient(W / 2, H * .52, H * .42, W / 2, H * .52, H * .95); vig.addColorStop(0, 'rgba(4,6,16,0)'); vig.addColorStop(1, 'rgba(4,6,16,.62)');
 const top = g.createLinearGradient(0, 0, 0, H * .3); top.addColorStop(0, 'rgba(4,6,16,.55)'); top.addColorStop(1, 'rgba(4,6,16,0)');
-const cache = new Map(); const BEAT = SHOTS.BEAT;
-function shotAt(t) { let i = SHOTS.list.findIndex(s => t < s.b * BEAT - 1e-6); return i < 0 ? SHOTS.list.length - 1 : i; }
+const cache = new Map(); const BEAT = SHOTS.BEAT, T0 = SHOTS.T0 || 0, bt = t => (t - T0) / BEAT;
+function shotAt(t) { let i = SHOTS.list.findIndex(s => t < s.b * BEAT + T0 - 1e-6); return i < 0 ? SHOTS.list.length - 1 : i; }
 function view(i) { if (!cache.has(i)) { const s = SHOTS.list[i].build({ env, aspect: W / H, R }); s.scene.environment = env; s.scene.environmentIntensity ??= .3; cache.clear(); cache.set(i, s); } return cache.get(i); }
-function paint(i, t) { const v = view(i); v.update(t / BEAT, t); v.camera.aspect = W / H; v.camera.updateProjectionMatrix(); v.camera.updateMatrixWorld(); post.composer.setMainScene(v.scene); post.composer.setMainCamera(v.camera); dof.cocMaterial.focusDistance = v.camera.userData.focus || 4; dof.cocMaterial.focusRange = v.focusRange || 11; post.render(1 / 30); }
-window.TOTAL = SHOTS.list.at(-1).b * BEAT;
+function paint(i, t) { const v = view(i); v.update(bt(t), t); v.camera.aspect = W / H; v.camera.updateProjectionMatrix(); v.camera.updateMatrixWorld(); post.composer.setMainScene(v.scene); post.composer.setMainCamera(v.camera); dof.cocMaterial.focusDistance = v.camera.userData.focus || 4; dof.cocMaterial.focusRange = v.focusRange || 11; post.render(1 / 30); }
+window.TOTAL = SHOTS.list.at(-1).b * BEAT + T0;
 window.frame = (t, q = .93) => {
-  const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT - t : 9);
+  const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - T0 - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT + T0 - t : 9);
   const n = Q.has('fast') ? 1 : d < .14 ? 7 : 1;                         // 180-degree shutter only around the whip cuts
-  for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
+  for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT + T0 - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
   g.globalAlpha = 1; g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H);
-  drawText(g, W, H, s, t / BEAT, BEAT); return out.toDataURL('image/jpeg', q);
+  drawText(g, W, H, s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); }; return out.toDataURL('image/jpeg', q);
 };
 // what is where: world position behind a picture point (u, v in 0..1 from the top left)
-window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(t / BEAT, t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;
+window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(bt(t), t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;
   return { cam: c.position.toArray(), fov: c.fov, hits: pts.map(([x, y]) => { r.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), c); const h = r.intersectObjects(v.scene.children, true).find(q => q.object.isMesh && q.object.visible && !q.object.material.depthWrite === false); return h ? h.point.toArray() : null; }) }; };
 window.READY = true;

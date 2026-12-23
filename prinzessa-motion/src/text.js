@@ -1,6 +1,6 @@
 // Word-by-word title line: each word whips in from the right with a horizontal shutter blur, the line re-centres.
 import { clamp, outCubic, smooth } from './util.js';
-const COL = { w: ['#fffdf6', '#cdc6b8'], r: ['#ff3038', '#b80f1b'], y: ['#ffd24a', '#e39b14'] };
+const COL = { w: ['#fffdf6', '#cdc6b8'], r: ['#ff3038', '#b80f1b'], y: ['#ffd24a', '#e39b14'], g: ['#7dff9a', '#1fae4a'] };
 export function drawText(g, W, H, s, beat, BEAT) {
   const px = H * .118, lh = H * .128, y0 = H * .142; g.font = `${px}px Anton`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   const lines = [[]]; for (const w of s.text || []) { if (w === '/') { lines.push([]); continue; } lines[lines.length - 1].push(w); }
