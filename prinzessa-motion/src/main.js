@@ -33,4 +33,7 @@ window.frame = (t, q = .93) => {
   g.globalAlpha = 1; g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H);
   drawText(g, W, H, s, t / BEAT, BEAT); return out.toDataURL('image/jpeg', q);
 };
+// what is where: world position behind a picture point (u, v in 0..1 from the top left)
+window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(t / BEAT, t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;
+  return { cam: c.position.toArray(), fov: c.fov, hits: pts.map(([x, y]) => { r.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), c); const h = r.intersectObjects(v.scene.children, true).find(q => q.object.isMesh && q.object.visible && !q.object.material.depthWrite === false); return h ? h.point.toArray() : null; }) }; };
 window.READY = true;

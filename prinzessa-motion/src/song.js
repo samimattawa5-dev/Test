@@ -10,6 +10,7 @@ import { vox, lips, A, groove, wobble, ru, gloss, swap, put, tex } from './acts.
 import { verse } from './song-verse.js';
 import { paris } from './song-paris.js';
 import { finale } from './song-finale.js';
+import { dress } from './decor.js';
 export { BEAT };
 export const list = [
   // darling -> princess -------------------------------------------------------------------------------------
@@ -220,3 +221,4 @@ export const list = [
     } }),
   ...verse, ...paris, ...finale,
 ];
+list.forEach(dress);   // background life: src/decor.js

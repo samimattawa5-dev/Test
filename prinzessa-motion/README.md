@@ -34,6 +34,12 @@ ffmpeg -framerate 30 -i out/f/f%04d.jpg -i out/beat.wav -c:v libx264 -crf 17 -pr
 | `src/song-paris.js` | 69–81,6 | Eiffelturm geht an, Propellerflug, eine Nacht auf dem Balkon, Liebespfeil |
 | `src/song-finale.js` | 81,6–105,3 | Thronsaal, Laufsteg, Gericht, Herz-Haus, Disco, Hochzeit |
 
+## Leben im Hintergrund
+
+`src/decor.js` legt über jede der 27 Szenen eine eigene Hintergrundebene (`dress`): Feuerwerk, Hochbahn, Neonschilder, Passanten, Tauben, Heißluftballons, Laser,
+LED-Wände, Karussell – und in jedem Bild steckt dieselbe orange Katze in einer anderen Rolle (Polizist, Koch, Dieb, Boxer, Amor, König, DJ, Trauzeuge …).
+Die Bausteine dafür stehen in `src/life.js`. `window.probe(t, punkte)` in `src/main.js` sagt, welche Stelle im Raum hinter einem Bildpunkt liegt.
+
 `src/acts.js` – gemeinsame Helfer und Outfits, `src/places2.js` – Orte und Requisiten der neuen Teile, `src/voice.js` – Mundöffnung passend zur Aufnahme.
 
 ```
