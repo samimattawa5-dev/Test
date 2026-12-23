@@ -4,7 +4,7 @@ import * as SONG from './song.js';
 import * as CAST from './cast.js';
 import { createPostStack } from '../lib/post-stack.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { DepthOfFieldEffect, EffectPass, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
+import { BlendFunction, Effect, DepthOfFieldEffect, EffectPass, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
 import { drawText } from './text.js';
 const Q = new URLSearchParams(location.search), SHOTS = { story: STORY, cast: CAST }[Q.get('cut')] || SONG, W = +(Q.get('w') || 1440), H = W * 3 / 4;
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
@@ -13,7 +13,10 @@ R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.typ
 const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const post = createPostStack({ renderer: R, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), bloom: { threshold: 1.0, strength: .55, radius: .7 }, toneMapping: { mode: 'ACESFilmic', exposure: 1.05 } });
 const dof = new DepthOfFieldEffect(new THREE.PerspectiveCamera(), { focusDistance: 4, focusRange: 11, bokehScale: 2.6, resolutionScale: .5 }), dofPass = new EffectPass(new THREE.PerspectiveCamera(), dof), grade = new EffectPass(new THREE.PerspectiveCamera(), new HueSaturationEffect({ saturation: .03 }), new BrightnessContrastEffect({ contrast: .05, brightness: .008 }));
-if (SHOTS === SONG && !Q.has('nodof')) post.composer.addPass(dofPass, 1); if (SHOTS === SONG) post.composer.addPass(grade);
+// one broken pixel (NaN) would spread through the lens blur and turn the whole frame black
+class Clean extends Effect { constructor() { super('Clean', 'float ok(const in float v) { return v >= 0.0 && v < 400.0 ? v : 0.0; } void mainImage(const in vec4 i, const in vec2 uv, out vec4 o) { o = vec4(ok(i.r), ok(i.g), ok(i.b), 1.0); }', { blendFunction: BlendFunction.SRC }); } }
+if (SHOTS === SONG && !Q.has('nodof')) { post.composer.addPass(dofPass, 1); post.composer.addPass(new EffectPass(new THREE.PerspectiveCamera(), new Clean()), 1); }
+ if (SHOTS === SONG) post.composer.addPass(grade);
 post.composer.multisampling = +(Q.get('aa') || 4); post.setSize(W, H);
 const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.append(out); const g = out.getContext('2d');
 const vig = g.createRadialGradient(W / 2, H * .52, H * .42, W / 2, H * .52, H * .95); vig.addColorStop(0, 'rgba(4,6,16,0)'); vig.addColorStop(1, 'rgba(4,6,16,.62)');

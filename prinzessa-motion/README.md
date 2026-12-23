@@ -1,9 +1,9 @@
 # Prinzessa – Motion-Graphics-Clips
 
-Zwei Schnitte, je 26,4 s, 1440×1080, 30 fps, 100 BPM:
+Zwei Schnitte, 1440×1080, 30 fps, 100 BPM (Song-Schnitt 63,2 s, Story-Schnitt 26,4 s):
 
 - **Song-Schnitt** (`src/song.js`, Standard): jedes Schlüsselwort bekommt im Moment des Gesangs ein eigenes Bild. Er passt auf den Ausschnitt
-  „zweite Refrainhälfte + Anfang der ersten Strophe“. Die Aufnahme liegt nicht im Repository: eigene Audiodatei als `out/song.wav` ablegen.
+  „zweite Refrainhälfte + Strophe + ganzer Refrain“. Die Aufnahme liegt nicht im Repository: eigene Audiodatei als `out/song.wav` ablegen.
 - **Story-Schnitt** (`src/shots.js`, `?cut=story`): eigene Geschichte mit eigenem Beat, fertig als `prinzessa.mp4`.
 
 ## Story-Schnitt
@@ -27,7 +27,16 @@ ffmpeg -framerate 30 -i out/f/f%04d.jpg -i out/beat.wav -c:v libx264 -crf 17 -pr
 
 ## Song-Schnitt
 
+| Datei | Beats | Bilder |
+|---|---|---|
+| `src/song.js` | 0–44 | Straße, Garderobe, Lügendetektor, Parkhaus-Herz, Strophe |
+| `src/song-verse.js` | 44–69 | Textmarker, Beauty-Container, Champion-Gürtel, Jury, Museum, Fingerschnipp nach Paris |
+| `src/song-paris.js` | 69–81,6 | Eiffelturm geht an, Propellerflug, eine Nacht auf dem Balkon, Liebespfeil |
+| `src/song-finale.js` | 81,6–105,3 | Thronsaal, Laufsteg, Gericht, Herz-Haus, Disco, Hochzeit |
+
+`src/acts.js` – gemeinsame Helfer und Outfits, `src/places2.js` – Orte und Requisiten der neuen Teile, `src/voice.js` – Mundöffnung passend zur Aufnahme.
+
 ```
-node render.mjs out/g 1440 0 791 4
+node render.mjs out/g 1440 0 1895 4
 ffmpeg -framerate 30 -i out/g/f%04d.jpg -i out/song.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa-song.mp4
 ```

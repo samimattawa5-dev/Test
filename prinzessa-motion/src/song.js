@@ -3,23 +3,14 @@ import { THREE, V, mesh, std, glow, canvasTex, blob, taper, clamp, lerp, lerpA, 
 import { makeFigure, HERO, PRIN, PAPA, W, crown } from './rig.js';
 import { sky, blocks, road, lamps, lights, hobbyHorse, rose, heart, car, box } from './sets.js';
 import { strike, hit, pulse, blink, cam, shot, sweatM, aim, street, BEAT } from './shots.js';
-import { VOICE } from './voice.js';
 import { city, houses, room, planks, checker, tiles, tree, bench, bin, adColumn, bike, kiosk, fairy, parked, cafeSet, picture, pendant, plant, curtain, rack, awning, FRONTS } from './places.js';
 import { sleeve, cloth, skin, satin, makeHand, rib, strand } from './cloth.js';
 import { letter, star3, glints, puff, rise, redHearts, cone, bouquet, suitcase, cupcake, thermometer, banknote, camera3, flareSprite, watch, stamp, fakeMark, phone, text3 } from './props.js';
+import { vox, lips, A, groove, wobble, ru, gloss, swap, put, tex } from './acts.js';
+import { verse } from './song-verse.js';
+import { paris } from './song-paris.js';
+import { finale } from './song-finale.js';
 export { BEAT };
-const vox = b => { const f = clamp(b * 18, 0, 791), i = Math.floor(f); return lerp(+VOICE[i], +VOICE[Math.min(791, i + 1)], f - i) / 9; };
-/** the singer's mouth follows the recording */
-const lips = (b, rest = 'flat') => { const v = vox(b); return v > .17 ? { mouth: 'open', mo: .38 + .85 * v } : { mouth: rest }; };
-const A = [[-.27, 0, .05], [.27, 0, .05]];                                          // relaxed hands: right, left
-const groove = b => ({ hip: [.016 * Math.sin(b * Math.PI / 2), -.03 * pulse(b), 0], tor: [.02, 0, .035 * Math.sin(b * Math.PI / 2)] });
-const wobble = (b, at, f = 14, k = 2.4) => b < at ? 0 : Math.exp(-(b - at) * k) * Math.sin((b - at) * f);
-const ru = (at, a, de) => [at, a, de];
-/** small caption under the picture: the Russian word and what it means */
-const gloss = (...l) => [l[0][0], b => { const c = [...l].reverse().find(q => b >= q[0]) || l[0]; return [[c[1], '#ffc83d'], ['= ' + c[2], '#fff6e6']]; }];
-const swap = (figs, i) => figs.forEach((f, k) => { f.root.visible = k === i; });
-const put = (scene, o, x, y, z, ry = 0, k = 1) => { o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(k); scene.add(o); return o; };
-const tex = (w, h, d) => canvasTex(w, h, d);
 export const list = [
   // darling -> princess -------------------------------------------------------------------------------------
   shot({ a: 0, b: 5, first: true, whipOut: [1, 0], text: [[2.2, 'LIEBLING'], [4.2, 'PRINZESSA', 'y']], pill: gloss(ru(2.2, 'ЛЮБИМАЯ', 'LIEBLING'), ru(4.2, 'ПРИНЦЕССА', 'PRINZESSIN')),
@@ -212,7 +203,7 @@ export const list = [
         const v = Math.pow(prog(b, 38.7, 40.4), 1.2), q = smooth(prog(b, 36.4, 38.3)); L.k.position.y = 6.4 + 1.5 * v; L.k.target.position.y = 1.8 + 1.5 * v; aim(c, [lerp(.7, 0, q), lerp(1.15, 1.35, q) + 1.0 * v, lerp(6.4, 5.9, q) + 3.0 * v], [lerp(.1, .0, q), lerp(1.95, 1.85, q) + 1.10 * v, 0], { roll: .02 * Math.sin(b * .9) + .006 * Math.sin(b * 80) * fear }, b, s); } };
     } }),
   // fame topples, he does not get it -------------------------------------------------------------------------------------
-  shot({ a: 40.25, b: 44, last: true, whip: [0, 1], text: [[41.95, 'FAME?', 'y'], [43.15, 'HÄ?', 'r']],
+  shot({ a: 40.25, b: 44, whip: [0, 1], whipOut: [1, 0], text: [[41.95, 'FAME?', 'y'], [43.15, 'HÄ?', 'r']],
     build(_, s) {
       const scene = new THREE.Scene(), c = cam(33); city(scene, { sky: { moon: [-12.5, 10.5, -42], moonR: 4.2, tower: [8.5, -44] }, fronts: FRONTS.map(([x, z, ...r]) => [x * 1.08, z - 1.2, ...r]) }); scene.environmentIntensity = .26; put(scene, tree(3.6, 7), -5.2, .15, -5.4); put(scene, tree(3.4, 9), 5.3, .15, -6.2); fairy(scene, [-6.8, 4.9, -10], [6.8, 4.9, -10], { n: 28, sag: .9 });
       const bmS = []; { const al = std('#c3cbdc', .3, .85), bk = std('#171a26', .45, .4); for (const q of [-1, 1]) { const T = new THREE.Group(); put(scene, T, q * 3.02 - .1, 0, -.95); for (const [x, z] of [[-.13, -.13], [.13, -.13], [-.13, .13], [.13, .13]]) T.add(mesh(new THREE.CylinderGeometry(.020, .020, 2.9, 10), al, [x, 1.45, z])); for (let i = 0; i < 9; i++) for (const e of [-1, 1]) { const m = mesh(new THREE.CylinderGeometry(.010, .010, .41, 8), al, [0, .18 + i * .32, e * .13], [0, 0, (i % 2 ? 1 : -1) * .68]); T.add(m); const n = mesh(new THREE.CylinderGeometry(.010, .010, .41, 8), al, [e * .13, .18 + i * .32, 0], [(i % 2 ? 1 : -1) * .68, 0, 0]); T.add(n); } T.add(box(.42, .06, .42, .02, bk, [0, .03, 0])); for (let i = 0; i < 2; i++) { const sg = new THREE.Group(); sg.position.set(0, 1.75 + i * .72, .24); T.add(sg); sg.add(mesh(new THREE.CylinderGeometry(.11, .085, .24, 26), bk, undefined, [Math.PI / 2, 0, 0]), mesh(new THREE.CircleGeometry(.095, 26), glow('#ffe9bd', 2.2), [0, 0, .122], undefined, false)); sg.rotation.set(.35, -q * .55, 0); const f = flareSprite(.8, '#ffe2ac'); f.position.set(0, 0, .2); sg.add(f); const co = cone(scene, ['#ffd58a', '#ff8fb0'][i], .10); co.position.set(q * 3.02 - .1, 1.75 + i * .72, -.70); co.scale.set(.8, 5.2, .8); bmS.push([co, q, i]); } }
@@ -227,4 +218,5 @@ export const list = [
         h.root.updateMatrixWorld(true); const hd = h.head.getWorldPosition(V()); Qs.forEach((m, i) => { const k = outBack(prog(b, 43.12 + i * .13, 43.42 + i * .13), 2.4); m.visible = k > .01; m.scale.setScalar(Math.max(.01, k)); m.position.set(hd.x + (i - 1) * .36, hd.y + .30 + (i === 1 ? .10 : 0) + .02 * Math.sin(b * 5 + i), hd.z + .02); m.rotation.set(0, .25 * Math.sin(b * 3 + i), (1 - i) * .24); }); g(b, 40.8, [-.3, .8, .1], 1.5, 2.2); pf(b, 42.95, [1.9, .2, -.4], .5, .2);
         const q = smooth(prog(b, 40.4, 42.2)), q2 = smooth(prog(b, 42.6, 43.6)); aim(c, [lerp(.3, -.10, q) + .75 * q2, lerp(1.15, 1.25, q), lerp(7.0, 6.7, q) - 1.75 * q2], [lerp(-.25, -.15, q) + .95 * q2, lerp(1.50, 1.54, q) + .16 * q2, 0], { roll: .012 * Math.sin(b) + .015 * wobble(b, 42.95, 30, 5) }, b, s); } };
     } }),
+  ...verse, ...paris, ...finale,
 ];
