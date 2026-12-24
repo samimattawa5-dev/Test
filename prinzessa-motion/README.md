@@ -47,6 +47,14 @@ node render.mjs out/g 1440 0 1895 4
 ffmpeg -framerate 30 -i out/g/f%04d.jpg -i out/song.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart prinzessa-song.mp4
 ```
 
+### Fassung ab Refrain
+
+`refrain.py` ordnet die fertigen Bilder neu: Beginn mit dem Refrain (im Original bei etwa 0:18), 59,5 s, damit ein Sound aus der App-Bibliothek ohne langes Suchen passt.
+
+```
+python3 -I refrain.py out/g out/r2 out/song.wav out/refrain.wav
+```
+
 ## Weihnachts-Schnitt
 
 `?cut=xmas` – 31 Szenen, 134 Schläge pro Minute, 1974 Bilder (65,8 s), gleicher Aufbau wie der Song-Schnitt.
