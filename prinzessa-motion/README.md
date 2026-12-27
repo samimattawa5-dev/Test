@@ -72,4 +72,20 @@ python3 -I refrain.py out/g out/r2 out/song.wav out/refrain.wav
 node render.mjs out/xh 1440 0 1973 4 "&cut=xmas"
 ```
 
+## Rote Nacht
+
+`?cut=toxic` – 17 Szenen, 96 Schläge pro Minute, 1221 Bilder (40,7 s), gedämpftes rotes Licht.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/toxic.js` | Reihenfolge der Szenen |
+| `src/tox-1.js`, `-2.js`, `-3.js` | die Szenen |
+| `src/tox-kit.js` | Tempo, Posen, Licht, Regen, Rauch, zerbrochenes Herz |
+| `src/tox-hero.js` | der Sänger: Haare, Bart, Lederjacke, Tattoos, Sonnenbrille |
+| `src/tox-look.js` | Figurenblatt: `?cut=toxlook` |
+
+```
+node render.mjs out/tx 1440 0 1220 4 "&cut=toxic"
+```
+
 Ton und fertige Videos liegen nicht im Repository.

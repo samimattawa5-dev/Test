@@ -30,19 +30,19 @@ export function blocks(scene, list, seed = 3) {
       const k = r(); const sx = x < 0 ? 1 : -1; if (i < Math.floor(d / 1.5)) (k < .26 ? W : k < .33 ? C : O).push([x + sx * (w / 2 + .01), py, z + d / 2 - .8 - i * 1.5, 1]); } }
   for (const [arr, m] of [[W, warm], [C, cool], [O, off]]) { const im = new THREE.InstancedMesh(pane, m, arr.length), M = new THREE.Matrix4(); arr.forEach((p, i) => { M.makeRotationY(p[3] ? Math.PI / 2 : 0); M.setPosition(p[0], p[1], p[2]); im.setMatrixAt(i, M); }); scene.add(im); }
 }
-export function road(scene, { pools = [], w = 60, l = 90, lane = 1, dir = 0, res = 768 } = {}) {
+export function road(scene, { pools = [], w = 60, l = 90, lane = 1, dir = 0, res = 768, far = [.030, .042, .115], tint = '#1a2036' } = {}) {
   const pl = [...pools]; while (pl.length < 4) pl.push([0, -99, 0, 0, 0]);
-  const shader = { name: 'WetRoad', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uPool: { value: pl.map(p => new THREE.Vector4(p[0], p[1], p[2], p[3])) }, uPoolC: { value: pl.map(p => new THREE.Color(p[4] || '#ffc27a')) }, uOff: { value: 0 }, uLane: { value: lane }, uDir: { value: dir } },
+  const shader = { name: 'WetRoad', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uPool: { value: pl.map(p => new THREE.Vector4(p[0], p[1], p[2], p[3])) }, uPoolC: { value: pl.map(p => new THREE.Color(p[4] || '#ffc27a')) }, uOff: { value: 0 }, uLane: { value: lane }, uDir: { value: dir }, uFar: { value: new THREE.Vector3(...far) } },
     vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW; void main(){ vUv = textureMatrix*vec4(position,1.); vec4 w = modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 uPool[4]; uniform vec3 uPoolC[4]; uniform float uOff,uLane,uDir; varying vec4 vUv; varying vec3 vW;
+    fragmentShader: `uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 uPool[4]; uniform vec3 uPoolC[4]; uniform float uOff,uLane,uDir; uniform vec3 uFar; varying vec4 vUv; varying vec3 vW;
       float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y);} float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} 
       void main(){ vec2 P = uDir>.5 ? vW.zx : vW.xz; P.y += uOff; vec3 V = normalize(cameraPosition-vW); float wet = smoothstep(.30,.62,n(P*.55)*.65+n(P*1.9)*.35); float g = n(P*42.)*.5+n(P*95.)*.5;
         vec2 uv = vUv.xy/vUv.w; vec2 j = (vec2(n(P*9.),n(P*9.+7.))-.5)*(.004+.010*(1.-wet)); vec3 r = vec3(0.); float sw=0.; for(int i=-3;i<=3;i++){ float k=float(i); float w=exp(-k*k*.18); r += texture2D(tDiffuse, uv+j+vec2(k*.0008,k*(.0016+.005*(1.-wet)))).rgb*w; sw+=w; } r/=sw;
         float fr = mix(.10,.92,pow(1.-max(V.y,0.),2.6)); vec3 base = color*(.55+.65*g); 
         if(uLane>.5){ float e = smoothstep(.09,.07,abs(abs(P.x)-3.1)); float d = smoothstep(.07,.05,abs(P.x))*step(.45,fract(P.y/4.)); base = mix(base, vec3(.42,.41,.46), max(e,d)*(.72+.28*g)); }
         vec3 L=vec3(0.); for(int i=0;i<4;i++){ vec2 q=(vW.xz-uPool[i].xy)/max(uPool[i].z,.01); L+=uPoolC[i]*uPool[i].w*exp(-dot(q,q)); } base += base*L*3.2 + L*.018*g;
-        vec3 c = mix(base, r, fr*(.22+.52*wet)); float dist = length(cameraPosition-vW); c = mix(c, vec3(.030,.042,.115), smoothstep(16.,62.,dist)); gl_FragColor = vec4(c,1.); }` };
-  const m = new Reflector(new THREE.PlaneGeometry(w, l), { textureWidth: Math.round(res * 4 / 3), textureHeight: res, clipBias: .001, shader, color: '#1a2036', multisample: 0 }); m.rotation.x = -Math.PI / 2; scene.add(m); return m;
+        vec3 c = mix(base, r, fr*(.22+.52*wet)); float dist = length(cameraPosition-vW); c = mix(c, uFar, smoothstep(16.,62.,dist)); gl_FragColor = vec4(c,1.); }` };
+  const m = new Reflector(new THREE.PlaneGeometry(w, l), { textureWidth: Math.round(res * 4 / 3), textureHeight: res, clipBias: .001, shader, color: tint, multisample: 0 }); m.rotation.x = -Math.PI / 2; scene.add(m); return m;
 }
 export function lamps(scene, pts, light = 0) {
   const ls = []; for (const [x, z, ry] of pts) { const L = lanternPost({ height: 3.3, headSize: .34, iron: '#2c3350', glass: '#ffd9a0', seed: 2 }); L.group.position.set(x, 0, z); L.group.rotation.y = ry || 0; scene.add(L.group);
