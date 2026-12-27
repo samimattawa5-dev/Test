@@ -4,7 +4,7 @@ const COL = { w: ['#fffdf6', '#cdc6b8'], r: ['#ff3038', '#b80f1b'], y: ['#ffd24a
 export function drawText(g, W, H, s, beat, BEAT) {
   const px = H * .118, lh = H * .128, y0 = H * .142; g.font = `${px}px Anton`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   const lines = [[]]; for (const w of s.text || []) { if (w === '/') { lines.push([]); continue; } lines[lines.length - 1].push(w); }
-  const fade = s.last ? 1 : 1 - clamp((beat - (s.b - .32)) / .26), sp = px * .235;
+  const fade = s.last ? 1 : s.end ? 1 - clamp((beat - s.end + .12) / .12) : 1 - clamp((beat - (s.b - .32)) / .26), sp = px * .235;
   lines.forEach((ln, li) => {
     const ws = ln.map(([b, w, c]) => ({ w, c: c || 'w', p: clamp((beat - b) * BEAT / .15), wd: g.measureText(w).width })).filter(w => w.p > 0); if (!ws.length) return;
     const tot = ws.reduce((a, w, i) => a + (w.wd + (i ? sp : 0)) * (i ? smooth(w.p) : 1), 0); let x = W / 2 - tot / 2; const y = y0 + li * lh;

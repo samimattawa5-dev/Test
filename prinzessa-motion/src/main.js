@@ -33,7 +33,10 @@ window.frame = (t, q = .93) => {
   const n = Q.has('fast') ? 1 : d < .14 ? 7 : 1;                         // 180-degree shutter only around the whip cuts
   for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT + T0 - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
   g.globalAlpha = 1; if (!SHOTS.PLAIN) { g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H); }
-  drawText(g, W, H, s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); }; return out.toDataURL('image/jpeg', q);
+  // CARRY: a title stays readable over the cut until the next scene's first word (at most CARRY beats)
+  const C = SHOTS.CARRY, first = q => (q.text || []).find(w => w !== '/')?.[0] ?? 1e9, till = j => Math.min(SHOTS.list[j].b + C, first(SHOTS.list[j + 1]) + .04);
+  if (C && i && bt(t) < till(i - 1)) drawText(g, W, H, { ...SHOTS.list[i - 1], end: till(i - 1) }, bt(t), BEAT);
+  drawText(g, W, H, C && i < SHOTS.list.length - 1 ? { ...s, end: till(i) } : s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); }; return out.toDataURL('image/jpeg', q);
 };
 // what is where: world position behind a picture point (u, v in 0..1 from the top left)
 window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(bt(t), t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;
