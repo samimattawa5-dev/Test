@@ -92,7 +92,7 @@ Ton und fertige Videos liegen nicht im Repository.
 
 ## Die lange Fassung (60 s)
 
-`?cut=toxic60` – 24 neue Szenen, 96 Schläge pro Minute, 1798 Bilder (59,9 s). Gleicher Sänger, gleiches rotes Licht, alle Bilder neu.
+`?cut=toxic60` – 26 neue Szenen, 96 Schläge pro Minute, 1798 Bilder (59,9 s). Gleicher Sänger, gleiches rotes Licht, alle Bilder neu.
 
 | Datei | Inhalt |
 | --- | --- |
