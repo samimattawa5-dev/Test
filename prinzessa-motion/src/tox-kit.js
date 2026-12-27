@@ -15,8 +15,11 @@ export * from './xmas-kit.js';
 export { mk, track, view } from './xmas-1.js';
 export { outfit, heart, rose, road, city, cone, W, mic, note, gold2, headZ, flareSprite, strand, tip, satin, cloth, inCubic, lerpA };
 export const BEAT = .625, T0 = -.072, TAU = Math.PI * 2;
+/** which recording the mouth follows; a longer cut brings its own start and voice */
+const rec = { t0: T0, v: VOICE };
+export const tune = (t0, v) => { rec.t0 = t0; rec.v = v; };
 export const RED = '#ff1f34', BLOOD = '#b3101e', DARK = '#12060a', WARM = '#ffb26a', COLD = '#5b74ff';
-export const vox = b => { const f = clamp((b * BEAT + T0) * 30, 0, VOICE.length - 1), i = Math.floor(f); return lerp(+VOICE[i], +VOICE[Math.min(VOICE.length - 1, i + 1)], f - i) / 9; };
+export const vox = b => { const v = rec.v, f = clamp((b * BEAT + rec.t0) * 30, 0, v.length - 1), i = Math.floor(f); return lerp(+v[i], +v[Math.min(v.length - 1, i + 1)], f - i) / 9; };
 // ---- cast ------------------------------------------------------------------------------------------------------------
 Object.assign(P, {
   mic: { hl: [.20, .10, .16], hr: [-.150, .385, .355], pl: [1, .1, -.5], pr: [-1, -.55, .10], hands: ['relax', 'grip'], lid: .34, brow: .9, browA: -.55, head: [.02, -.10, .08], mouth: 'sad' },

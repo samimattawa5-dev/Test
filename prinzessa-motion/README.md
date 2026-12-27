@@ -89,3 +89,21 @@ node render.mjs out/tx 1440 0 1220 4 "&cut=toxic"
 ```
 
 Ton und fertige Videos liegen nicht im Repository.
+
+## Die lange Fassung (60 s)
+
+`?cut=toxic60` – 24 neue Szenen, 96 Schläge pro Minute, 1798 Bilder (59,9 s). Gleicher Sänger, gleiches rotes Licht, alle Bilder neu.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/toxic60.js` | Reihenfolge der Szenen, Start und Tempo |
+| `src/t60-1.js` | Bühne, Fenster, Schatten, Telefon, Suite, Kerzen, Geldwagen |
+| `src/t60-2.js` | Tisch für einen, Gerede, Spiel, Brille und Kette, Kissenschlacht, Ruhe und Lärm |
+| `src/t60-3.js` | Schach, Kakao, Kobolde, Seele, Glücksrad, ein Brötchen, Druck |
+| `src/t60-4.js` | im Kopf, Karussell, Liebeslabor, alte Dinge, Laufrad, Gummiband |
+| `src/t60-kit.js` | gemeinsame Requisiten: Kobold, Kerzen, Schirm, Sprechblasen, Kette |
+| `src/t60-voice.js` | Mundbewegung (Lautstärke je Bild, keine Tonaufnahme) |
+
+```
+node render.mjs out/t60 1440 0 1797 4 "&cut=toxic60"
+```
