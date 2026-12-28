@@ -152,3 +152,15 @@ node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
 ```
 node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 ```
+
+## Werkzeuge
+
+| Datei | Zweck |
+| --- | --- |
+| `tools/check.sh` | Syntax aller Quellen prüfen |
+| `tools/stills.sh` | Standbilder an bestimmten Schlägen |
+| `tools/sheet.py` | Kontaktbogen aus gerenderten Bildern |
+| `tools/jumps.py` | Sprünge abseits der Schnitte, fast schwarze und fast weiße Bilder |
+| `tools/encode.sh` | fertige Dateien fürs Handy, mit Ton und ohne Ton |
+
+Stil und Regeln für neue Videos stehen in `../CLAUDE.md`.
