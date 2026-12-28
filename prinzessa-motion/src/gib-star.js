@@ -72,7 +72,7 @@ export function star(o = {}) {
   hair(f, { cut, tone, len: o.len || 1 }); if (specsOn) specs(f); f.hoops = hoops(f);
   const eye = { suit: ['#a8558f', '#6a2a50'], fur: ['#d05aa8', '#7a2460'], check: ['#e06a90', '#8a2a50'], glitter: ['#b86af0', '#5a2a9a'], black: ['#a86a58', '#4a2420'], tee: ['#c070b0', '#6a2f60'] }[look];
   beauty(f, { lipCol: { check: '#d8485e', glitter: '#e0588e', black: '#b86a62' }[look] || '#d27a78', full: 1.0, iris: '#7a4d2a', browCol: tone === 'honey' ? '#4a2c18' : '#6b4a2e', skin: SKIN, shade: eye[0], deep: eye[1], lash: 1.05 });
-  const p1 = f.pose; f.pose = (P = {}) => { p1(P); swing(f, P, f.b); f.hoops.forEach((q, i) => { q.rotation.z = -(P.head?.[2] || 0) - 1.6 * (P.hairLag?.[1] || 0) + (i ? .02 : -.02) + (i ? 1 : -1) * .25 * f.wind.blow; }); }; f.pose({}); f.mood = { mouth: 'smirk', brow: .42, browA: .18, lid: .30 }; return f;
+  const p1 = f.pose; f.pose = (P = {}) => { p1(P); swing(f, P, f.b); f.hoops.forEach((q, i) => { q.rotation.z = -(P.head?.[2] || 0) - 1.6 * (P.hairLag?.[1] || 0) + (i ? .02 : -.02) + (i ? 1 : -1) * .25 * f.wind.blow; }); }; f.wind.blow = o.blow || 0; f.pose({}); f.mood = { mouth: 'smirk', brow: .42, browA: .18, lid: .30 }; return f;
 }
 /** four friends in sequin suits, each with her own hair and make-up */
 const PALS = [{ skin: '#8a5636', c: '#ff7a2f', iris: '#3a2214', lips: '#b0303a', shade: '#e08a2a', tone: 'night', cut: 'long' }, { skin: '#f2c6a8', c: '#12c4ae', iris: '#3a8a5a', lips: '#d8405a', shade: '#28b0a0', tone: 'copper', cut: 'waves' }, { skin: '#c98d62', c: '#ff4fa8', iris: '#5a3618', lips: '#c0285a', shade: '#e058a0', tone: 'cocoa', cut: 'braid' }, { skin: '#eab48e', c: '#7a5cff', iris: '#4a6ab8', lips: '#c84a9a', shade: '#8a68f0', tone: 'lilac', cut: 'long' }];

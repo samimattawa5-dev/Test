@@ -12,7 +12,7 @@ await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 4
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.localClippingEnabled = true;
 R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const FX = SHOTS.FX, env = FX ? FX.studio(R) : new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const post = createPostStack({ renderer: R, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), bloom: { threshold: 1.0, strength: .55, radius: .7 }, toneMapping: { mode: 'ACESFilmic', exposure: 1.05 } });
 const dof = new DepthOfFieldEffect(new THREE.PerspectiveCamera(), { focusDistance: 4, focusRange: 11, bokehScale: 2.6, resolutionScale: .5 }), dofPass = new EffectPass(new THREE.PerspectiveCamera(), dof), grade = new EffectPass(new THREE.PerspectiveCamera(), new HueSaturationEffect({ saturation: .03 }), new BrightnessContrastEffect({ contrast: .05, brightness: .008 }));
 // one broken pixel (NaN) would spread through the lens blur and turn the whole frame black
@@ -32,11 +32,11 @@ window.frame = (t, q = .93) => {
   const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - T0 - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT + T0 - t : 9);
   const n = Q.has('fast') ? 1 : d < .14 ? 7 : 1;                         // 180-degree shutter only around the whip cuts
   for (let k = 0; k < n; k++) { const tk = Math.min(t + k / n * (.55 / 30), s.b * BEAT + T0 - 1e-4); paint(i, tk); g.globalAlpha = 1 / (k + 1); g.drawImage(R.domElement, 0, 0); }
-  g.globalAlpha = 1; if (!SHOTS.PLAIN) { g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H); }
+  g.globalAlpha = 1; if (FX) FX.finish(g, W, H, { s, b: bt(t), BEAT, cam: view(i).camera }); if (FX) FX.edge(g, W, H); else if (!SHOTS.PLAIN) { g.fillStyle = vig; g.fillRect(0, 0, W, H); g.fillStyle = top; g.fillRect(0, 0, W, H); }
   // CARRY: a title stays readable over the cut until the next scene's first word (at most CARRY beats)
   const C = SHOTS.CARRY, first = q => (q.text || []).find(w => w !== '/')?.[0] ?? 1e9, till = j => Math.min(SHOTS.list[j].b + C, first(SHOTS.list[j + 1]) + .04);
-  if (C && i && bt(t) < till(i - 1)) drawText(g, W, H, { ...SHOTS.list[i - 1], end: till(i - 1) }, bt(t), BEAT);
-  drawText(g, W, H, C && i < SHOTS.list.length - 1 ? { ...s, end: till(i) } : s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); }; return out.toDataURL('image/jpeg', q);
+  const say = FX ? FX.title : drawText; if (C && i && bt(t) < till(i - 1)) say(g, W, H, { ...SHOTS.list[i - 1], end: till(i - 1) }, bt(t), BEAT);
+  say(g, W, H, C && i < SHOTS.list.length - 1 ? { ...s, end: till(i) } : s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); } if (FX) { const n = SHOTS.list[i + 1]; if (s.cut) FX.wipe(g, W, H, s.cut, t - T0 - s.a * BEAT); if (n?.cut) FX.wipe(g, W, H, n.cut, t - T0 - s.b * BEAT); } return out.toDataURL('image/jpeg', q);
 };
 // what is where: world position behind a picture point (u, v in 0..1 from the top left)
 window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(bt(t), t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;

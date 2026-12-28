@@ -13,6 +13,7 @@ export { spots, flowerArch } from './places2.js';
 export { fairy, wallpaper, tiles, awning, rack } from './places.js';
 export { sky } from './sets.js';
 export { makeHand, pin, noise };
+export { shiny, polish } from './gib-mirror.js';
 export const PINK = '#ff4fa8', HOT = '#ff1f8a', LILA = '#8f6bff', MINT = '#5fe8c8', SUN = '#ffc23a', NIGHTP = '#1a0b2c';
 /** bright stage light: warm white key, pink edge, violet from the other side */
 export const glam = (scene, o = {}) => mood(scene, { kc: '#fff0ea', ki: 1.75, rc: '#ff5ab8', rk: 4.4, cc: '#7f6bff', ck: 2.4, amb: .62, env: .28, bg: NIGHTP, fog: ['#2a1244', 9, 30], sky: '#c890e0', ground: '#4a1c4c', ...o });
@@ -70,7 +71,7 @@ export function dolls(scene, n, { cols = DOLL.cols, hair = DOLL.hair, skin = DOL
 }
 // ---- animals --------------------------------------------------------------------------------------------------------------------
 /** curly ball of wool */
-export const pom = (r, m, p, s = [1, 1, 1]) => { const k = Math.round(r * 1000); const g = (pom.c ??= {})[k] ??= (() => { const g = new THREE.SphereGeometry(r * .93, 30, 22), P = g.attributes.position, v = V(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = v.clone().normalize().multiplyScalar(4.2 + r * 14), h = Math.abs(noise(n.x + 9, n.y, n.z)); v.multiplyScalar(.90 + .26 * h); P.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; })(); const q = furry(g, m.color, { n: 9, len: .012 + r * .16, dens: 30, dark: .62, tip: '#ffffff' }); q.position.set(...p); q.scale.set(...s); return q; };
+export const pom = (r, m, p, s = [1, 1, 1]) => { const k = Math.round(r * 1000); const g = (pom.c ??= {})[k] ??= (() => { const g = new THREE.SphereGeometry(r * .93, 30, 22), P = g.attributes.position, v = V(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = v.clone().normalize().multiplyScalar(4.2 + r * 14), h = Math.abs(noise(n.x + 9, n.y, n.z)); v.multiplyScalar(.90 + .26 * h); P.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; })(); const q = furry(g, m.color, { n: 9, len: .012 + r * .16, dens: 30, dark: .62, tip: '#ffffff' }); q.position.set(...(p || [0, 0, 0])); q.scale.set(...s); return q; };
 /** the poodle of the star: pink curls, bow, the same oval glasses */
 export function poodle({ col = '#ffb6d9', bow = '#ff1f8a', specs = true } = {}) {
   const g = grp(), bd = grp(), w = cloth(col, { rough: .95, sheen: 1 }), sk = std('#f3cfc0', .6), blk = std('#17101a', .12), gd = gold(); g.add(bd); bd.add(pom(.150, w, [0, .335, .06], [1, 1.05, 1]), sph(.098, sk, [0, .315, -.11], [.9, .95, 1.3]), pom(.075, w, [0, .325, -.20]));
