@@ -120,7 +120,11 @@ node render.mjs out/t60 1440 0 1797 4 "&cut=toxic60"
 | `src/gib-3.js` | achtmal Refrain: Pakete, neuer Look, Achterbahn, Bass, Sterne, Strand, Puppenspiel, Bühne |
 | `src/gib-4.js` | Warteschlange, Spiegel, Türspion, kurzes Auto, Wäsche, Garderobe, wandernde Augen, Vögel, Dach |
 | `src/gib-kit.js` | Türsteher, Freundinnen, Pudel, Maus, Püppchen, Limousine, Himmel und Häuser |
-| `src/gib-star.js` | die Sängerin: Haare, Brille, Ohrringe, Weste; Figurenblatt: `?cut=giblook` |
+| `src/gib-star.js` | die Sängerin mit sechs Looks (Anzug, Glitzer, T-Shirt, Karo, Fell, Blazer), Freundinnen, Smoking, Fell; Figurenblatt: `?cut=giblook` |
+| `src/gib-face.js` | rundes Gesicht aus einem Guss, Make-up, Mandelaugen mit Lidern und Wimpern, Augenbrauen, bewegte Lippen |
+| `src/gib-hair.js` | Haare aus Strähnen, die schwingen und im Wind wehen: lang, Wellen, Zopf |
+| `src/gib-mirror.js` | polierte Böden mit weicher Spiegelung |
+| `src/gib-fx.js` | Bildeffekte: Sternfilter, Kick auf betonten Wörtern, Lichtflecken, Herzen vor der Linse, Titel, Übergänge |
 | `src/gib-voice.js` | Mundbewegung (Lautstärke je Bild, keine Tonaufnahme) |
 
 ```
