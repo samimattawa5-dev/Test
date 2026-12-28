@@ -130,3 +130,25 @@ node render.mjs out/t60 1440 0 1797 4 "&cut=toxic60"
 ```
 node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
 ```
+
+## Schwarz & Weiß im Weltall (60 s)
+
+`?cut=yy` – 28 Szenen, 121 Schläge pro Minute, 1799 Bilder (59,97 s). Reise vom Dach über Mond, Planeten und Galaxie zurück zum Dach; Schlüsselwörter als riesige Buchstaben im Raum, die auf den Zuschauer zufliegen. Letztes und erstes Bild passen aneinander.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/yy.js` | Reihenfolge der Szenen, Start und Tempo |
+| `src/yy-1.js` | Dach, Auge mit Galaxie, Planet mit Buchstabenring, rasende Tage, fliegendes Auto |
+| `src/yy-2.js` | Regenwolke, Mondschaukel, Planetentrauben, geteilter Planet, Scheibe, Disco-Mond, Welt zu Füßen |
+| `src/yy-3.js` | volles Herz, schwarzes Loch, Rettung, Lichtkuppel, Wendung, Pfeil, Betonherz, Sternenweg |
+| `src/yy-4.js` | Buchstaben, Sternenherz, Lichtfische, Ritt durch die Ringe, Tag und Nacht, Geschenke, Lichtbrücke, Sternbild, Rückflug |
+| `src/yy-cast.js` | maskierter Rapper (halb schwarz, halb weiß) und Partnerin mit Sternenumhang |
+| `src/yy-space.js` | Himmel, Erde, Mond, Planeten, Schweife, Wolken, Polarlicht, schwarzes Loch, Sternenschwärme |
+| `src/yy-kit.js` | Licht, Riesenwörter aus Metall, Glas, Stein, kleine Helfer |
+| `src/yy-fx.js` | Titel, Übergänge, Kick auf betonten Wörtern |
+| `src/yy-voice.js` | Mundbewegung (Lautstärke je Bild, keine Tonaufnahme) |
+| `assets/space/` | Karten von Erde, Mond, Mars und Jupiter (NASA, gemeinfrei, siehe `CREDITS.md`) |
+
+```
+node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
+```
