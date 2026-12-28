@@ -1,7 +1,7 @@
 // node shot.mjs <out-dir> <width> <t1,t2,...> [extra query]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 export async function open(w, extra = '') { const { chromium } = createRequire(import.meta.url)('playwright'); const root = path.dirname(new URL(import.meta.url).pathname);
-  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf' };
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.jpg': 'image/jpeg' };
   const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }); await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const pg = await br.newPage({ viewport: { width: 1500, height: 1130 } });
   let bad; const fail = new Promise((_, no) => { bad = no; }); fail.catch(() => { }); pg.on('pageerror', e => { console.error('PAGEERROR', e.message); bad(e); }); pg.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|ReadPixels/.test(m.text())) console.error(m.type(), m.text().slice(0, 600)); });
