@@ -110,7 +110,7 @@ node render.mjs out/t60 1440 0 1797 4 "&cut=toxic60"
 
 ## Rosa Nacht (60 s)
 
-`?cut=gib` – 27 neue Szenen, 98 Schläge pro Minute, 1814 Bilder (60,5 s). Neue Sängerin, helles rosa Licht; der steife Türsteher bekommt in jedem Refrain etwas anderes in die Hand. Letztes und erstes Bild passen aneinander.
+`?cut=gib` – 28 neue Szenen, 98 Schläge pro Minute, 1814 Bilder (60,5 s). Neue Sängerin, helles rosa Licht; der steife Türsteher bekommt in jedem Refrain etwas anderes in die Hand. Letztes und erstes Bild passen aneinander.
 
 | Datei | Inhalt |
 | --- | --- |
