@@ -153,6 +153,22 @@ node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
 node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 ```
 
+## Zeit (hochkant, in Arbeit)
+
+`?cut=zeit`: Erklärvideo „Warum vergeht die Zeit schneller, wenn wir älter werden?" im Stil von „Schwarz & Weiß im Weltall", hochkant 9:16 (`RATIO` in `src/zeit.js`). Bisher vier Bilder zum Stil und ein Bogen der Figur, ein Schlag = eine Sekunde:
+
+- 0–4 Haltestelle: Bus als Wecker auf Rädern, Mond als Uhr, Schild „Nächster Halt: Rente"
+- 4–8 Lichtstraße durch die Jahre, Erinnerungen in Seifenblasen
+- 8–12 Scheibe: jung und alt, Hand an Hand
+- 12–16 STOP-Knopf, Farben kommen zurück
+- 16–20 die Figur in drei Altern (`mann(scene, 'jung' | 'mitte' | 'alt')` in `src/zeit-cast.js`)
+
+Dinge: `src/zeit-kit.js` (`bus`, `clockMoon`, `lightRoad`, `stopButton`, `stopPole`, `memory`, `degree`).
+
+```
+node shot.mjs out/zeit 1080 2,6,10,13.9 "&cut=zeit"
+```
+
 ## Werkzeuge
 
 | Datei | Zweck |
