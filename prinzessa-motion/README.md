@@ -107,3 +107,22 @@ Ton und fertige Videos liegen nicht im Repository.
 ```
 node render.mjs out/t60 1440 0 1797 4 "&cut=toxic60"
 ```
+
+## Rosa Nacht (60 s)
+
+`?cut=gib` – 27 neue Szenen, 98 Schläge pro Minute, 1814 Bilder (60,5 s). Neue Sängerin, helles rosa Licht; der steife Türsteher bekommt in jedem Refrain etwas anderes in die Hand. Letztes und erstes Bild passen aneinander.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/gib.js` | Reihenfolge der Szenen, Start und Tempo |
+| `src/gib-1.js` | Dach mit Riesenbild, Fotografen, Übergröße, Freundinnen, Laufsteg, Geheimnis |
+| `src/gib-2.js` | Ballkleid und zehn Zentimeter, lange Nägel, aufgepumptes Auto, Stadt, Dominosteine |
+| `src/gib-3.js` | achtmal Refrain: Pakete, neuer Look, Achterbahn, Bass, Sterne, Strand, Puppenspiel, Bühne |
+| `src/gib-4.js` | Warteschlange, Spiegel, Türspion, kurzes Auto, Wäsche, Garderobe, wandernde Augen, Vögel, Dach |
+| `src/gib-kit.js` | Türsteher, Freundinnen, Pudel, Maus, Püppchen, Limousine, Himmel und Häuser |
+| `src/gib-star.js` | die Sängerin: Haare, Brille, Ohrringe, Weste; Figurenblatt: `?cut=giblook` |
+| `src/gib-voice.js` | Mundbewegung (Lautstärke je Bild, keine Tonaufnahme) |
+
+```
+node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
+```
