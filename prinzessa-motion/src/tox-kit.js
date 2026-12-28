@@ -37,7 +37,9 @@ Object.assign(P, {
 const SAD = { mouth: 'sad', brow: .70, browA: -.42, lid: .24 }, SLY = { mouth: 'smirk', brow: .35, browA: .30, lid: .34 };
 /** named poses over the beats (browA < 0 sad, > 0 angry); people without a face of their own in that pose get the mood of the figure */
 /** reach: [[0 left | 1 right, world point, weight], ...] pulls a hand to a place in the room */
-export const play = (f, b, K, { reach, ...o } = {}) => { const q0 = play0(f, b, K.map(k => { const q = { ...P.idle, ...(f.mood || {}), ...P[k[1]], ...(k[2] || {}) }; q.browA = -q.browA; return [k[0], k[1], q, k[3]]; }), { groove: .6, ...o, sing: o.sing ? vox : false }); if (reach) { f.root.updateMatrixWorld(true); for (const [i, p, w] of reach) { const k = i ? 'hr' : 'hl', l = f.torso.worldToLocal(p.clone()); q0[k] = lerpA(q0[k], [l.x, l.y, l.z], w); } f.pose(q0); } return q0; };
+/** neutral feet, for poses that say nothing about them while a neighbouring pose does */
+const REST = { fl: [.105, 0, 0, 0, .18], fr: [-.105, 0, 0, 0, -.18], knee: [0, 0, 1], squash: 1 };
+export const play = (f, b, K, { reach, ...o } = {}) => { const rest = {}; for (const n in REST) if (K.some(k => k[2]?.[n] || P[k[1]]?.[n])) rest[n] = REST[n]; const q0 = play0(f, b, K.map(k => { const q = { ...P.idle, ...rest, ...(f.mood || {}), ...P[k[1]], ...(k[2] || {}) }; q.browA = -q.browA; return [k[0], k[1], q, k[3]]; }), { groove: .6, ...o, sing: o.sing ? vox : false }); if (reach) { f.root.updateMatrixWorld(true); for (const [i, p, w] of reach) { const k = i ? 'hr' : 'hl', l = f.torso.worldToLocal(p.clone()); q0[k] = lerpA(q0[k], [l.x, l.y, l.z], w); } f.pose(q0); } return q0; };
 /** the singer of the song; his look lives in this one place, every shot builds him here */
 export const hero = (o = {}) => { const f = rapper({ ...muccoLook(), style: combed, ...o }); ink(f); shades(f, o.shades); f.mood = SAD; return f; };
 /** the same man with smooth hair, for the china figure */
