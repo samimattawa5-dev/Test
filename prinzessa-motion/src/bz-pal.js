@@ -18,6 +18,7 @@ export function rotSchwarz(g, w, h) {
     const r = d[i], a = d[i + 1], b = d[i + 2], mx = r > a ? (r > b ? r : b) : (a > b ? a : b), mn = r < a ? (r < b ? r : b) : (a < b ? a : b), c = mx - mn; if (!mx) continue; const s = c / mx; let hu = 0; if (c) { hu = mx === r ? ((a - b) / c + 6) % 6 : mx === a ? (b - r) / c + 2 : (r - a) / c + 4; hu *= 60; }
     const q = hu | 0, warm = HR[q], sk = HS[q], lo = .12 + .40 * sk, hi = .40 + .44 * sk; let e = (s - lo) / (hi - lo); e = e < 0 ? 0 : e > 1 ? 1 : e; e = e * e * (3 - 2 * e); let f = (s - .10) / .30; f = f < 0 ? 0 : f > 1 ? 1 : f; const cold = f * (1 - warm);
     let v = (.15 * r + .295 * a + .055 * b + .5 * mx) / 255 * (1 - .66 * cold); let q2 = (v - .13 - .41 * (1 - sk)) / .28; q2 = q2 < 0 ? 0 : q2 > 1 ? 1 : q2; const k = 1 - (1 - e * warm) * q2 * q2 * (3 - 2 * q2); v = C[v * N | 0]; const vi = v * N | 0, t = W[vi], gr = G[vi], R0 = B[vi], L = v * .07 + .80 * t, M = v * .10 + .76 * t;
-    d[i] = 255 * (v * (1 - k) + R0 * k) + nz; d[i + 1] = 255 * (gr * (1 - k) + L * k) + nz * .5; d[i + 2] = 255 * (gr * .985 * (1 - k) + M * k) + nz * .5;
+    let y = (s - .12) / .20; y = y < 0 ? 0 : y > 1 ? 1 : y; y *= sk; const wv = v * (1 - .10 * y), g2 = gr * (1 - .27 * y), b2 = gr * (.985 - .30 * y); // skin keeps a warm tone, white things stay white
+    d[i] = 255 * (wv * (1 - k) + R0 * k) + nz; d[i + 1] = 255 * (g2 * (1 - k) + L * k) + nz * .5; d[i + 2] = 255 * (b2 * (1 - k) + M * k) + nz * .5;
   } g.putImageData(im, 0, 0);
 }
