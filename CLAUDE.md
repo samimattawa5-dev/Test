@@ -26,12 +26,12 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=benzin` (Mucco). Dort schon besser als in Y&Y: keine weißen oder schwarzen Übergänge, ein Bild je Schlüsselwort, Katzen und Gags in jeder Szene, ein Leitmotiv (schillernder Benzinfilm). Noch offen:
+Letztes Video: `?cut=benzinrot` (Mucco, rot und schwarz, Handy als Achse). Dort schon besser als im ersten Benzin: Übergänge aus dem Bild heraus (Wischer, aufgehende Nachricht), Titel als Sprechblasen, Buchstaben mit roter Fläche und schwarzen Seiten (gut lesbar), Gesichter leuchten leicht selbst, ein Gegenstand führt durch alle Szenen. Noch offen:
 
-- Übergänge aus der Szene heraus bauen (Figur, Ball oder Auto wischt das Bild weg), nicht so oft ein Muster über das ganze Bild
 - mehr Nahaufnahmen der Gesichter, die beim Singen spielen
 - Figuren sollen sich öfter berühren, fangen, ziehen, tragen, statt nebeneinander zu stehen
-- jedes Video bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht wieder Benzinfilm, Türkis und Violett
+- das Musterbild (Benzinfilm) in den Übergängen `heart`, `film`, `msg` ganz ersetzen
+- jedes Video bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht wieder Benzinfilm, Türkis und Violett, auch nicht noch einmal Handy und Rot-Schwarz
 - Kleidung passend zur Szene wechseln
 
 ## Prüfen vor dem Liefern

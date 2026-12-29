@@ -4,8 +4,8 @@ import { makeFigure } from './rig.js'; import { cloth, satin, strand, tip, hairM
 import { fur, line, bearded, step, noise, rng, mini } from './profile.js';
 import { shape, newHead, painter, eyes, thickBrows, merged } from './gib-face.js';
 import { ink, noRings } from './tox-hero.js'; import { hash01 } from './tox-hash.js'; import { softMouth } from './zeit-cast.js'; import { he, she } from './yy-cast.js'; import { hair } from './gib-hair.js';
-import { petrol } from './bz-film.js';
-const TAU = Math.PI * 2, CREAM = '#cdbd9e', DUSK = '#b3a383', INK = '#17171d', mix = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), clamp(k)), dir = q => Math.atan2(q.x, q.z);
+import { petrol } from './bz-film.js'; import { pick } from './bz-pal.js';
+const TAU = Math.PI * 2, CREAM = pick('#cdbd9e', '#b01420'), DUSK = pick('#b3a383', '#7c0c16'), INK = pick('#17171d', '#0b0b0e'), mix = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), clamp(k)), dir = q => Math.atan2(q.x, q.z);
 /** jersey of the jacket: cream, black yoke at the sides, dark zip, soft folds */
 const jacket = (CREAM, INK) => (g, W, H) => { const Y = v => H * (1 - v), R = rng(9); g.fillStyle = CREAM; g.fillRect(0, 0, W, H); for (let i = 0; i < 46; i++) { g.save(); g.translate(R() * W, H * (.1 + .9 * R())); g.rotate((R() - .5) * .8); g.scale(150, 16); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgba(92,76,50,.24)'); q.addColorStop(1, 'rgba(92,76,50,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }
   for (const s of [-1, 1]) for (const q of [0, W]) { g.fillStyle = INK; g.beginPath(); g.moveTo(q + s * W * .34, 0); g.lineTo(q + s * W * .19, Y(.70)); g.lineTo(q + s * W * .118, Y(.34)); g.lineTo(q + s * W * .150, H); g.lineTo(q + s * W * .30, H); g.lineTo(q + s * W * .24, Y(.40)); g.fill(); g.strokeStyle = 'rgba(70,60,44,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(q + s * W * .182, Y(.70)); g.lineTo(q + s * W * .110, Y(.34)); g.lineTo(q + s * W * .142, H); g.stroke(); }
@@ -37,13 +37,13 @@ export function mucco(scene, o = {}) {
   f.head.children.filter(c => c.isMesh && Math.abs(c.position.x) > .19 && Math.abs(c.position.y) < .04).forEach(c => { c.position.x *= 1.05; });
   const p0 = f.pose; f.b = 0; f.seed = .21; f.pose = (P = {}) => { p0(P); const b = f.b, k = Math.floor(b * .5), r = n => { const q = Math.sin(n * 91.7 + 3.1) * 43758.5; return q - Math.floor(q) - .5; }, j = clamp((b * .5 - k) * 8); Y.show({ mouth: 'flat', ...P }, .20 * lerp(r(k), r(k + 1), j), .08 * lerp(r(k + 50), r(k + 51), j)); }; f.pose({}); buzz(scene, f, o.calm ? .45 : 1, o.hairs);
   if (o.shades) specs(f);
-  f.mood = { mouth: 'smile', lid: .16, brow: .35, browA: 0 }; f.S = S; return f;
+  f.mood = { mouth: 'smile', lid: .16, brow: .35, browA: 0 }; f.S = S; f.root.userData.f = f; f.root.userData.who = 'mucco'; return f;
 }
 /** the girlfriend: same family of figure as before, but brown waves and a suit that shimmers like petrol on water; no cape, no yin and yang */
 export function lady(o = {}) {
   const f = she({ cape: false, tone: o.tone || 'cocoa', cut: 'waves' }), P = petrol({ base: '#10142e', k: .62, scale: 4.5, lo: .66, span: .52, turn: .8 }), P2 = petrol({ base: '#10142e', k: .62, scale: 7, lo: .66, span: .52, turn: .8 });
   const top = f.torso.children.find(c => c.isMesh); top.material = P; f.legs.forEach(l => { l.up.children[0].material = l.lo.children[0].material = P2; l.lo.children.concat(l.up.children).forEach(c => { if (c.isMesh && c.material.side === THREE.DoubleSide && c.material !== P2) c.material = P2; }); }); f.arms.forEach(a => { a.up.children[0].material = P2; a.lo.children[0].material = P2; }); const hip = f.hips.children.find(c => c.isMesh); hip.material = P2; f.hips.children.filter(c => c.isGroup && c.children.length === 4).forEach(c => { c.visible = false; }); f.root.traverse(c => { if (c.isMesh && c.material.side === THREE.DoubleSide && c.geometry.type === 'LatheGeometry' && c.parent !== f.root.userData.hairBack) c.material = P2; });
-  f.head.scale.multiplyScalar(.985); f.mood = { mouth: 'smile', brow: .45, browA: 0, lid: .14 }; return f;
+  f.head.scale.multiplyScalar(.985); f.mood = { mouth: 'smile', brow: .45, browA: 0, lid: .14 }; f.root.userData.f = f; f.root.userData.who = 'lady'; return f;
 }
 /** his mum: grey bun, round glasses, flowery apron, slippers */
 export function mum(o = {}) {
@@ -52,7 +52,7 @@ export function mum(o = {}) {
   const S = shape({ round: 1, slim: .1, short: .04, jaw: 0, nose: .8, wing: .5, cheek: .9, chin: .4, mound: .4, brow: .4, socket: .5 }); newHead(f, S);
   f.head.add(mesh(new THREE.SphereGeometry(.216, 50, 30, 0, TAU, 0, Math.PI * .52), h, [0, .030, -.012], [-.46, 0, 0]), mesh(new THREE.SphereGeometry(.098, 34, 24), h, [0, .270, -.075]), mesh(new THREE.TorusGeometry(.066, .014, 12, 40), std('#e0405a', .5), [0, .225, -.060], [Math.PI / 2 - .3, 0, 0])); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; f.head.add(mesh(strand([[Math.sin(a) * .03, .365, -.075 + Math.cos(a) * .03], [Math.sin(a + .7) * .102, .290, -.075 + Math.cos(a + .7) * .102], [Math.sin(a + 1.4) * .070, .205, -.070 + Math.cos(a + 1.4) * .070]], tip(.012), .7, 24, 8), h)); }
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) f.head.add(mesh(strand([[s * .004, .232 - .006 * i, .070 + .012 * i], [s * .085, .205 - .012 * i, .128 - .008 * i], [s * .170, .120, .118 - .022 * i], [s * .215, .010, .050 - .03 * i], [s * .185, -.03, -.05 - .02 * i]], tip(.026), .55, 30, 8), h));
-  for (const s of [-1, 1]) f.head.add(mesh(new THREE.TorusGeometry(.064, .0052, 12, 60).scale(1.08, 1, 1), gd, [s * .080, .018, .212], [0, s * .20, 0]), mesh(new THREE.SphereGeometry(.020, 18, 14), std('#ffffff', .1, .1, { envMapIntensity: 2 }), [s * .204, -.075, .02])); f.head.add(mesh(new THREE.CapsuleGeometry(.0045, .022, 4, 10), gd, [0, .030, .226], [0, 0, Math.PI / 2])); f.b = 0; f.seed = .4; f.mood = { mouth: 'smile', brow: .5, browA: 0, lid: .16 }; const p0 = f.pose; f.pose = (P = {}) => p0(P); f.pose({}); f.root.scale.setScalar(.95); return f;
+  for (const s of [-1, 1]) f.head.add(mesh(new THREE.TorusGeometry(.064, .0052, 12, 60).scale(1.08, 1, 1), gd, [s * .080, .018, .212], [0, s * .20, 0]), mesh(new THREE.SphereGeometry(.020, 18, 14), std('#ffffff', .1, .1, { envMapIntensity: 2 }), [s * .204, -.075, .02])); f.head.add(mesh(new THREE.CapsuleGeometry(.0045, .022, 4, 10), gd, [0, .030, .226], [0, 0, Math.PI / 2])); f.b = 0; f.seed = .4; f.mood = { mouth: 'smile', brow: .5, browA: 0, lid: .16 }; const p0 = f.pose; f.pose = (P = {}) => p0(P); f.pose({}); f.root.scale.setScalar(.95); f.root.userData.f = f; f.root.userData.who = 'mum'; return f;
 }
 /** lays something flat on the face (plaster, sticker): x, y on the head, rz turn */
 export const stick = (f, o, x, y, rz = 0, out = .006) => { const z = (a, b) => f.S.z(a, b), e = .004, n = V(-(z(x + e, y) - z(x - e, y)) / (2 * e), -(z(x, y + e) - z(x, y - e)) / (2 * e), 1).normalize(); o.position.set(x, y, z(x, y)).addScaledVector(n, out); o.quaternion.setFromUnitVectors(V(0, 0, 1), n); o.rotateZ(rz); f.head.add(o); return o; };

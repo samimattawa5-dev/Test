@@ -175,6 +175,24 @@ node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 node render.mjs out/bzg 1440 0 1395 4 "&cut=benzin"
 ```
 
+## Benzin, rot und schwarz (46 s)
+
+`?cut=benzinrot` – derselbe Ton und dieselben Schläge wie `?cut=benzin`, aber nur Rot und Schwarz, und die Geschichte ist eine Nacht im Chat: Das Handy hängt wie ein Mond am Himmel, um 03:07 kommt eine Nachricht. Titel sind Sprechblasen, Übergänge sind Wischer und aufgehende Nachrichten. Er tippt und löscht, der Streit sind zusammenstoßende Nachrichten, die Nachbarn ein Gruppenanruf, sie schickt ihren Standort, an der Tankstelle wird der Akku voll, am Ende steigt sie aus dem Bildschirm. Letztes Bild = erstes Bild. Alle Chattexte sind selbst ausgedacht, eigene Oberfläche, keine echte App.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/br.js` | Liste der Szenen, welche Übergänge |
+| `src/br-1.js`, `src/br-2.js` | Zusätze zu den alten Szenen und die neuen Szenen (Träne auf dem Display, zehnmal Sorry, Riesentastatur, Handy als Tür) |
+| `src/br-kit.js` | Zusätze in fertige Szenen einbauen (`ext`), Sucher, Live-Bild, Blende, Licht umfärben |
+| `src/bz-phone.js` | Handy groß und klein, Chat mit Tippen, Löschen, Senden, Tastatur, Benachrichtigung, Sprechblasen aus festem Material, Häkchen |
+| `src/bz-pal.js` | Schalter `ROT`, Farben, letzter Schritt `rotSchwarz` (Kaltes wird schwarz, Haut und Weiß bleiben hell) |
+| `src/br-look.js` | Probebilder (`?cut=brlook`) |
+
+```
+node render.mjs out/brg 1440 0 1395 4 "&cut=benzinrot"
+tools/encode.sh out/brg 1396 <ton.wav> out/mucco-benzin-rot 2900
+```
+
 ## Zeit (hochkant, in Arbeit)
 
 `?cut=zeit`: Erklärvideo „Warum vergeht die Zeit schneller, wenn wir älter werden?" im Stil von „Schwarz & Weiß im Weltall", hochkant 9:16 (`RATIO` in `src/zeit.js`). Bisher vier Bilder zum Stil und ein Bogen der Figur, ein Schlag = eine Sekunde:
