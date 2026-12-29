@@ -153,6 +153,28 @@ node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
 node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 ```
 
+## Benzin (46 s)
+
+`?cut=benzin` – 30 Szenen, 136 Schläge pro Minute, 1396 Bilder (46,5 s), Stil wie `?cut=yy`. Nachtfahrt vom schlafenden Haus auf dem kleinen Planeten bis zur Tankstelle zwischen den Sternen und zurück; roter Faden ist der schillernde Benzinfilm (Farbe der Buchstaben, Straße, Pfützen, Übergänge). Letztes und erstes Bild passen aneinander.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/bz.js` | Reihenfolge der Szenen, Start und Tempo |
+| `src/bz-1.js` | Hausplanet, Schleichen, alle wach, Spiel mit drei Leben, Becher mit Galaxie |
+| `src/bz-2.js` | Herzfenster, Seilziehen, Fußballplatz, Kopfball |
+| `src/bz-3.js` | Spuren auf dem Mond, Streit auf der Uhr, Nachbarn, Katzenpolizei, Spiegelbild, Stau, Auto, Gang, Bühne, Kissenschlacht, Tor zur fremden Welt |
+| `src/bz-4.js` | Rose zum Mond, Sorry-Karte, Siegerpodest, Fahrt, Stadtplanet, Duftspur, Tankstelle, Fragezeichen, Tür, Heimkehr |
+| `src/bz-cast.js` | Mucco (Kapuzenanzug, Bart, Uhr), Freundin im Benzin-Satin, Mutter, kleine Leute, Sonnenbrille und Pflaster für alle |
+| `src/bz-film.js` | Benzinfilm als Material, Pfütze, Straße, Tropfen |
+| `src/bz-kit.js` | Haus, Zapfsäulen mit Gesicht, Tankstelle, Auto, UFO, Tor, Ball, Wecker, Sprechblasen, Herzleben |
+| `src/bz-fx.js` | Titel und Übergänge (Welle, Tropfen, Herz, Lichtstreifen; nie ganz weiß oder schwarz) |
+| `src/bz-voice.js` | Mundbewegung (Lautstärke je Bild, keine Tonaufnahme) |
+| `src/bz-look.js` | `?cut=bzlook`: Bogen mit Figuren und Dingen |
+
+```
+node render.mjs out/bzg 1440 0 1395 4 "&cut=benzin"
+```
+
 ## Zeit (hochkant, in Arbeit)
 
 `?cut=zeit`: Erklärvideo „Warum vergeht die Zeit schneller, wenn wir älter werden?" im Stil von „Schwarz & Weiß im Weltall", hochkant 9:16 (`RATIO` in `src/zeit.js`). Bisher vier Bilder zum Stil und ein Bogen der Figur, ein Schlag = eine Sekunde:
