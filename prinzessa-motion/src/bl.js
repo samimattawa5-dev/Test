@@ -8,14 +8,14 @@ const pool = (x, y, r, el = 1.25, o = {}) => ({ k: 1, core: [x, y, r, r + .08], 
 /** the pool opens until the whole wall is white (or everything belongs to the next picture) */
 const open = (a, z, C, big = 4) => b => { const u = smooth(prog(b, a, z)); return { core: [C[0], C[1], lerp(C[2], big, u), lerp(C[2], big, u) + .08] }; };
 /** the map lies in red light, the way glows white */
-const map = sc => { sc.fog = new THREE.Fog('#160104', 13, 30); sc.traverse(o => { if (o.isMesh && o.geometry.type === 'PlaneGeometry' && o.material.isMeshLambertMaterial) o.material.color.set('#a80a1a'); if (o.isMesh && !o.isInstancedMesh && o.material.isMeshBasicMaterial && ['BoxGeometry', 'CylinderGeometry'].includes(o.geometry.type)) o.material.color.set('#ffffff').multiplyScalar(1.05); }); whiten()(sc); };
+const map = sc => { sc.fog = new THREE.Fog('#160104', 13, 30); sc.traverse(o => { if (o.isMesh && o.geometry.type === 'PlaneGeometry' && o.material.isMeshLambertMaterial) o.material.color.set('#760612'); if (o.isMesh && !o.isInstancedMesh && o.material.isMeshBasicMaterial && ['BoxGeometry', 'CylinderGeometry'].includes(o.geometry.type)) o.material.color.set('#ffffff').multiplyScalar(1.05); }); whiten()(sc); };
 /** one line per scene, in the order of the film */
 const LIGHT = [
   { ...dark, from: [0, .25], lines: .5 },                                                                   // NACHT
   { k: 1, rig: 'fan', shot, fix: whiten(), rays: .9, from: [.3, .3] },                                      // SCHRITTE
   { ...dark, rig: 'cross', rays: .6, from: [0, .35] },                                                      // WACH!
-  { ...dark, air: .75, wall: 8.6, key: .85, rays: .7, spots: [[[-5, 6, 7], [-1.6, -.4, 0], .30, 26], [[5, 6, 7], [2.0, -.6, 0], .30, 26], [[0, 8, 6], [0, .6, 0], .22, 14]] }, // LEBEN
-  pool(0, .02, .74, 1.12, { rig: 'cross' }),                                                                // CUP
+  { ...dark, air: .62, wall: 8.6, key: .85, rays: .45, spots: [[[-5, 6, 7], [-1.6, -.4, 0], .26, 9], [[5, 6, 7], [2.0, -.6, 0], .26, 9]] }, // LEBEN
+  pool(0, .02, .74, 1.12, { rig: 'cross', run: b => { const u = smooth(prog(b, 15.35, 15.8)); return { core: [0, .02, lerp(.74, .80, u), lerp(.82, .88, u)], el: lerp(1.12, 1.95, u) }; } }),                                                                // CUP
   { ...red, rays: .5, from: [0, .1] },                                                                      // MOM
   pool(.05, .02, .80, 1.22),                                                                                // TOCHTER
   { ...dark, rig: 'top', rays: .9, from: [0, .1] },                                                         // NICHT VERLIEREN
@@ -25,7 +25,7 @@ const LIGHT = [
   pool(0, .34, .62, 1.75, { rig: 'stage' }),                                                                // SPURLOS
   { ...dark, shot: { ink: R, dot: R }, bw: 1.0, dark: .55, rig: [[-1.30, .36, .13, 1.2, .06, .5], [-.72, .16, .10, 1.0, -.08, .6], [1.25, -.5, .15, 1, -.10, .5], [.62, -.2, .10, .8, .08, .6]], rays: .5 },                                                  // STREITEN
   { ...red, rig: 'top' },                                                                                   // 8 bis 2
-  { ...dark, air: .8, wall: 9.5, key: .85, spots: [[[-5, 7, 8], [-1.8, 0, 0], .26, 12], [[5, 7, 8], [1.8, .6, 0], .26, 12]] }, // NACHBARN
+  { ...dark, air: .50, wall: 9.5, key: .9, spots: [[[-5, 7, 8], [-1.8, 0, 0], .26, 4], [[5, 7, 8], [1.8, .6, 0], .26, 4]] }, // NACHBARN
   { k: .92, dark: .4, core: [0, .38, .34, .95], el: 2.7, rig: 'cross', rays: .6, from: [0, .35] },             // POLIZEI
   pool(0, .36, .60, 1.70, { rig: 'cross' }),                                                                // WEH? VIELLEICHT
   { ...dark, dark: .2, bw: 0, rig: 'cross', rays: .5 },                                                     // FEST
@@ -36,7 +36,7 @@ const LIGHT = [
   pool(0, .42, .55, 1.80, { rig: 'stage', run: b => ({ k: b < 63.5 ? 1 : 0, ...(b < 63.5 ? {} : { core: [0, 0, 0, 0] }) }) }), // NORMAL FREMD
   { ...dark, rig: 'cross', from: [0, .25] },                                                                // Regen
   { ...dark, rig: 'stage', from: [0, .2] },                                                                 // LEID
-  pool(0, .0, .86, 1.30, { rig: 'cross', run: b => b > 75.2 ? open(75.2, 75.5, [0, 0, .86])(b) : {} }),     // SORRY VERZIEHEN
+  pool(0, .0, .86, 1.30, { rig: 'cross', run: b => b > 74.9 ? open(74.9, 75.45, [0, 0, .86])(b) : {} }),     // SORRY VERZIEHEN
   { ...red, rig: 'fan', lines: 0 },                                                                         // VERDIENT
   { ...dark, rays: .8, dark: .7 },                                                                          // WEG
   pool(0, .06, .80, 1.45, { rig: 'stage' }),                                                                // DABEI
@@ -44,7 +44,7 @@ const LIGHT = [
   { ...red, lines: 0, dark: .2, rig: 'cross', rays: .5, from: [0, -.4] },                                   // RIECHT
   { ...dark, rig: 'stage', from: [0, .1] },                                                                 // BENZIN
   { ...dark, dark: .35, bw: 0, rig: 'cross', rays: .4 },                                                    // WIE?
-  pool(0, .16, .66, 1.60, { rig: 'cross', run: b => b > 99.3 ? open(99.3, 99.45, [0, .16, .66])(b) : {} }), // WIESO? AUF
+  pool(0, .16, .66, 1.60, { rig: 'cross', run: b => b > 98.9 ? open(98.9, 99.45, [0, .16, .66], 3)(b) : {} }), // WIESO? AUF
   { ...dark, from: [0, .25], lines: .5 },                                                                   // letztes Bild
 ];
 export const list = MIX.map((s, i) => glow(s, LIGHT[i]));
