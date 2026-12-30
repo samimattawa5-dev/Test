@@ -50,7 +50,7 @@ export function mucco(scene, o = {}) {
   f.head.children.filter(c => c.isMesh && Math.abs(c.position.x) > .19 && Math.abs(c.position.y) < .04).forEach(c => { c.position.x *= 1.05; });
   const p0 = f.pose; f.b = 0; f.seed = .21; f.pose = (P = {}) => { p0(P); const b = f.b, k = Math.floor(b * .5), r = n => { const q = Math.sin(n * 91.7 + 3.1) * 43758.5; return q - Math.floor(q) - .5; }, j = clamp((b * .5 - k) * 8); Y.show({ mouth: 'flat', ...P }, .20 * lerp(r(k), r(k + 1), j), .08 * lerp(r(k + 50), r(k + 51), j)); }; f.pose({}); buzz(scene, f, o.calm ? .45 : 1, o.hairs);
   if (o.shades) specs(f); if (SW) silver(f);
-  f.mood = { mouth: 'smile', lid: .16, brow: .35, browA: 0 }; f.S = S; f.root.userData.f = f; f.root.userData.who = 'mucco'; return f;
+  f.mood = { mouth: 'smile', lid: .16, brow: .35, browA: 0 }; f.S = S; f.root.userData.f = f; f.root.userData.who = 'mucco'; if (SW) { const p = f.pose; f.pose = (P = {}) => p({ ...P, browA: (P.browA || 0) > 0 ? .55 * P.browA : P.browA }); } return f;
 }
 /** the girlfriend: same family of figure as before, but brown waves and a suit that shimmers like petrol on water; no cape, no yin and yang */
 export function lady(o = {}) {

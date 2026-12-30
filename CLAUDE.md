@@ -27,13 +27,13 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=benzinwort` (Benzin nur mit Wörtern, Schwarz-Weiß-Rot, ohne Figuren). Dort schon besser als in Benzin rot-schwarz: Weiß als dritte Farbe, reine Farben ohne Filmkurve, jeder Übergang zeigt beide Szenen und hat eine eigene Form, jedes Wort zeigt selbst, was es heißt, weiche Bewegungsunschärfe, kein Musterbild mehr. Rückmeldung davor: Rot nie auf Gesichter und nicht über alles legen, Farbwünsche sind Akzente. Noch offen:
+Letztes Video: `?cut=benzinsw` (Benzin schwarz-weiß-rot mit Figuren). Dort schon besser als in Benzin rot-schwarz: echte Hautfarbe, weiße Welten im Wechsel mit dem Weltall, Nahaufnahmen beim Singen, Kleidung wechselt zur Szene, Buchstaben füllen sich mit Benzin, jeder Übergang zeigt beide Szenen. Rückmeldung davor: Rot nie auf Gesichter und nicht über alles legen, Farbwünsche sind Akzente. Noch offen:
 
-- wenn Figuren vorkommen: Nahaufnahmen der Gesichter beim Singen, Haut bleibt hautfarben, Figuren berühren, fangen, ziehen, tragen sich, Kleidung wechselt zur Szene
+- Figuren berühren, fangen und tragen sich öfter (bisher Seil, Kissen, Umarmung)
 - Wörter und Figuren verbinden: Figuren klettern auf Buchstaben, schieben und werfen sie
-- mehr Tiefe im Raum bei den flachen Schrift-Szenen, Kamera darf durch Buchstaben fliegen
-- Szenen ohne Schlüsselwort (Regen, Balken) kürzer oder mit einer kleinen Geschichte
-- jedes Video bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm oder Handy
+- Wut im Gesicht mehr mit Mund und Augen zeigen als mit steilen Augenbrauen
+- mehr Mimik zwischen den Wörtern: blinzeln, umschauen, aufeinander reagieren
+- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm oder Handy
 
 ## Prüfen vor dem Liefern
 

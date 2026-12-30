@@ -236,3 +236,15 @@ node shot.mjs out/zeit 1080 2,6,10,13.9 "&cut=zeit"
 | `tools/encode.sh` | fertige Dateien fürs Handy, mit Ton und ohne Ton |
 
 Stil und Regeln für neue Videos stehen in `../CLAUDE.md`.
+
+## Benzin, schwarz-weiß-rot mit Figuren
+
+`?cut=benzinsw` – derselbe Ton und dieselben Schläge wie `?cut=benzin`, mit den Figuren und der Handlung von `?cut=benzinrot`, aber Haut bleibt hautfarben, Haare bleiben braun, alles andere ist schwarz, weiß oder rot. Weiße Welten mit Punktraster wechseln mit dem schwarzen Weltall ab, beim Streit mit dem Gewissen und am Tor ist das Bild geteilt. Er trägt je nach Szene Weiß, Schwarz oder das rote Trikot. Elf Nahaufnahmen, in denen das Gesicht singt. An der Tankstelle füllen sich die Buchstaben von BENZIN mit rotem Benzin, der Ventilator bläst das Wort FAN schief. Jeder Übergang zeigt alte und neue Szene zugleich.
+
+- `src/bs.js` Liste der Szenen, `src/bs-kit.js` weiße Welt (`hell`), Nahaufnahme (`nah`), Buchstaben als Tank (`tank`), Kleidung (`SUITS`), Gold zu Silber (`clean`), `src/bs-cut.js` Übergänge
+- `src/bz-pal.js` Schalter `SW` und der letzte Filter `schwarzWeissRot`: Farbtöne der Haut bleiben, Rot wird ein klares Rot, der Rest wird grau
+- `?cut=swlook` zeigt die Figuren einzeln
+
+```
+node render.mjs out/swg 1440 0 1395 4 "&cut=benzinsw"
+```
