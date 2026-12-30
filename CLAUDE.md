@@ -14,6 +14,7 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 - Schlüsselwörter als riesige 3D-Buchstaben in der Szene, manchmal allein auf dem Bild, manchmal fliegen sie auf den Zuschauer zu
 - eine Reise mit rotem Faden; letztes Bild passt auf das erste
 - ein klares Bild pro Schlüsselwort, viele Kleinigkeiten und Gags im Hintergrund
+- das Bild zeigt, was der ganze Satz sagt, nicht nur das einzelne Wort: Wird ein Becher geleert, läuft er aus und füllt sich nicht. Vor dem Rendern jede Szene mit dem Satz vergleichen
 - Figuren ähneln dem echten Künstler; Gesicht rund, nicht spitz oder dreieckig; keine Glubschaugen; keine fremden Rollen
 
 ## Feste Vorgaben

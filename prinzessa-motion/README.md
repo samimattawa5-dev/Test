@@ -202,7 +202,7 @@ tools/encode.sh out/brg 1396 <ton.wav> out/mucco-benzin-rot 2900
 | `src/bt.js` | Liste der Szenen, Schalter `LINEAR` (reine Farben, keine Filmkurve) und `makeFrame` |
 | `src/bt-1.js` … `src/bt-4.js` | die Szenen in der Reihenfolge des Lieds |
 | `src/bt-kit.js` | feste Buchstaben (`word`, `pop`), Abstandsfeld eines Worts für Shader (`sdf`, `shade`), Wasser mit Ringen, Tropfen, Herz, Kamera (`shoot`), Schrift auf der Leinwand (`type`) |
-| `src/bt-fx.js` | eigenes Bild pro Zeitpunkt: vier Aufnahmen je Bild (Bewegungsunschärfe), elf Übergänge, die immer beide Szenen zeigen, kleine Schrift am Rand mit Tankuhr |
+| `src/bt-fx.js` | eigenes Bild pro Zeitpunkt: zwei bis zehn Aufnahmen je Bild, je nach Bewegung (Bewegungsunschärfe), elf Übergänge, die immer beide Szenen zeigen, kleine Schrift am Rand mit Tankuhr |
 | `src/bt-spec.js` | Lautstärke von elf Tonhöhen pro Bild, bewegt die Balken |
 
 ```
