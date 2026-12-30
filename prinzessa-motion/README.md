@@ -248,3 +248,15 @@ Stil und Regeln für neue Videos stehen in `../CLAUDE.md`.
 ```
 node render.mjs out/swg 1440 0 1395 4 "&cut=benzinsw"
 ```
+
+## Benzin, die Mischung aus Wörtern und Figuren
+
+`?cut=benzinmix` – die 35 Wortwelten von `?cut=benzinwort`, in denen jetzt die Figuren von `?cut=benzinsw` leben. Haut bleibt hautfarben, Rot ist in Gründen, Buchstaben, Bällen und Kleidung wieder stark. Figuren und Wörter fassen sich an: Er steht als I in SCHRITTE, kippt den Becher aus und steht danach leer im U, schießt die Bälle, aus denen BÄLLE wird, hält den Faden von VERLIEREN, stemmt die Zeile GEKÄMPFT hoch, füllt BENZIN mit dem Zapfhahn, sein Kopf ist der Punkt des Fragezeichens, am Ende fängt er sie auf. Erstes Bild = letztes Bild.
+
+- `src/bm.js` Liste der Szenen, `src/bm-1.js` … `src/bm-4.js` die Szenen
+- `src/bm-kit.js`: `plus(szene, bauen)` setzt Figuren in eine fertige Wortszene (gemalte Szenen werden zur Wand dahinter), `him`, `her`, `mama`, `extra`, `kitty` Besetzung, `letters` Buchstaben zum Draufstellen, `SIT` auf der Kante sitzen, `shift` Bild eines Shaders verschieben, `front` Figur vor der Linse, `free` kleine Dinge fliegen nicht vors Gesicht, `lit` weißes Licht (nie Rot auf der Haut)
+- `CAP` in `src/bm.js` begrenzt Glanzpunkte, damit Haare nicht aufleuchten
+
+```
+node render.mjs out/bmg 1440 0 1395 4 "&cut=benzinmix"
+```
