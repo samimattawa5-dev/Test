@@ -26,13 +26,13 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=benzinrot` (Mucco, rot und schwarz, Handy als Achse). Dort schon besser als im ersten Benzin: Übergänge aus dem Bild heraus (Wischer, aufgehende Nachricht), Titel als Sprechblasen, Buchstaben mit roter Fläche und schwarzen Seiten (gut lesbar), Gesichter leuchten leicht selbst, ein Gegenstand führt durch alle Szenen. Noch offen:
+Letztes Video: `?cut=benzinwort` (Benzin nur mit Wörtern, Schwarz-Weiß-Rot, ohne Figuren). Dort schon besser als in Benzin rot-schwarz: Weiß als dritte Farbe, reine Farben ohne Filmkurve, jeder Übergang zeigt beide Szenen und hat eine eigene Form, jedes Wort zeigt selbst, was es heißt, weiche Bewegungsunschärfe, kein Musterbild mehr. Rückmeldung davor: Rot nie auf Gesichter und nicht über alles legen, Farbwünsche sind Akzente. Noch offen:
 
-- mehr Nahaufnahmen der Gesichter, die beim Singen spielen
-- Figuren sollen sich öfter berühren, fangen, ziehen, tragen, statt nebeneinander zu stehen
-- das Musterbild (Benzinfilm) in den Übergängen `heart`, `film`, `msg` ganz ersetzen
-- jedes Video bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht wieder Benzinfilm, Türkis und Violett, auch nicht noch einmal Handy und Rot-Schwarz
-- Kleidung passend zur Szene wechseln
+- wenn Figuren vorkommen: Nahaufnahmen der Gesichter beim Singen, Haut bleibt hautfarben, Figuren berühren, fangen, ziehen, tragen sich, Kleidung wechselt zur Szene
+- Wörter und Figuren verbinden: Figuren klettern auf Buchstaben, schieben und werfen sie
+- mehr Tiefe im Raum bei den flachen Schrift-Szenen, Kamera darf durch Buchstaben fliegen
+- Szenen ohne Schlüsselwort (Regen, Balken) kürzer oder mit einer kleinen Geschichte
+- jedes Video bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm oder Handy
 
 ## Prüfen vor dem Liefern
 

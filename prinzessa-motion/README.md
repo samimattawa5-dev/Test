@@ -193,6 +193,22 @@ node render.mjs out/brg 1440 0 1395 4 "&cut=benzinrot"
 tools/encode.sh out/brg 1396 <ton.wav> out/mucco-benzin-rot 2900
 ```
 
+## Benzin, nur Wörter (46 s)
+
+`?cut=benzinwort` – derselbe Ton und dieselben Schläge, aber ohne Figuren: 35 Szenen nur aus Buchstaben, Formen und Effekten, in Schwarz, Weiß und Rot. Der Grund wechselt von Szene zu Szene. Roter Faden ist ein roter Tropfen: Er fällt am Anfang ins Wasser, kommt als Regen, als Nadel auf der Karte und als Tank wieder, und am Ende fliegen alle Wörter in ihn zurück. Letztes Bild = erstes Bild. Jedes Wort zeigt, was es heißt: Treppe aus Buchstaben, Wort aus Bällen, Wort zerfällt zu Staub, Lichter werfen Schatten, Risse mit Pflaster, zwei Wörter drücken sich weg, Buchstaben laufen voll.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/bt.js` | Liste der Szenen, Schalter `LINEAR` (reine Farben, keine Filmkurve) und `makeFrame` |
+| `src/bt-1.js` … `src/bt-4.js` | die Szenen in der Reihenfolge des Lieds |
+| `src/bt-kit.js` | feste Buchstaben (`word`, `pop`), Abstandsfeld eines Worts für Shader (`sdf`, `shade`), Wasser mit Ringen, Tropfen, Herz, Kamera (`shoot`), Schrift auf der Leinwand (`type`) |
+| `src/bt-fx.js` | eigenes Bild pro Zeitpunkt: vier Aufnahmen je Bild (Bewegungsunschärfe), elf Übergänge, die immer beide Szenen zeigen, kleine Schrift am Rand mit Tankuhr |
+| `src/bt-spec.js` | Lautstärke von elf Tonhöhen pro Bild, bewegt die Balken |
+
+```
+node render.mjs out/btg 1440 0 1395 4 "&cut=benzinwort"
+```
+
 ## Zeit (hochkant, in Arbeit)
 
 `?cut=zeit`: Erklärvideo „Warum vergeht die Zeit schneller, wenn wir älter werden?" im Stil von „Schwarz & Weiß im Weltall", hochkant 9:16 (`RATIO` in `src/zeit.js`). Bisher vier Bilder zum Stil und ein Bogen der Figur, ein Schlag = eine Sekunde:
