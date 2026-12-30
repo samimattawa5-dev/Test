@@ -3,7 +3,8 @@ import { list as BZ } from './bz.js'; import { finder, live, shutter } from './b
 import { night, homeEnd, porch, awake, game, hearts, rope, read, quarrel, call, taken, fine, rec, crowd } from './br-1.js'; import { draft, tear, grown, sorry, pin, charge, keyboard, open } from './br-2.js';
 import { FX as BFX } from './bz.js'; import { both } from './bs-cut.js';
 export { BEAT, T0, CINE, CARRY } from './bz.js';
-export const FX = { ...BFX, both };
+const DARK = new Set([32.3, 40.6, 54.95, 85.3]);
+export const FX = { ...BFX, both: (g, W, H, kind, p, A, B, n) => both(g, W, H, kind, p, A, B, n, DARK.has(list[n].a)) };
 const at = a => BZ.find(s => s.a === a), E = (a, add, o) => neu(at(a), add, o);
 /** BENZIN: he fills the word at the pump, red rises in the letters, at the top it sprays */
 const fuel = (scene, c, s, R, F) => { const up = charge(scene, c, s, R, F); let g = null; scene.traverse(o => { if (o.children.filter(q => q.geometry?.type === 'TextGeometry').length === 6) g = o; }); const T = tank({ g, L: g.children.filter(q => q.geometry?.type === 'TextGeometry'), h: 1.62 }); return b => { up(b); T(smooth(prog(b, 91.75, 94.1)), b, .07 * (1 - .6 * prog(b, 93.6, 94.3))); }; };
