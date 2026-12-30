@@ -2,7 +2,7 @@
 import { MAT, HUE, std, THREE } from './yy-kit.js'; import { clamp } from './util.js';
 // ?cut=benzinsw: black, white and red. Same scenes as the red and black cut, but the light is white, people keep the colour of their skin and red is only an accent.
 const CUT = new URLSearchParams(location.search).get('cut');
-export const SW = ['benzinsw', 'swlook', 'benzinmix'].includes(CUT), ROT = SW || ['benzinrot', 'brlook'].includes(CUT);
+export const SW = ['benzinsw', 'swlook', 'benzinmix', 'benzinlicht'].includes(CUT), ROT = SW || ['benzinrot', 'brlook'].includes(CUT);
 /** a in the coloured film, b in the red and black one, c in the black, white and red one (without c: b) */
 export const pick = (a, b, c = b) => SW ? c : ROT ? b : a;
 if (SW) {
