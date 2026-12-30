@@ -260,3 +260,14 @@ node render.mjs out/swg 1440 0 1395 4 "&cut=benzinsw"
 ```
 node render.mjs out/bmg 1440 0 1395 4 "&cut=benzinmix"
 ```
+
+## Benzin im roten Licht
+
+`?cut=benzinlicht` – die Szenen von `?cut=benzinmix`, aber in einem dunkelroten Raum wie bei `?cut=toxic60`: Lichtkegel schwenken von oben im Takt, dünne Laserlinien, roter Dunst, Strahlen brechen aus den hellen Buchstaben und werden von Figuren und Wörtern zerschnitten. Das Licht macht Wände, Böden und Wasser rot, die Menschen behalten ihre eigenen Farben und bekommen nur eine rote Kante. Weiß bleibt als runder Lichtfleck an der Wand und in den Buchstaben. GEGEND ist eine Nachtkarte mit leuchtendem Weg.
+
+- `src/bl.js` eine Zeile Licht pro Szene, `src/bl-light.js`: `glow(szene, licht)` setzt eine fertige Szene ins rote Licht, `RIG` Stellungen der Lampen, `Rays` Strahlen als eigener Durchgang nach dem Bild, `studio` rote Spiegelungen, `whiten` rote Buchstaben werden weiß
+- Augen bekommen kein rotes Licht (Material `gibeye-red`)
+
+```
+node render.mjs out/blg 1440 0 1395 4 "&cut=benzinlicht"
+```

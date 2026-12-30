@@ -10,7 +10,7 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Was den Stil ausmacht
 
-- Filmlicht mit farbigem Gegenlicht, spiegelnde Böden, tiefe Räume, Sterne, Schweife, Nebel
+- Filmlicht mit farbigem Gegenlicht und sichtbaren Strahlen (`src/bl-light.js`), spiegelnde Böden, tiefe Räume, Sterne, Schweife, Nebel
 - Schlüsselwörter als riesige 3D-Buchstaben in der Szene, manchmal allein auf dem Bild, manchmal fliegen sie auf den Zuschauer zu
 - eine Reise mit rotem Faden; letztes Bild passt auf das erste
 - ein klares Bild pro Schlüsselwort, viele Kleinigkeiten und Gags im Hintergrund
@@ -27,7 +27,7 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=benzinmix` (Benzin, Mischung aus Wortwelten und Figuren). Dort schon besser als davor: Figuren und Wörter gehören zusammen (stehen drauf, füllen, stemmen, schießen, ersetzen Buchstaben), sie fangen, umarmen und krönen sich, kräftiges Rot ohne Rot auf Gesichtern, kleine Dinge fliegen nicht mehr vors Gesicht. Der Nutzer will Figuren **und** große Wörter zusammen, nicht nur eins davon. Noch offen:
+Letztes Video: `?cut=benzinlicht` (Benzin im roten Licht). Dort schon besser als davor: echte Lichtstrahlen, Laserlinien und Dunst im Takt, Wände und Böden rot durch Licht statt durch Farbe, Figuren in ihren eigenen Farben mit roter Kante, dunkle Ränder und Tiefe. Der Nutzer will Figuren **und** große Wörter zusammen und Licht wie im ersten Mucco-Video (`?cut=toxic60`): Strahlen auf den Menschen, aber keine rot gefärbten Gesichter. Noch offen:
 
 - Figuren in Szenen mit langen Wörtern sind klein: öfter nah heranfahren, wenn das Wort gelesen ist
 - mehr als zwei Handlungen pro Szene: Anfang, Überraschung, Reaktion
