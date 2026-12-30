@@ -14,7 +14,9 @@ const soft = () => soft.t ??= canvasTex(128, 128, g => { const q = g.createRadia
 const gold = () => std('#ffc23a', .24, 1, { envMapIntensity: 1.6 });
 
 // ---- the cat ------------------------------------------------------------------------------------------------------
-const FUR = '#f28a2e', DARK = '#c85f17', CREAM = '#fff4e4';
+let FUR = '#f28a2e', DARK = '#c85f17', CREAM = '#fff4e4';
+/** other fur for all cats of a cut; call it before the first cat is built */
+export const pelt = (a, b, c) => { FUR = a; DARK = b; CREAM = c; furBody.t = furHead.t = null; };
 const furBody = () => furBody.t ??= canvasTex(512, 512, (g, w, h) => { g.fillStyle = FUR; g.fillRect(0, 0, w, h); g.fillStyle = DARK; for (let i = 0; i < 6; i++) { const y = h * (.14 + i * .135); for (const [x, r] of [[.5, .12], [.24, .055], [.76, .055]]) { g.beginPath(); g.ellipse(w * x, y + (x === .5 ? 0 : 14), w * r, h * .021, 0, 0, 7); g.fill(); } } g.fillStyle = CREAM; for (const x of [0, w]) { g.beginPath(); g.ellipse(x, h * .56, w * .125, h * .40, 0, 0, 7); g.fill(); } });
 const furHead = () => furHead.t ??= canvasTex(1024, 512, (g, w, h) => { g.fillStyle = FUR; g.fillRect(0, 0, w, h); const c = w * .25; g.fillStyle = DARK; for (const [dx, y0, y1, r] of [[0, .07, .34, 15], [-46, .10, .31, 12], [46, .10, .31, 12]]) { g.beginPath(); g.moveTo(c + dx - r, h * y0); g.lineTo(c + dx + r, h * y0); g.lineTo(c + dx * 1.25, h * y1); g.fill(); } for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(c + s * (182 + i * 8), h * (.50 + i * .075), 48, 9, s * .15, 0, 7); g.fill(); }
   g.fillStyle = CREAM; g.beginPath(); g.ellipse(c, h * .665, 92, 78, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(c - 32, h * .60); g.quadraticCurveTo(c, h * .30, c + 32, h * .60); g.fill(); for (const s of [-1, 1]) { const q = g.createRadialGradient(c + s * 112, h * .60, 0, c + s * 112, h * .60, 38); q.addColorStop(0, 'rgba(255,110,110,.55)'); q.addColorStop(1, 'rgba(255,110,110,0)'); g.fillStyle = q; g.fillRect(c + s * 112 - 40, h * .60 - 40, 80, 80); } });

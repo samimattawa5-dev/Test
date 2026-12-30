@@ -1,9 +1,15 @@
 // Colour world of "Benzin". ?cut=benzin: petrol colours. ?cut=benzinrot: red and black, nothing in between.
 import { MAT, HUE, std, THREE } from './yy-kit.js'; import { clamp } from './util.js';
-export const ROT = ['benzinrot', 'brlook'].includes(new URLSearchParams(location.search).get('cut'));
-/** a in the coloured film, b in the red and black one */
-export const pick = (a, b) => ROT ? b : a;
-if (ROT) {
+// ?cut=benzinsw: black, white and red. Same scenes as the red and black cut, but the light is white, people keep the colour of their skin and red is only an accent.
+const CUT = new URLSearchParams(location.search).get('cut');
+export const SW = ['benzinsw', 'swlook'].includes(CUT), ROT = SW || ['benzinrot', 'brlook'].includes(CUT);
+/** a in the coloured film, b in the red and black one, c in the black, white and red one (without c: b) */
+export const pick = (a, b, c = b) => SW ? c : ROT ? b : a;
+if (SW) {
+  Object.assign(HUE, { night: ['#010102', '#26262c', '#0c0c10', '#9a9aa4'], red: ['#010102', '#3a3a42', '#141418', '#c8c8d0'], gold: ['#010102', '#2c2c32', '#0e0e12', '#b0b0b8'], rose: ['#020103', '#34343c', '#141418', '#d0d0d8'], ice: ['#010102', '#3a3a44', '#16161c', '#d8d8e2'], mono: ['#010102', '#2a2a30', '#101014', '#a8a8b0'] });
+  const gloss = (c, e, k, r) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 1, envMapIntensity: 1.3, emissive: e, emissiveIntensity: k });
+  Object.assign(MAT, { gold: () => gloss('#f6f4f4', '#ffffff', .22, .16), white: () => gloss('#f6f4f4', '#ffffff', .24, .18), red: (e = .5) => gloss('#e00c22', '#ff0c26', .10 + .5 * e, .14), chrome: () => std('#f4f4f6', .10, 1, { envMapIntensity: 3.4, emissive: '#8a8a92', emissiveIntensity: .12 }) });
+} else if (ROT) {
   Object.assign(HUE, { night: ['#030102', '#5a0610', '#2a0408', '#c8323a'], red: ['#040102', '#9a0c1a', '#4a0610', '#ff5a50'], gold: ['#030102', '#7a0c12', '#1c0306', '#ff6a58'], rose: ['#050102', '#b40e1e', '#5a0812', '#ff6058'], ice: ['#020102', '#34060c', '#16040a', '#a83038'], mono: ['#020102', '#26060a', '#120306', '#a04a4a'] });
   const red = (c, e, k, r = .10) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 1, envMapIntensity: 1.8, emissive: e, emissiveIntensity: k });
   Object.assign(MAT, { gold: () => red('#d8101e', '#ff1420', .34, .16), white: () => red('#e01424', '#ff1626', .42, .18), chrome: () => std('#f4f0f0', .10, 1, { envMapIntensity: 3.2, emissive: '#8a1a20', emissiveIntensity: .16 }) }); const st = MAT.stone; MAT.stone = () => { const m = st(); m.color.set('#ff2a30'); m.emissive.set('#c00c18'); m.emissiveIntensity = .16; return m; };
@@ -21,4 +27,13 @@ export function rotSchwarz(g, w, h) {
     let y = (s - .12) / .20; y = y < 0 ? 0 : y > 1 ? 1 : y; y *= sk; const wv = v * (1 - .10 * y), g2 = gr * (1 - .27 * y), b2 = gr * (.985 - .30 * y); // skin keeps a warm tone, white things stay white
     d[i] = 255 * (wv * (1 - k) + R0 * k) + nz; d[i + 1] = 255 * (g2 * (1 - k) + L * k) + nz * .5; d[i + 2] = 255 * (b2 * (1 - k) + M * k) + nz * .5;
   } g.putImageData(im, 0, 0);
+}
+/** black, white and red: skin, hair and wood stay as they are, reds become one clear red, every other colour turns grey */
+export function schwarzWeissRot(g, w, h) {
+  const im = g.getImageData(0, 0, w, h), d = im.data, n = d.length; let z = 7654321;
+  for (let i = 0; i < n; i += 4) { z = Math.imul(z, 1664525) + 1013904223 | 0; const nz = ((z >>> 24) / 255 - .5) * 1.4, r = d[i], a = d[i + 1], b = d[i + 2], mx = r > a ? (r > b ? r : b) : (a > b ? a : b), mn = r < a ? (r < b ? r : b) : (a < b ? a : b), c = mx - mn; if (!c) { d[i] += nz; d[i + 1] += nz; d[i + 2] += nz; continue; }
+    const s = c / mx; let hu = (mx === r ? ((a - b) / c + 6) % 6 : mx === a ? (b - r) / c + 2 : (r - a) / c + 4) * 60; if (hu > 180) hu -= 360;
+    const sk = (hu < 3 ? 0 : hu < 11 ? (hu - 3) / 8 : hu < 32 ? 1 : hu < 41 ? (41 - hu) / 9 : 0) * (s < .82 ? 1 : s < .94 ? (.94 - s) / .12 : 0), near = hu < -34 ? 0 : hu < -18 ? (hu + 34) / 16 : hu < 16 ? 1 : hu < 34 ? (34 - hu) / 18 : 0, rd = near * (s < .38 ? 0 : s < .62 ? (s - .38) / .24 : 1) * (1 - sk);
+    const y = .30 * r + .52 * a + .18 * b, G = y + (mx - y) * .35, k = 1 - sk - rd > 0 ? 1 - sk - rd : 0, lo = mn * .5; // grey, red
+    d[i] = G * k + r * sk + Math.min(255, mx * 1.02) * rd + nz; d[i + 1] = G * k + a * sk + (lo + mx * .045) * rd + nz; d[i + 2] = G * k + b * sk + (lo + mx * .13) * rd + nz; } g.putImageData(im, 0, 0);
 }
