@@ -17,7 +17,7 @@ export const paint = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, r
 export const SKY = {
   gold: { top: '#1797bd', mid: '#6fd0d2', low: '#ffd59c', sun: '#ffb055', lit: '#fff0d8', sh: '#e3a5a8', el: .20, cl: .52, st: 0, key: '#ffd49a', ki: 3.0, hs: '#9edcec', hg: '#d89662', hi: .95 },
   day: { top: '#0369b8', mid: '#15a6d8', low: '#a8e6f0', sun: '#fff0b8', lit: '#ffffff', sh: '#8fbfe0', el: .72, cl: .54, st: 0, key: '#ffe6bc', ki: 3.9, hs: '#a8d4f4', hg: '#f0b880', hi: .78 },
-  pink: { top: '#5a3fb4', mid: '#c878c8', low: '#ffc08c', sun: '#ff8a5a', lit: '#ffd9c4', sh: '#9a5cb0', el: .13, cl: .55, st: .25, key: '#ffb48a', ki: 2.9, hs: '#c8a8f4', hg: '#e88a78', hi: 1.15 },
+  pink: { top: '#5a3fb4', mid: '#c878c8', low: '#ffc08c', sun: '#ff8a5a', lit: '#ffd9c4', sh: '#9a5cb0', el: .13, cl: .55, st: .25, key: '#ffe4cc', ki: 3.0, hs: '#dcd6f4', hg: '#e6bca8', hi: 1.15 },
   night: { top: '#0b0d34', mid: '#2a2378', low: '#6a48b4', sun: '#9ab0ff', lit: '#7f78d8', sh: '#2d2670', el: .5, cl: .42, st: 1, key: '#b8c4ff', ki: 1.8, hs: '#6a6ae0', hg: '#c0508a', hi: .9 },
   storm: { top: '#1a2440', mid: '#3a4d72', low: '#8a93a8', sun: '#a8b4d0', lit: '#7f8ba8', sh: '#27314e', el: .6, cl: .78, st: 0, key: '#c4d0f0', ki: 1.7, hs: '#8a9ad0', hg: '#4a5068', hi: .9 },
 };

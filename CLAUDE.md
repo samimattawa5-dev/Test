@@ -27,13 +27,13 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=benzinlicht` (Benzin im roten Licht). Dort schon besser als davor: echte Lichtstrahlen, Laserlinien und Dunst im Takt, Wände und Böden rot durch Licht statt durch Farbe, Figuren in ihren eigenen Farben mit roter Kante, dunkle Ränder und Tiefe. Der Nutzer will Figuren **und** große Wörter zusammen und Licht wie im ersten Mucco-Video (`?cut=toxic60`): Strahlen auf den Menschen, aber keine rot gefärbten Gesichter. Noch offen:
+Letztes Video: `?cut=glaub` (Ich glaub dir nicht). Dort schon besser als davor: neue Farbwelt am Meer, Leitmotiv Filmkulisse (Wände fallen, Wellen räumen ab), Figuren fast immer zusammen mit dem großen Wort, Kamera fährt nach dem Lesen ans Gesicht, drei Handlungen pro Szene, Möwe als Gag durch alle Szenen, Übergänge aus Kulissen, Wörter am Bildrand werden mit `tools/words.mjs` geprüft. Der Nutzer will Figuren **und** große Wörter zusammen und Licht wie im ersten Mucco-Video (`?cut=toxic60`): Strahlen auf den Menschen, aber keine rot gefärbten Gesichter. Auch bei Sonnenuntergang bleiben Gesichter und die weiße Maske in ihrer eigenen Farbe. Noch offen:
 
-- Figuren in Szenen mit langen Wörtern sind klein: öfter nah heranfahren, wenn das Wort gelesen ist
-- mehr als zwei Handlungen pro Szene: Anfang, Überraschung, Reaktion
-- Wut im Gesicht mehr mit Mund und Augen zeigen als mit steilen Augenbrauen
+- Buchstaben, die nicht mehr gelesen werden, vor der Nahaufnahme abgehen lassen (`bye`), damit nichts angeschnitten im Bild steht
+- in breiten Szenen sind Köpfe nur ein Zehntel der Bildhöhe: Figuren weiter nach vorn, Wort dahinter
+- mehr Szenen, in denen Figuren die Buchstaben anfassen und bewegen
 - mehr Mimik zwischen den Wörtern: umschauen, aufeinander reagieren
-- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm oder Handy
+- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy oder Filmkulisse am Meer
 
 ## Prüfen vor dem Liefern
 
