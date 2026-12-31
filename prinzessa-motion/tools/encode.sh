@@ -1,7 +1,7 @@
 #!/bin/bash
-# encode.sh <frames-dir> <frames> <sound.wav> <out-name> [video kbit]  writes <out-name>-ton.mp4 and <out-name>-ohne-ton.mp4 for phones (level 4.0, bt709)
+# encode.sh <frames-dir> <frames> <sound.wav> <out-name> [video kbit] [size, default 1080:810]  writes <out-name>-ton.mp4 and <out-name>-ohne-ton.mp4 for phones (level 4.0, bt709)
 set -e; [ $# -ge 4 ] || { sed -n 2p "$0"; exit 1; }; K=${5:-2250}; L=$(mktemp -u); trap 'rm -f "$L"*' EXIT
-VF="scale=1080:810:flags=lanczos:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p"
+VF="scale=${6:-1080:810}:flags=lanczos:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p"
 C="-c:v libx264 -profile:v high -level 4.0 -preset medium -b:v ${K}k -maxrate $((K*17/10))k -bufsize $((K*3))k -g 60 -refs 3 -bf 2 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -passlogfile $L -threads 4"
 ffmpeg -v error -y -framerate 30 -i "$1/f%04d.jpg" -frames:v "$2" -vf "$VF" $C -pass 1 -an -f null -
 ffmpeg -v error -y -framerate 30 -i "$1/f%04d.jpg" -i "$3" -map 0:v -map 1:a -frames:v "$2" -vf "$VF" $C -pass 2 -c:a aac -b:a 160k -ar 44100 -ac 2 -movflags +faststart -brand mp42 "$4-ton.mp4"

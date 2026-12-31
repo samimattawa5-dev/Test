@@ -153,6 +153,27 @@ node render.mjs out/gibf 1440 0 1813 4 "&cut=gib"
 node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 ```
 
+## Werk: das Schnittprogramm baut den Film (71 s, Hochformat)
+
+`?cut=werk` – 9:16, 121 Schläge pro Minute, 2127 Bilder (70,9 s). 71 Mauszeiger mit Namensschild klicken, ziehen und tippen in einem eigenen Schnittprogramm „Schwarz & Weiß im Weltall“ zusammen; danach läuft der fertige Film ohne Zeiger. Zeitleiste, Wörter, Schnitte, Lichter und Stimmkurve stammen aus den echten Daten von `yy.js`. Letztes und erstes Bild passen aneinander.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/werk.js` | Kamerafahrt, Überschrift, Laden der Filmbilder |
+| `src/werk-ui.js` | Schnittprogramm und Zeiger: 230 Arbeitsschritte, Zeitleiste, Farbräder, Regler, Vorschau |
+| `src/werk-room.js` | Zimmer mit Bildschirm, Tastatur, Tasse, Katze und rundem Fenster; das Licht folgt dem Film |
+| `werk-ton.py` | eigener Beat; jeder Klick der Zeiger ist zu hören |
+| `tools/werk-klicks.mjs` | gibt die Zeiten aller Klicks an `werk-ton.py` |
+
+Zuerst den Film rendern, daraus holt sich das Programm alle Bilder (anderer Ordner: `&film=out/…`):
+
+```
+node render.mjs out/yyf 1080 0 1798 4 "&cut=yy"
+node render.mjs out/wf 1080 0 2126 4 "&cut=werk"
+node tools/werk-klicks.mjs out/werk-klicks.json && python3 -I werk-ton.py out/werk-klicks.json out/werk.wav
+tools/encode.sh out/wf 2127 out/werk.wav out/werk 1900 1080:1920
+```
+
 ## Werkzeuge
 
 | Datei | Zweck |
@@ -161,6 +182,6 @@ node render.mjs out/yyg 1440 0 1798 4 "&cut=yy"
 | `tools/stills.sh` | Standbilder an bestimmten Schlägen |
 | `tools/sheet.py` | Kontaktbogen aus gerenderten Bildern |
 | `tools/jumps.py` | Sprünge abseits der Schnitte, fast schwarze und fast weiße Bilder |
-| `tools/encode.sh` | fertige Dateien fürs Handy, mit Ton und ohne Ton |
+| `tools/encode.sh` | fertige Dateien fürs Handy, mit Ton und ohne Ton; Größe wählbar (`1080:1920` für Hochformat) |
 
 Stil und Regeln für neue Videos stehen in `../CLAUDE.md`.

@@ -7,7 +7,7 @@ import { createPostStack } from '../lib/post-stack.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BlendFunction, Effect, DepthOfFieldEffect, EffectPass, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
 import { drawText } from './text.js';
-const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : Q.get('cut') === 'toxic' ? await import('./toxic.js') : Q.get('cut') === 'toxic60' ? await import('./toxic60.js') : Q.get('cut') === 'gib' ? await import('./gib.js') : Q.get('cut') === 'yy' ? await import('./yy.js') : Q.get('cut') === 'yylook' ? await import('./yy-look.js') : Q.get('cut') === 'giblook' ? await import('./gib-look.js') : Q.get('cut') === 'toxlook' ? await import('./tox-look.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST, profile: PROFILE }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = W * 3 / 4;
+const Q = new URLSearchParams(location.search), XMAS = Q.get('cut') === 'xmas' ? await import('./xmas.js') : Q.get('cut') === 'toxic' ? await import('./toxic.js') : Q.get('cut') === 'toxic60' ? await import('./toxic60.js') : Q.get('cut') === 'gib' ? await import('./gib.js') : Q.get('cut') === 'yy' ? await import('./yy.js') : Q.get('cut') === 'yylook' ? await import('./yy-look.js') : Q.get('cut') === 'giblook' ? await import('./gib-look.js') : Q.get('cut') === 'toxlook' ? await import('./tox-look.js') : Q.get('cut') === 'werk' ? await import('./werk.js') : null, SHOTS = XMAS || { story: STORY, cast: CAST, profile: PROFILE }[Q.get('cut')] || SONG, CINE = SHOTS === SONG || SHOTS.CINE, W = +(Q.get('w') || 1440), H = Math.round(W * (SHOTS.ASPECT || 3 / 4));
 await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter')]);
 const R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.localClippingEnabled = true;
@@ -26,7 +26,7 @@ const top = g.createLinearGradient(0, 0, 0, H * .3); top.addColorStop(0, 'rgba(4
 const cache = new Map(); const BEAT = SHOTS.BEAT, T0 = SHOTS.T0 || 0, bt = t => (t - T0) / BEAT;
 function shotAt(t) { let i = SHOTS.list.findIndex(s => t < s.b * BEAT + T0 - 1e-6); return i < 0 ? SHOTS.list.length - 1 : i; }
 function view(i) { if (!cache.has(i)) { const s = SHOTS.list[i].build({ env, aspect: W / H, R }); s.scene.environment = env; s.scene.environmentIntensity ??= .3; cache.clear(); cache.set(i, s); } return cache.get(i); }
-function paint(i, t) { const v = view(i); v.update(bt(t), t); v.camera.aspect = W / H; v.camera.updateProjectionMatrix(); v.camera.updateMatrixWorld(); post.composer.setMainScene(v.scene); post.composer.setMainCamera(v.camera); dof.cocMaterial.focusDistance = v.camera.userData.focus || 4; dof.cocMaterial.focusRange = v.focusRange || 11; dofPass.enabled = (v.focusRange || 11) < 200; post.render(1 / 30); }
+function paint(i, t) { const v = view(i); v.update(bt(t), t); v.camera.aspect = W / H; v.camera.updateProjectionMatrix(); v.camera.updateMatrixWorld(); post.composer.setMainScene(v.scene); post.composer.setMainCamera(v.camera); dof.cocMaterial.focusDistance = v.camera.userData.focus || 4; dof.cocMaterial.focusRange = v.focusRange || 11; dofPass.enabled = (v.focusRange || 11) < 200; post.render(1 / 30); SHOTS.list[i].overlay?.(R, v.camera); }
 window.TOTAL = SHOTS.list.at(-1).b * BEAT + T0;
 window.frame = (t, q = .93) => {
   const i = shotAt(t), s = SHOTS.list[i], d = Math.min(i ? t - T0 - s.a * BEAT : 9, i < SHOTS.list.length - 1 ? s.b * BEAT + T0 - t : 9);
@@ -38,6 +38,8 @@ window.frame = (t, q = .93) => {
   const say = FX ? FX.title : drawText; if (C && i && bt(t) < till(i - 1)) say(g, W, H, { ...SHOTS.list[i - 1], end: till(i - 1) }, bt(t), BEAT);
   say(g, W, H, C && i < SHOTS.list.length - 1 ? { ...s, end: till(i) } : s, bt(t), BEAT); if (s.fade) { g.fillStyle = `rgba(0,0,0,${s.fade})`; g.fillRect(0, 0, W, H); } if (FX) { const n = SHOTS.list[i + 1]; if (s.cut) FX.wipe(g, W, H, s.cut, t - T0 - s.a * BEAT); if (n?.cut) FX.wipe(g, W, H, n.cut, t - T0 - s.b * BEAT); } return out.toDataURL('image/jpeg', q);
 };
+// a cut made of finished pictures loads them first
+if (SHOTS.prep) { const f = window.frame; window.frame = async (t, q) => { await SHOTS.prep(t); return f(t, q); }; }
 // what is where: world position behind a picture point (u, v in 0..1 from the top left)
 window.probe = (t, pts) => { const i = shotAt(t), v = view(i); v.update(bt(t), t); const c = v.camera; c.aspect = W / H; c.updateProjectionMatrix(); c.updateMatrixWorld(); v.scene.updateMatrixWorld(true); const r = new THREE.Raycaster(); r.far = 200;
   return { cam: c.position.toArray(), fov: c.fov, hits: pts.map(([x, y]) => { r.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), c); const h = r.intersectObjects(v.scene.children, true).find(q => q.object.isMesh && q.object.visible && !q.object.material.depthWrite === false); return h ? h.point.toArray() : null; }) }; };
