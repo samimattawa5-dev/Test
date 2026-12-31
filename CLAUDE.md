@@ -27,7 +27,8 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 ## Beim nächsten Video verbessern
 
 - Übergänge: keine Bilder, die kurz ganz weiß oder ganz schwarz sind (im Film `yy` noch bei 11–13 s, 25 s und 27 s)
-- lange Strecken mit gleicher Kamera vermeiden (in `werk` pendelt sie ab 9 s nur langsam vor dem Bildschirm)
+- lange Strecken mit gleicher Kamera vermeiden (in `werk` pendelt sie ab 8 s nur langsam vor dem Bildschirm)
+- läuft in einem Video ein fertiger Film, dann nur mit dessen eigenem Lied; andere Musik hört genau beim Start auf
 - jedes Schlüsselwort mit eigenem, sofort verständlichem Bild
 - mehr Mimik und Zusammenspiel der Figuren
 
