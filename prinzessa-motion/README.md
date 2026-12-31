@@ -232,6 +232,7 @@ node shot.mjs out/zeit 1080 2,6,10,13.9 "&cut=zeit"
 | `tools/check.sh` | Syntax aller Quellen prüfen |
 | `tools/stills.sh` | Standbilder an bestimmten Schlägen |
 | `tools/sheet.py` | Kontaktbogen aus gerenderten Bildern |
+| `tools/words.mjs` | Wörter am Bildrand und Größe der Köpfe, ohne zu rendern |
 | `tools/jumps.py` | Sprünge abseits der Schnitte, fast schwarze und fast weiße Bilder |
 | `tools/encode.sh` | fertige Dateien fürs Handy, mit Ton und ohne Ton |
 
@@ -270,4 +271,19 @@ node render.mjs out/bmg 1440 0 1395 4 "&cut=benzinmix"
 
 ```
 node render.mjs out/blg 1440 0 1395 4 "&cut=benzinlicht"
+```
+
+## Ich glaub dir nicht (60 s)
+
+`?cut=glaub` – eine Sommerserie am Meer, die ganz offensichtlich gedreht wird. Er steht mit weißer Stoffmaske und Schirmmütze da, sie mit lila Haaren und Sonnenbrille, zwischen ihnen ein Lügendetektor und eine Möwe, die in jeder Szene mitspielt. Das Leitmotiv ist die Kulisse: Nichts ist echt, Wände fallen um, Wellen räumen den Drehort ab, das Zuhause steht mitten im Club. 27 Szenen, eigene Farbwelt aus Orange, Türkis, Flieder, Rosa und Sonnengelb. Die Figuren stehen fast immer zusammen mit dem großen Wort im Bild. Letztes Bild = erstes Bild.
+
+- `src/gd.js` Liste der Szenen, `src/gd-1.js` … `src/gd-6.js` die Szenen
+- `src/gd-kit.js` Grundlagen: `sky` (Himmel mit Sonne: `gold`, `day`, `pink`), `sea` (Meer mit Ringen an bis zu acht Stellen), `word` (3D-Wörter), `bye` (Buchstaben gehen nacheinander ab), `play` (Posen mit Gesicht und Gesang), `shoot`, `jolt` Kamera
+- `src/gd-set.js` Kulissen und Requisiten: Promenade, Palmen, Boote, bemalte Wände, die fallen können, Klappe, Filmkamera, Lügendetektor mit Zeiger, Spritzer, Staub, Konfetti, Seil, Blumen, die welken
+- `src/gd-cast.js` Besetzung, `src/gd-voice.js` Zeiten für den Mund, `src/gd-fx.js` Sonnenstrahlen, Farbkurve und Übergänge aus Kulissen (Klappe, Welle, Wand fällt, Papier reißt, Lamellen, Schieben, Kreis)
+- `src/gd-5.js` `shards`: das eigene Bild bekommt einen Sprung, jede Scherbe zeigt den Ausschnitt leicht verschoben
+- `node tools/words.mjs glaub 2.4 40` prüft ohne Rendern, ob Wörter am Bildrand abgeschnitten sind und wie groß die Köpfe sind
+
+```
+node render.mjs out/gdg 1440 0 1799 4 "&cut=glaub"
 ```
