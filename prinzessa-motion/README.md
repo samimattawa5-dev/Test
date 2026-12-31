@@ -282,6 +282,7 @@ node render.mjs out/blg 1440 0 1395 4 "&cut=benzinlicht"
 - `src/gd-set.js` Kulissen und Requisiten: Promenade, Palmen, Boote, bemalte Wände, die fallen können, Klappe, Filmkamera, Lügendetektor mit Zeiger, Spritzer, Staub, Konfetti, Seil, Blumen, die welken
 - `src/gd-cast.js` Besetzung, `src/gd-voice.js` Zeiten für den Mund, `src/gd-fx.js` Sonnenstrahlen, Farbkurve und Übergänge aus Kulissen (Klappe, Welle, Wand fällt, Papier reißt, Lamellen, Schieben, Kreis)
 - `src/gd-5.js` `shards`: das eigene Bild bekommt einen Sprung, jede Scherbe zeigt den Ausschnitt leicht verschoben
+- `spots()` in `src/gd-kit.js`: Lichtkegel, die den Hauptfiguren folgen (`beam: 'ad' | 'a' | 'd' | ''` pro Szene); `wb` hält die weiße Maske bei jedem Himmel weiß; `glance()` lässt die Augen zwischen den Wörtern wandern
 - `node tools/words.mjs glaub 2.4 40` prüft ohne Rendern, ob Wörter am Bildrand abgeschnitten sind und wie groß die Köpfe sind
 
 ```

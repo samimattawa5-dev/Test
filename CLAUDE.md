@@ -33,6 +33,8 @@ Letztes Video: `?cut=glaub` (Ich glaub dir nicht). Dort schon besser als davor: 
 - in breiten Szenen sind Köpfe nur ein Zehntel der Bildhöhe: Figuren weiter nach vorn, Wort dahinter
 - mehr Szenen, in denen Figuren die Buchstaben anfassen und bewegen
 - mehr Mimik zwischen den Wörtern: umschauen, aufeinander reagieren
+- nach dem ersten großen Rendern das ganze Video dicht ansehen (alle 17 Bilder), bevor es verschickt wird: Dort fielen erst Wand durch Figur, graue Arme im Schatten und ein R, das wie ein B aussah, auf
+- helle Buchstaben brauchen dunklere Seitenflächen, sonst laufen sie zu; Haut im Schatten braucht etwas warmes Eigenlicht
 - jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy oder Filmkulisse am Meer
 
 ## Prüfen vor dem Liefern
