@@ -27,15 +27,15 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=glaub` (Ich glaub dir nicht). Dort schon besser als davor: neue Farbwelt am Meer, Leitmotiv Filmkulisse (Wände fallen, Wellen räumen ab), Figuren fast immer zusammen mit dem großen Wort, Kamera fährt nach dem Lesen ans Gesicht, drei Handlungen pro Szene, Möwe als Gag durch alle Szenen, Übergänge aus Kulissen, Wörter am Bildrand werden mit `tools/words.mjs` geprüft. Der Nutzer will Figuren **und** große Wörter zusammen und Licht wie im ersten Mucco-Video (`?cut=toxic60`): Strahlen auf den Menschen, aber keine rot gefärbten Gesichter. Auch bei Sonnenuntergang bleiben Gesichter und die weiße Maske in ihrer eigenen Farbe. Noch offen:
+Letztes Video: `?cut=marmor` (Museum aus Marmor). Die Zuschauer mochten davor `?cut=glaub` besonders, weil es klar war: wenige Bilder, wenige Lampen, jedes Wort einfach erklärt. Deshalb im Museum schon besser als davor: ein Saal, eine Idee, eine Wandfarbe; Figuren größer und weiter vorn; Figuren fassen Wörter an (klopfen, ziehen, umstoßen, stapeln); Büsten als stumme Zuschauer mit Mimik; Buchstaben gehen vor der Nahaufnahme ab; `hang()` hält jedes Wort im Bild. Der Nutzer will Figuren **und** große Wörter zusammen, Lichtstrahlen auf den Menschen, aber keine rot gefärbten Gesichter. Noch offen:
 
-- Buchstaben, die nicht mehr gelesen werden, vor der Nahaufnahme abgehen lassen (`bye`), damit nichts angeschnitten im Bild steht
-- in breiten Szenen sind Köpfe nur ein Zehntel der Bildhöhe: Figuren weiter nach vorn, Wort dahinter
-- mehr Szenen, in denen Figuren die Buchstaben anfassen und bewegen
-- mehr Mimik zwischen den Wörtern: umschauen, aufeinander reagieren
-- nach dem ersten großen Rendern das ganze Video dicht ansehen (alle 17 Bilder), bevor es verschickt wird: Dort fielen erst Wand durch Figur, graue Arme im Schatten und ein R, das wie ein B aussah, auf
-- helle Buchstaben brauchen dunklere Seitenflächen, sonst laufen sie zu; Haut im Schatten braucht etwas warmes Eigenlicht
-- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy oder Filmkulisse am Meer
+- die ersten 10 Sekunden sind am wichtigsten (Zuschauer bleiben im Schnitt etwa 10 Sekunden): gleich im ersten Bild Figur, Wort und Handlung, danach jede Sekunde etwas Neues
+- Hände vor dem großen Rendern in Nahaufnahme prüfen: Dort fielen erst ein Meißel, den niemand hielt, und Hände vor dem Gesicht auf
+- nach den ersten 400 großen Bildern schon schauen, nicht erst am Ende; nur die betroffenen Bilder neu rendern (`RESUME=1`)
+- mehr Abwechslung beim Auftritt der Wörter: Sie fallen noch zu oft einfach von oben herein
+- mehr Kamerawinkel: seitlich, von unten, Figur läuft auf die Kamera zu
+- Schilder und Tafeln nicht unter die kleine Beschriftung am unteren Rand setzen
+- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy, Filmkulisse am Meer oder Museum
 
 ## Prüfen vor dem Liefern
 
