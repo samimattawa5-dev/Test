@@ -288,3 +288,17 @@ node render.mjs out/blg 1440 0 1395 4 "&cut=benzinlicht"
 ```
 node render.mjs out/gdg 1440 0 1799 4 "&cut=glaub"
 ```
+
+## Museum aus Marmor (60 s)
+
+`?cut=marmor` – ein leeres, ruhiges Museum. Sie ist Bildhauerin mit roter Baskenmütze, er steht mit silbernem Fischerhut auf dem Sockel, halb Mensch, halb Statue. Das Leitmotiv ist der Marmor: Jedes Schlüsselwort ist aus Stein gehauen, wird geklopft, geklebt, gegossen oder bricht, und die Büsten an der Wand sehen alles und verziehen das Gesicht. 36 kurze Säle, pro Saal eine Idee und eine Wandfarbe, wenig Lampen, viel freie Fläche. Das letzte Bild (er wird wieder zu Stein) ist genau das erste.
+
+- `src/mm.js` Liste der Szenen, `src/mm-1.js` … `src/mm-4.js` die Säle
+- `src/mm-kit.js` Grundlagen: `room` (Wand, Schachbrettboden, ein Lichtkegel), `marb` (Marmor in vielen Farben: `STONE`, zum Beispiel `red`, `ivory`, `gold`, `grey`, `blue`, `white`), `word` (3D-Wörter), `hang` (hängt ein Wort so auf, dass es im Bild bleibt), `petrify` (Figur wird zu Stein und zurück), `chips`, `powder`, `steps`, `column`, `plinth`, `picture`, `gallery`
+- `src/mm-set.js` Requisiten: Hammer, Meißel, Gießkanne, Pflanze, Schild, Bank, Wolke, Kiste, Globus und sein Verstand, der vier Beine hat und an der Leine geht
+- `src/mm-cast.js` Besetzung (Sänger, Bildhauerin, drei Freunde, zwei Wachleute, DR. OPA), `src/cb-voice.js` Zeiten für den Mund, `src/mm-fx.js` Saalschilder, Farbkurve und Übergänge (Marmortür, Säule, Bilderrahmen, Sprung im Bild)
+- `ERR=4000 node shot.mjs …` zeigt lange Fehlermeldungen der Seite vollständig
+
+```
+node render.mjs out/mmg 1440 0 1799 4 "&cut=marmor"
+```
