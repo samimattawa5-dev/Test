@@ -1,5 +1,5 @@
 // look sheet of the figures, stones and rooms (?cut=mmlook)
-import { THREE, V, S, room, cast, play, word, shoot, C, BEAT, T0, column, plinth } from './mm-kit.js'; import { capi, mila, homie, opa, cop } from './mm-cast.js'; import { Sun, gallery } from './mm-fx.js';
+import { THREE, V, S, room, cast, play, word, shoot, C, BEAT, T0, column, plinth } from './mm-kit.js'; import { capi, mila, homie, opa, cop } from './mm-cast.js'; import { Sun, gallery } from './mm-fx.js'; import * as O from './mm-out.js'; import * as N from './mm-in.js'; import * as W from './mm-letters.js';
 export { BEAT, T0 }; export const LINEAR = true, FX = { studio: gallery, finish() { }, edge() { }, title() { } }, PASS = Sun, BLOOM = { threshold: .98, strength: .45, radius: .6 }, CINE = false;
 export const list = [
   S(0, 1, (s, c) => { room(s, { c: C.green }); const a = cast(s, capi(s), [0, 0, 0], .1); return b => { play(a, b, [[0, 'idle', { mouth: 'grin' }]]); shoot(c, b, [[0, [0, 1.62, 1.75], [0, 1.52, 0]]]); }; }),
@@ -9,3 +9,6 @@ export const list = [
   S(4, 5, (s, c) => { room(s, { c: C.sage }); const a = cast(s, mila(), [0, 0, 0], .1); return b => { play(a, b, [[0, 'idle']]); shoot(c, b, [[4, [0, 1.62, 1.75], [0, 1.52, 0]]]); }; }),
   S(5, 6, (s, c) => { room(s, { c: C.plum }); const L = [0, 1, 2].map(i => cast(s, homie(s, i), [-1.3 + i * .75, 0, 0])), P2 = [0, 1].map(i => cast(s, cop(s, i), [1.9 + i * .8, 0, 0])), o = opa({ txt: 'OPA' }); o.g.position.set(1.3, 0, 0); s.add(o.g); const w = word('FREUNDE', .9, 'red'); w.g.position.set(0, 2.3, -2); s.add(w.g); return b => { L.forEach(f => play(f, b, [[0, 'idle']])); o.face({}); shoot(c, b, [[5, [0, 1.35, 5.4], [0, 1.25, 0]]]); }; }),
 ];
+/** every place behind the paintings, one beat each, from beat 10 on */
+const PL = [['grand', O], ['meadow', O], ['piazza', O], ['court', O], ['winter', O], ['ruins', O], ['isles', O], ['heavens', O], ['cosmos', O], ['terrace', O], ['site', O], ['quarry', O], ['summit', O], ['lake', O], ['nightClouds', O], ['maze', O], ['fair', O], ['hoopCourt', O], ['party', N], ['diner', N], ['library', N], ['cave', N], ['theatre', N], ['cabin', N], ['arena', N], ['atelier', N], ['practice', N], ['clockwork', N]];
+PL.forEach(([n, M], i) => list.push(S(10 + i, 11 + i, (s, c) => { const r = M[n](s), a = cast(s, capi(s), [-.5, 0, 0], .15), d = cast(s, mila(), [.5, 0, 0], -.15); return b => { r.run?.(b, n === 'cabin' ? .3 : undefined); play(a, b, [[0, 'finger']]); play(d, b, [[0, 'hipL']]); shoot(c, b, [[10 + i, [0, 1.5, 5.0], [0, 1.5, 0]]]); }; })));
