@@ -22,13 +22,13 @@ const stripes = (a, k) => canvasTex(512, 256, (g, W, H) => { g.fillStyle = a; g.
 /** gold turns into silver */
 const silver = f => f.root.traverse(c => { const m = c.material; if (m?.color && !m.map && m.color.r > .8 && m.color.b < .2 && m.color.g > .35) { m.color.set('#e6e7ee'); m.emissive?.set('#000000'); m.metalness = 1; m.roughness = .16; m.envMapIntensity = 2.2; } });
 /** very short real strands: skin fade at the sides, a little longer on top, stubble; k: how many */
-function buzz(scene, f, k = 1, [D, L] = ['#2c1a10', '#6d4a30']) {
+export function buzz(scene, f, k = 1, [D, L] = ['#2c1a10', '#6d4a30'], chin = true) {
   const h = f.head, G0 = h.children[0].geometry, N = n => Math.round(n * k), W = w => w / Math.sqrt(k), hang = (m, n, o) => { h.updateWorldMatrix(true, true); h.attach(fur(scene, m, h, n, { all: true, ...o })); }, edge = a => line(a) + .004, fade = y => step(-.055, .125, y);
-  const beard = (a, y) => { const s = Math.abs(a), t = (1 - step(.30, .40, s)) * (1 - step(-.066 - .2 * s * s, -.060 - .2 * s * s, y)) * step(-.081 - .24 * s * s, -.074 - .24 * s * s, y), c = (1 - step(.40, .70, s)) * (1 - step(-.196, -.180, y)); return Math.max(.62 * bearded(a, y), .95 * t, .8 * c); };
+  const beard = (a, y) => { if (!chin) return 0; const s = Math.abs(a), t = (1 - step(.30, .40, s)) * (1 - step(-.066 - .2 * s * s, -.060 - .2 * s * s, y)) * step(-.081 - .24 * s * s, -.074 - .24 * s * s, y), c = (1 - step(.40, .70, s)) * (1 - step(-.196, -.180, y)); return Math.max(.62 * bearded(a, y), .95 * t, .8 * c); };
   { const g = G0.clone(), P = g.attributes.position, n = g.attributes.normal, C = new Float32Array(P.count * 4), c = new THREE.Color(D), q = V(); for (let i = 0; i < P.count; i++) { q.fromBufferAttribute(P, i); const a = dir(q), d = q.y - edge(a), v = Math.max(step(-.001, .012, d) * lerp(.30, .94, fade(q.y)), (.40 * beard(a, q.y))); C.set([c.r, c.g, c.b, v], i * 4); P.setXYZ(i, q.x + n.getX(i) * .0024, q.y + n.getY(i) * .0024, q.z + n.getZ(i) * .0024); } g.setAttribute('color', new THREE.BufferAttribute(C, 4)); const m = mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, roughness: .95, depthWrite: false })); m.castShadow = false; h.add(m); }
   const sm = mesh(G0, std('#000')); h.add(sm); h.updateWorldMatrix(true, true);
   hang(sm, N(210000), { col: (q, R) => mix(D, L, .16 + .5 * R()), comb: q => V(q.x * .5, .25, .55 + .4 * step(.05, .2, q.y)), len: q => lerp(.0030, .0150, fade(q.y)) * (.8 + .4 * noise(q.x * 30, q.y * 30, q.z * 30)), w: W(.00095), lift: .75, jit: .5, seed: 5, keep: q => { const d = q.y - edge(dir(q)); return d > .002; } });
-  hang(sm, N(120000), { col: (q, R) => mix(D, L, .2 + .5 * R()), comb: q => V(q.x * 1.2, -1, .2), len: () => .0052, w: W(.0007), lift: .34, seed: 6, keep: q => beard(dir(q), q.y) * .62 > hash01(q.x, q.y, q.z) }); h.remove(sm);
+  if (chin) hang(sm, N(120000), { col: (q, R) => mix(D, L, .2 + .5 * R()), comb: q => V(q.x * 1.2, -1, .2), len: () => .0052, w: W(.0007), lift: .34, seed: 6, keep: q => beard(dir(q), q.y) * .62 > hash01(q.x, q.y, q.z) }); h.remove(sm);
 }
 /** ribbed hood that lies on the shoulders, strings, zip pull, pocket */
 function hood(f, a = CREAM, d = DUSK) {

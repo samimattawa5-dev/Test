@@ -6,7 +6,9 @@ import { tune, play as play0, hold, lerpA, P, beam as cone0 } from './tox-kit.js
 export { THREE, V, mesh, std, clamp, lerp, prog, smooth, outCubic, outBack, outExpo, inCubic, inOut, canvasTex, lathe, taper, letterG, shoot, jolt, many, heartG, hit, hits, rn, col, grp, type, heartShape, hold, lerpA, P, strand };
 export const BEAT = 60 / 103, T0 = -1.33, TAU = Math.PI * 2, PXW = +(new URLSearchParams(location.search).get('w') || 1440);
 tune(T0, VOICE, BEAT);
-export const vox = b => { const f = clamp((b * BEAT + T0) * 30, 0, VOICE.length - 1), i = Math.floor(f); return lerp(+VOICE[i], +VOICE[Math.min(VOICE.length - 1, i + 1)], f - i) / 9; };
+/** start, voice and beat of the song that is running; another cut that uses this kit sets its own */
+export const REC = { T0, VOICE, BEAT }; export const retune = (t0, voice, beat) => { Object.assign(REC, { T0: t0, VOICE: voice, BEAT: beat }); tune(t0, voice, beat); };
+export const vox = b => { const v = REC.VOICE, f = clamp((b * REC.BEAT + REC.T0) * 30, 0, v.length - 1), i = Math.floor(f); return lerp(+v[i], +v[Math.min(v.length - 1, i + 1)], f - i) / 9; };
 export const beat = (b, k = 5) => Math.exp(-(b - Math.floor(b)) * k), pop = (o, b, t, q = {}) => pop0(o, b, t, { each: .06, d: .5, ...q });
 /** colours of this song */
 export const C = { o: '#ff5a0c', o2: '#c42f00', c: '#fff1d6', t: '#12b6bd', t2: '#056673', n: '#123a4a', l: '#9b6df2', l2: '#4d2aa0', y: '#ffb81f', y2: '#d47a00', p: '#ff6f91', p2: '#b82a55', w: '#ffffff', wood: '#c98f55', dark: '#171330' };

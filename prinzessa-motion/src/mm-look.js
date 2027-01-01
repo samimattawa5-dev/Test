@@ -1,0 +1,11 @@
+// look sheet of the figures, stones and rooms (?cut=mmlook)
+import { THREE, V, S, room, cast, play, word, shoot, C, BEAT, T0, column, plinth } from './mm-kit.js'; import { capi, mila, homie, opa, cop } from './mm-cast.js'; import { Sun, gallery } from './mm-fx.js';
+export { BEAT, T0 }; export const LINEAR = true, FX = { studio: gallery, finish() { }, edge() { }, title() { } }, PASS = Sun, BLOOM = { threshold: .98, strength: .45, radius: .6 }, CINE = false;
+export const list = [
+  S(0, 1, (s, c) => { room(s, { c: C.green }); const a = cast(s, capi(s), [0, 0, 0], .1); return b => { play(a, b, [[0, 'idle', { mouth: 'grin' }]]); shoot(c, b, [[0, [0, 1.62, 1.75], [0, 1.52, 0]]]); }; }),
+  S(1, 2, (s, c) => { room(s, { c: C.blue, cols: [[-2.6, -2.6], [2.6, -2.6]] }); const a = cast(s, capi(s), [-.5, 0, 0], .15), d = cast(s, mila(), [.5, 0, 0], -.15), w = word('VERSTAND', .8, 'ivory'); w.g.position.set(0, 2.3, -2.4); s.add(w.g); return b => { play(a, b, [[0, 'finger']]); play(d, b, [[0, 'hipL']]); shoot(c, b, [[1, [0, 1.35, 5.2], [0, 1.25, 0]]]); }; }),
+  S(2, 3, (s, c) => { room(s, { c: C.blue }); const a = cast(s, capi(s, { stone: true }), [0, 0, 0], .1); return b => { play(a, b, [[0, 'folded']]); a.stone({ t: 1, crack: 1, from: [0, 1.3, .2] }); shoot(c, b, [[2, [0, 1.55, 2.4], [0, 1.42, 0]]]); }; }),
+  S(3, 4, (s, c) => { room(s, { c: C.terra }); const a = cast(s, capi(s, { stone: true }), [0, 0, 0], .1); return b => { play(a, b, [[0, 'folded']]); a.stone({ t: .5, from: [0, 1.3, .2] }); shoot(c, b, [[3, [0, 1.3, 3.4], [0, 1.1, 0]]]); }; }),
+  S(4, 5, (s, c) => { room(s, { c: C.sage }); const a = cast(s, mila(), [0, 0, 0], .1); return b => { play(a, b, [[0, 'idle']]); shoot(c, b, [[4, [0, 1.62, 1.75], [0, 1.52, 0]]]); }; }),
+  S(5, 6, (s, c) => { room(s, { c: C.plum }); const L = [0, 1, 2].map(i => cast(s, homie(s, i), [-1.3 + i * .75, 0, 0])), P2 = [0, 1].map(i => cast(s, cop(s, i), [1.9 + i * .8, 0, 0])), o = opa({ txt: 'OPA' }); o.g.position.set(1.3, 0, 0); s.add(o.g); const w = word('FREUNDE', .9, 'red'); w.g.position.set(0, 2.3, -2); s.add(w.g); return b => { L.forEach(f => play(f, b, [[0, 'idle']])); o.face({}); shoot(c, b, [[5, [0, 1.35, 5.4], [0, 1.25, 0]]]); }; }),
+];
