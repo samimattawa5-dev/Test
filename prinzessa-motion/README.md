@@ -308,3 +308,20 @@ Die erste Fassung hatte in jedem Saal nur eine einfarbige Wand und wirkte trocke
 ```
 node render.mjs out/mmg 1440 0 1799 4 "&cut=marmor"
 ```
+
+## Dinner für zwei (60 s)
+
+`?cut=dinner` – ein Tisch für zwei reist durch eine ganze Nacht. Ein Pinguin als Kellner hebt die silberne Glocke, und jedes Mal kommt eine andere Welt hervor: Weinberg im Abendlicht, Pariser Dächer, Sektbad, fliegendes Bett, Tresor, Meer, Eisdiele, Regencafé, Laufsteg, Kuchenschlacht, Rummel, Werkstatt für Herzen, Domino in der Bibliothek … Am Ende senkt sich die Glocke auf denselben Tisch: Das letzte Bild passt auf das erste. Farben: Rubin, Gold, Smaragd und Abendrosa. Pinguine sind in jeder Szene der laufende Gag.
+
+Die Zeile mit dem verbotenen Wort zeigt etwas anderes: Er schmilzt wie Eis, wackelt als Pudding, dem Herzballon geht die Luft aus, ein gebrochenes Herz bekommt Pflaster.
+
+- `src/dn.js` Liste der Szenen, `src/dn-1.js` … `src/dn-4.js` die 39 Szenen
+- `src/dn-place.js`, `dn-place2.js`, `dn-place3.js`, `dn-place4.js` Orte; jeder gibt `run(b)` zurück. `near` hängt unscharfe Rosen, Blätter oder Gläser vor die Kamera
+- `src/dn-set.js` Requisiten: Silberglocke, Tisch, Gläser, Flaschen, Kerzen, Rosen, Auto, Torten, Pfütze; `warp(f, 'melt' | 'jelly')` lässt eine Figur schmelzen oder wackeln; Wörter aus Wein, Wachs, Seifenblasen und Sahne
+- `src/dn-cast.js` Besetzung: Sänger in drei Anzügen, Sängerin in Abendkleidern, fünf Freundinnen (`GIRLS`), Pinguine (`pen`)
+- `src/dn-fx.js` Übergänge: Silberglocke, Samtvorhang, Blütenblätter, Sektblasen, Tischtuch, Speisekarte, Messer, Wein, Kerze
+- `src/dn-look.js` zeigt Figuren und Orte einzeln; `mb=N` in der Adresse begrenzt die Bilder für die Bewegungsunschärfe, `fast` schaltet sie ab
+
+```
+node render.mjs out/dinner 1440 0 1799 4 "&cut=dinner"
+```
