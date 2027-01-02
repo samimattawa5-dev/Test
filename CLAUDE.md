@@ -23,7 +23,7 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 - nur eigene Bibliothek und eigener Code, nichts aus fremden Videos, kein Blender
 - Verbotenes (Drogen, Waffen, Tod) durch ein anderes, harmloses Bild ersetzen
 - nur einzelne Schlüsselwörter zeigen, keine ganzen Liedzeilen; Ton und fertige Videos nie einchecken
-- zwei Dateien liefern: mit Ton und ohne Ton, unter 20 MB, H.264 Level 4.0 (`tools/encode.sh`), sonst öffnen sie am Handy nicht
+- zwei Dateien liefern: mit Ton und ohne Ton, **scharf** in voller Größe 1440×1080 (`HQ=1 tools/encode.sh`), H.264 Level 4.0. Unter 20 MB wirkt das Bild matschig, darüber hat sich der Nutzer bei `dinner` beschwert; die kleine Fassung (unter 20 MB) nur zusätzlich, falls die große am Handy nicht aufgeht
 
 ## Beim nächsten Video verbessern
 
@@ -54,3 +54,4 @@ Noch offen:
 2. alle Bilder klein rendern, `tools/sheet.py` und `tools/jumps.py`
 3. alte Schnitte mit Standbildern vergleichen, wenn gemeinsame Dateien geändert wurden
 4. fertige große Bilder ansehen, erst dann `tools/encode.sh`
+5. fertiges Video neben die großen Bilder legen (gleiche Stelle, 100 %), besonders bei Konfetti und Blüten: sieht es weicher aus, war die Datenrate zu klein
