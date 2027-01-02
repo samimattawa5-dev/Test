@@ -27,22 +27,26 @@ Vor dem Bauen: Kontaktbogen des letzten Videos ansehen (`tools/sheet.py`), Schw�
 
 ## Beim nächsten Video verbessern
 
-Letztes Video: `?cut=marmor` (Museum aus Marmor). Die erste Fassung hatte in jeder Szene nur eine leere, einfarbige Wand. Der Nutzer fand sie „zu schlicht und trocken" gegenüber `?cut=glaub`. Daraus gelernt:
+Letztes Video: `?cut=dinner` (ein Tisch für zwei reist durch die Nacht, Pinguine als Kellner). Gemessen: Sättigung .50, Bewegung .058, Detail .028, alles über `glaub`.
 
-- **Klar heißt nicht leer.** Eine Idee pro Bild, aber jede Szene ist ein eigener Ort mit Vorder-, Mittel- und Hintergrund, und hinten bewegt sich immer etwas (Vögel, Blätter, Windmühle, Lichter). Nie wieder dieselbe leere Wand in mehreren Szenen
-- Wörter aus dem Material, das sie meinen (Eis, Blumen, Ziegel, Glühlampen, Neon, Wolken), und jedes Wort tritt anders auf
-- Kamera beginnt seitlich und fährt um die Figuren herum; das zeigt die Tiefe
+Was sich bewährt hat und bleibt:
+
+- **Klar heißt nicht leer.** Der Nutzer hat zweimal „zu trocken" gesagt (`marmor` und der erste Entwurf von `dinner`). Jede Szene ist ein eigener Ort mit Vorder-, Mittel- und Hintergrund, hinten bewegt sich immer etwas, vorne hängen unscharfe Rosen oder Gläser. Nie dieselbe leere Wand in mehreren Szenen
+- zuerst die ersten 10 Sekunden fertig bauen und dem Nutzer zeigen, dann den Rest
+- Wörter aus dem Material, das sie meinen (Eis, Blumen, Ziegel, Glühlampen, Neon, Wein, Schokolade), und jedes Wort tritt anders auf
+- Kamera beginnt seitlich und fährt um die Figuren herum; zwei Personen nebeneinander nie genau von der Seite, sonst verdecken sich die Gesichter
 - vor dem großen Rendern gegen `glaub` messen: Sättigung mindestens .42, Bewegung und Detail mindestens so hoch
-- Figuren und große Wörter zusammen, Lichtstrahlen auf den Menschen, aber keine rot oder rosa gefärbten Gesichter; kleine Nebenfigur als laufender Gag
+- Lichtstrahlen auf den Menschen, aber keine rot oder rosa gefärbten Gesichter; kleine Nebenfigur als laufender Gag
+- Hände und Gesichter vor dem großen Rendern in Nahaufnahme prüfen
 
 Noch offen:
 
-- die ersten 10 Sekunden sind am wichtigsten (Zuschauer bleiben im Schnitt etwa 10 Sekunden): gleich im ersten Bild Figur, Wort und Handlung, danach jede Sekunde etwas Neues
-- Hände vor dem großen Rendern in Nahaufnahme prüfen: Dort fielen erst ein Meißel, den niemand hielt, und Hände vor dem Gesicht auf
-- nach den ersten 400 großen Bildern schon schauen, nicht erst am Ende; nur die betroffenen Bilder neu rendern (`RESUME=1`)
-- mehr Handlung statt Posen: Figuren laufen durch den Ort, auch auf die Kamera zu; Kamera öfter von unten
+- Wörter hängen fast immer oben in der Mitte über den Köpfen; öfter daneben, davor, am Boden oder als Teil des Ortes
+- mehr Nahaufnahmen und starke Wechsel der Bildgröße; viele Einstellungen zeigen noch beide Figuren von Kopf bis Knie
+- Figuren öfter quer durch den Ort und auf die Kamera zu laufen lassen; Kamera öfter von ganz unten
+- die lange Szene vor dem Refrain (Glocke, acht Schläge) braucht mehr Zwischenschritte
 - Schilder und Tafeln nicht unter die kleine Beschriftung am unteren Rand setzen
-- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy, Filmkulisse am Meer oder Museum
+- jedes neue Lied bekommt ein neues Leitmotiv und eine neue Farbwelt, nicht noch einmal Tropfen, Benzinfilm, Handy, Filmkulisse am Meer, Museum oder Restaurant mit Pinguinen
 
 ## Prüfen vor dem Liefern
 

@@ -323,5 +323,5 @@ Die Zeile mit dem verbotenen Wort zeigt etwas anderes: Er schmilzt wie Eis, wack
 - `src/dn-look.js` zeigt Figuren und Orte einzeln; `mb=N` in der Adresse begrenzt die Bilder für die Bewegungsunschärfe, `fast` schaltet sie ab
 
 ```
-node render.mjs out/dinner 1440 0 1799 4 "&cut=dinner"
+node render.mjs out/dinner 1440 0 1799 4 "&cut=dinner&mb=6"
 ```
